@@ -32,7 +32,7 @@ class AliasController extends Controller
      */
     public function index(AliasResolveRequest $request): View|JsonResponse
     {
-        if ($request->ajax()) {
+        if ($request->ajax() && ! $request->hasHeader('X-Masterdata-Resolve')) {
             return resolve(AliasDataGrid::class)->toJson();
         }
 
@@ -52,10 +52,19 @@ class AliasController extends Controller
             ];
         }
 
+        $message = $resolution === null ? null : trans(
+            $resolution['target'] !== null ? 'masterdata::app.aliases.resolve.found' : 'masterdata::app.aliases.resolve.not-found',
+            $resolution,
+        );
+
+        if ($request->hasHeader('X-Masterdata-Resolve')) {
+            return new JsonResponse(['message' => $message]);
+        }
+
         return view('masterdata::aliases.index', [
-            'resolveInput'     => $request->isResolve() ? $request->validated() : [],
-            'resolution'       => $resolution,
-            'scopeTypeOptions' => array_map(
+            'resolveInput'      => $request->isResolve() ? $request->validated() : [],
+            'resolutionMessage' => $message,
+            'scopeTypeOptions'  => array_map(
                 fn (AliasScope $scope): array => ['id' => $scope->value, 'label' => trans('masterdata::app.aliases.scopes.'.$scope->value)],
                 AliasScope::cases()
             ),

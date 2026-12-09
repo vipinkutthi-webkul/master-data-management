@@ -14,19 +14,22 @@
         :title="trans('masterdata::app.records.merge.title', ['code' => $survivor->code])"
         :back-url="route('admin.masterdata.records.edit', $survivor->uuid)"
         :back-label="trans('admin::app.account.edit.back-btn')"
-        :save-label="$merged !== null ? trans('masterdata::app.records.merge.submit') : null"
-        :form="$merged !== null ? 'record-merge-form' : null"
         :sticky="false"
     />
 
+    @include('masterdata::partials.live-result')
+
+    <v-masterdata-live-result form-id="record-merge-compare-form">
     <div class="mt-3.5 p-4 bg-white dark:bg-cherry-900 rounded box-shadow">
         <p class="mb-4 text-sm text-gray-600 dark:text-gray-300">
             {{ trans('masterdata::app.records.merge.info', ['code' => $survivor->code]) }}
         </p>
 
         <x-admin::form
+            id="record-merge-compare-form"
             method="GET"
             :action="route('admin.masterdata.records.merge.create', $survivor->uuid)"
+            @submit="(values, { evt }) => $emitter.emit('masterdata-live-submit', evt.target)"
         >
             <x-admin::form.control-group>
                 <x-admin::form.control-group.label class="required">
@@ -62,7 +65,19 @@
         </x-admin::form>
     </div>
 
+    <template v-slot:result>
+    @fragment('result')
     @if ($merged !== null)
+        <div class="flex justify-end mt-3.5">
+            <button
+                type="submit"
+                form="record-merge-form"
+                class="primary-button"
+            >
+                @lang('masterdata::app.records.merge.submit')
+            </button>
+        </div>
+
         <x-admin::form
             id="record-merge-form"
             :action="route('admin.masterdata.records.merge.store', $survivor->uuid)"
@@ -120,4 +135,7 @@
             </div>
         </x-admin::form>
     @endif
+    @endfragment
+    </template>
+    </v-masterdata-live-result>
 </x-admin::layouts>

@@ -44,7 +44,7 @@ class RecordMergeController extends Controller
     /**
      * Show the merge screen; with a chosen duplicate, compare both records field by field.
      */
-    public function create(RecordMergePreviewRequest $request, string $uuid): View
+    public function create(RecordMergePreviewRequest $request, string $uuid): View|string
     {
         $survivor = $this->mergeableRecord($uuid);
 
@@ -60,12 +60,14 @@ class RecordMergeController extends Controller
             $preview = $this->recordPresenter->mergeRows($survivor, $this->recordMerger->preview($survivor, $merged), auth()->guard('admin')->user());
         }
 
-        return view('masterdata::records.merge', [
+        $view = view('masterdata::records.merge', [
             'survivor'    => $survivor,
             'merged'      => $merged,
             'preview'     => $preview,
             'fieldLabels' => $this->fieldLabels($survivor),
         ]);
+
+        return $request->ajax() ? $view->fragment('result') : $view;
     }
 
     /**

@@ -5,14 +5,19 @@
 
     <x-admin::layouts.page-header :title="trans('masterdata::app.crosswalk.title')" />
 
+    @include('masterdata::partials.live-result')
+
+    <v-masterdata-live-result form-id="crosswalk-lookup-form">
     <div class="mt-3.5 p-4 bg-white dark:bg-cherry-900 rounded box-shadow">
         <p class="mb-4 text-sm text-gray-600 dark:text-gray-300">
             @lang('masterdata::app.crosswalk.info')
         </p>
 
         <x-admin::form
+            id="crosswalk-lookup-form"
             :action="route('admin.masterdata.crosswalk.index')"
             method="GET"
+            @submit="(values, { evt }) => $emitter.emit('masterdata-live-submit', evt.target)"
         >
             <div class="grid grid-cols-3 gap-4 max-lg:grid-cols-1">
                 <x-admin::form.control-group>
@@ -96,6 +101,8 @@
         </x-admin::form>
     </div>
 
+    <template v-slot:result>
+    @fragment('result')
     @if ($result !== null)
         <div class="mt-3.5 p-4 bg-white dark:bg-cherry-900 rounded box-shadow">
             @if ($result['record'] === null)
@@ -158,4 +165,7 @@
             @endif
         </div>
     @endif
+    @endfragment
+    </template>
+    </v-masterdata-live-result>
 </x-admin::layouts>

@@ -45,6 +45,7 @@
                     <x-admin::form
                         :action="route('admin.masterdata.aliases.index')"
                         method="GET"
+                        @submit="resolve"
                     >
                         <div class="grid grid-cols-3 gap-4 max-lg:grid-cols-1">
                             <x-admin::form.control-group>
@@ -127,19 +128,12 @@
                         </button>
                     </x-admin::form>
 
-                    @if ($resolution !== null)
-                        <p
-                            class="mt-4 text-sm text-gray-800 dark:text-white"
-                            role="status"
-                            v-pre
-                        >
-                            @if ($resolution['target'] !== null)
-                                {{ trans('masterdata::app.aliases.resolve.found', ['term' => $resolution['term'], 'target' => $resolution['target']]) }}
-                            @else
-                                {{ trans('masterdata::app.aliases.resolve.not-found', ['term' => $resolution['term']]) }}
-                            @endif
-                        </p>
-                    @endif
+                    <p
+                        v-if="resolution"
+                        class="mt-4 text-sm text-gray-800 dark:text-white"
+                        role="status"
+                        v-text="resolution"
+                    ></p>
                 </div>
 
                 <x-admin::datagrid
@@ -397,6 +391,8 @@
                         current: {},
 
                         scopeType: null,
+
+                        resolution: @json($resolutionMessage),
                     };
                 },
 
@@ -419,6 +415,25 @@
                 },
 
                 methods: {
+                    resolve(values, { evt }) {
+                        const form = evt.target;
+
+                        const buttons = form.querySelectorAll('button[type="submit"], button:not([type])');
+
+                        buttons.forEach((button) => button.disabled = true);
+
+                        this.$axios.get(form.action, {
+                            params: new URLSearchParams(new FormData(form)),
+                            headers: { 'X-Masterdata-Resolve': 'true', 'Accept': 'application/json' },
+                        })
+                            .then(({ data }) => this.resolution = data.message)
+                            .catch((error) => this.$emitter.emit('add-flash', {
+                                type: 'error',
+                                message: error.response?.data?.message ?? @json(trans('admin::app.components.form.ajax-error')),
+                            }))
+                            .finally(() => buttons.forEach((button) => button.disabled = false));
+                    },
+
                     openModal(record) {
                         this.current = record
                             ? {

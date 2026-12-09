@@ -36,7 +36,7 @@ class CrosswalkController extends Controller
      *
      * A type the role may not view and a record the admin may not see both show the not-found state.
      */
-    public function index(CrosswalkLookupRequest $request): View
+    public function index(CrosswalkLookupRequest $request): View|string
     {
         $admin = $this->admin();
 
@@ -64,11 +64,13 @@ class CrosswalkController extends Controller
             ];
         }
 
-        return view('masterdata::crosswalk.index', [
+        $view = view('masterdata::crosswalk.index', [
             'typeOptions'   => $this->entityTypeRepository->options($admin instanceof Admin ? $this->entityTypePermissions->visibleEntityTypeIds($admin) : []),
             'lookup'        => $request->isLookup() ? $request->validated() : [],
             'result'        => $result,
         ]);
+
+        return $request->ajax() ? $view->fragment('result') : $view;
     }
 
     /**
