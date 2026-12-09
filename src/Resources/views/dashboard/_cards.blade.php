@@ -2,6 +2,7 @@
     <x-admin::card
         :url="route('admin.masterdata.records.index', $entityType->code)"
         target="_self"
+        class="dark:!bg-cherry-700"
         :icon="$entityType->icon ?: 'icon-dashboard'"
         :icon-url="$entityType->libraryIcon?->url()"
         :icon-mask="$entityType->libraryIcon?->isVector() ?? true"
