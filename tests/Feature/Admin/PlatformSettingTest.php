@@ -103,3 +103,23 @@ it('drops a menu parent from the sidebar once every child is hidden', function (
         ->not->toContain(trans('admin::app.components.layouts.sidebar.catalog'))
         ->not->toContain(trans('ai-agent::app.menu.ai-agent'));
 });
+
+it('shows the catalog settings rows only while the catalog module is on', function (string $modules, bool $shown) {
+    $this->setPlatformModules($modules);
+
+    app()->forgetScopedInstances();
+
+    $this->loginAsAdmin();
+
+    $page = $this->get(route('admin.settings.system.index'))->assertOk();
+
+    $assert = $shown ? 'assertSee' : 'assertDontSee';
+
+    $page->{$assert}(trans('passport::app.configuration.dpp-section.title'))
+        ->{$assert}(route('admin.settings.system.edit', 'system.completeness'));
+
+    $this->get(route('admin.settings.system.edit', 'system.completeness'))->assertStatus($shown ? 200 : 404);
+})->with([
+    'with the catalog' => ['pim,mdm', true],
+    'master data only' => ['mdm', false],
+]);

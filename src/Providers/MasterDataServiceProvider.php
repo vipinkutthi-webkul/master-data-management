@@ -93,6 +93,11 @@ class MasterDataServiceProvider extends ServiceProvider
     protected const array PLATFORM_JOB_TYPES = ['users', 'roles', 'locales', 'channels', 'currencies'];
 
     /**
+     * System Settings rows that only the catalog uses.
+     */
+    protected const array CATALOG_SETTINGS = ['digital_product_passport', 'system.completeness'];
+
+    /**
      * Bootstrap services.
      */
     public function boot(): void
@@ -126,6 +131,8 @@ class MasterDataServiceProvider extends ServiceProvider
         $this->registerImportSamples();
 
         $this->tagUntaggedJobTypesAsCatalog();
+
+        $this->app->booted(fn () => $this->tagCatalogSettingsRows());
 
         AttributeOptionProxy::modelClass()::addGlobalScope(new HideRetiredAttributeOptions);
 
@@ -460,5 +467,22 @@ class MasterDataServiceProvider extends ServiceProvider
                 }
             }
         }
+    }
+
+    /**
+     * Core leaves these System Settings rows without a `module` tag, so they stay on the page in master data mode
+     * although only the catalog uses them. Tag them as catalog rows.
+     */
+    protected function tagCatalogSettingsRows(): void
+    {
+        $rows = (array) config('system_settings', []);
+
+        foreach ($rows as $index => $row) {
+            if (in_array($row['key'] ?? null, self::CATALOG_SETTINGS, true)) {
+                $rows[$index]['module'] ??= 'pim';
+            }
+        }
+
+        config(['system_settings' => $rows]);
     }
 }
