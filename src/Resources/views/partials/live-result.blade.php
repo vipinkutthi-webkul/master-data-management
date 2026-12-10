@@ -62,7 +62,7 @@
                     this.$axios.get(form.action, {
                         params,
                         responseType: 'text',
-                        headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'text/html' },
+                        headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
                         transformResponse: (data) => data,
                     })
                         .then(({ data }) => {
