@@ -10,13 +10,14 @@
         ajax="true"
     >
         <x-admin::layouts.edit-page-header
-            :title="trans('masterdata::app.records.create.title', ['type' => $entityType->name ?: $entityType->code])"
+            :title="\Webkul\MasterDataManagement\Support\VueText::inert(trans('masterdata::app.records.create.title', ['type' => $entityType->name ?: $entityType->code]))"
             :back-url="route('admin.masterdata.records.index', $entityType->code)"
             :back-label="trans('admin::app.account.edit.back-btn')"
             :save-label="trans('masterdata::app.records.create.save-btn')"
             form="record-create-form"
             :sticky="false"
-        />
+        >
+        </x-admin::layouts.edit-page-header>
 
         @include('masterdata::records._form', ['record' => null])
     </x-admin::form>

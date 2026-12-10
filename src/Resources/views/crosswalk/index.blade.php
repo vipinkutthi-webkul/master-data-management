@@ -109,7 +109,7 @@
     <template v-slot:result>
     @fragment('result')
     @if ($result !== null)
-        <div class="mt-3.5 p-4 bg-white dark:bg-cherry-900 rounded box-shadow">
+        <div class="mt-3.5 p-4 bg-white dark:bg-cherry-900 rounded box-shadow" v-pre>
             @if ($result['record'] === null)
                 <p
                     class="text-sm text-gray-600 dark:text-gray-300"

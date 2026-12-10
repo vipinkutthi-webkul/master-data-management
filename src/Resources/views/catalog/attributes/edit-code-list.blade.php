@@ -49,7 +49,7 @@
                 @lang('masterdata::app.attribute-card.retired', ['count' => $summary['total']])
             </p>
 
-            <ul class="flex flex-col gap-1 text-sm text-gray-800 dark:text-white">
+            <ul class="flex flex-col gap-1 text-sm text-gray-800 dark:text-white" v-pre>
                 @foreach ($summary['retired'] as $code => $label)
                     <li>
                         {{ $label }}

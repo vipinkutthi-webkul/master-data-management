@@ -20,8 +20,8 @@
         <x-admin::table.tbody>
             @foreach ($merges as $merge)
                 <x-admin::table.tbody.tr>
-                    <x-admin::table.td>{{ $merge->merged?->code }}</x-admin::table.td>
-                    <x-admin::table.td>{{ $merge->merged?->label }}</x-admin::table.td>
+                    <x-admin::table.td v-pre>{{ $merge->merged?->code }}</x-admin::table.td>
+                    <x-admin::table.td v-pre>{{ $merge->merged?->label }}</x-admin::table.td>
                     <x-admin::table.td>{{ $merge->merged_at }}</x-admin::table.td>
 
                     @if ($canUnmerge)

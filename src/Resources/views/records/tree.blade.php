@@ -4,7 +4,7 @@
     </x-slot>
 
     <x-admin::layouts.edit-page-header
-        :title="trans('masterdata::app.hierarchies.tree.title', ['type' => $entityType->name ?: $entityType->code])"
+        :title="\Webkul\MasterDataManagement\Support\VueText::inert(trans('masterdata::app.hierarchies.tree.title', ['type' => $entityType->name ?: $entityType->code]))"
         :back-url="route('admin.masterdata.records.index', $entityType->code)"
         :back-label="trans('admin::app.account.edit.back-btn')"
         :sticky="false"
@@ -19,7 +19,7 @@
                             aria-label="{{ trans('masterdata::app.hierarchies.tree.switch') }}"
                             aria-haspopup="menu"
                         >
-                            <span>{{ $current->displayLabel() }}</span>
+                            <span v-pre>{{ $current->displayLabel() }}</span>
 
                             <span class="icon-chevron-down text-2xl" aria-hidden="true"></span>
                         </button>
@@ -32,6 +32,7 @@
                                     href="{{ route('admin.masterdata.records.tree', ['entity_type' => $entityType->code, 'hierarchy' => $option['id']]) }}"
                                     class="block px-4 py-2 text-sm font-normal hover:bg-primary-50 dark:hover:bg-cherry-800 {{ $option['id'] === $current->id ? 'font-semibold text-primary-700 dark:text-primary-400' : 'text-gray-600 dark:text-gray-300' }}"
                                     @if ($option['id'] === $current->id) aria-current="page" @endif
+                                    v-pre
                                 >
                                     {{ $option['label'] }}
                                 </a>
@@ -50,7 +51,7 @@
                 :description="trans('masterdata::app.hierarchies.tree.empty-info')"
             />
         @else
-            <p class="mb-3 text-base text-gray-800 dark:text-white font-semibold">
+            <p class="mb-3 text-base text-gray-800 dark:text-white font-semibold" v-pre>
                 {{ $current->displayLabel() }}
             </p>
 

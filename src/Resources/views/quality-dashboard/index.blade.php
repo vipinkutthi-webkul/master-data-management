@@ -63,7 +63,7 @@
                     <x-admin::table.tbody>
                         @foreach ($workload as $row)
                             <x-admin::table.tbody.tr>
-                                <x-admin::table.td>
+                                <x-admin::table.td v-pre>
                                     {{ $row['steward_name'] ?? trans('masterdata::app.quality-dashboard.workload.unassigned') }}
                                 </x-admin::table.td>
 

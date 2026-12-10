@@ -38,7 +38,7 @@
         <x-admin::table.tbody>
             @foreach ($placements as $placement)
                 <x-admin::table.tbody.tr>
-                    <x-admin::table.td>{{ $placement['hierarchy']->displayLabel() }}</x-admin::table.td>
+                    <x-admin::table.td v-pre>{{ $placement['hierarchy']->displayLabel() }}</x-admin::table.td>
 
                     <x-admin::table.td class="!whitespace-normal">
                         @if (! $placement['placed'])
@@ -49,6 +49,7 @@
                             <nav
                                 aria-label="{{ trans('masterdata::app.hierarchies.record.path') }}"
                                 class="flex flex-wrap items-center gap-1.5 text-sm"
+                                v-pre
                             >
                                 @foreach ($placement['trail'] as $item)
                                     <a
@@ -96,7 +97,7 @@
                                         </x-slot>
 
                                         <x-slot:header>
-                                            <p class="text-lg text-gray-800 dark:text-white font-bold">
+                                            <p class="text-lg text-gray-800 dark:text-white font-bold" v-pre>
                                                 {{ trans('masterdata::app.hierarchies.record.place-title', ['hierarchy' => $placement['hierarchy']->displayLabel()]) }}
                                             </p>
                                         </x-slot>

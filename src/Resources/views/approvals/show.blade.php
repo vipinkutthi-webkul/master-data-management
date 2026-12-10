@@ -105,10 +105,10 @@
                         <x-admin::table.tbody>
                             @foreach ($rows as $row)
                                 <x-admin::table.tbody.tr>
-                                    <x-admin::table.td class="font-semibold">{{ $row['label'] }}</x-admin::table.td>
+                                    <x-admin::table.td v-pre class="font-semibold">{{ $row['label'] }}</x-admin::table.td>
 
                                     @foreach (['before' => 'text-danger', 'after' => 'text-success'] as $side => $tone)
-                                        <x-admin::table.td class="!whitespace-normal">
+                                        <x-admin::table.td v-pre class="!whitespace-normal">
                                             @if ($row[$side.'_url'] ?? null)
                                                 <a
                                                     href="{{ $row[$side.'_url'] }}"
@@ -139,7 +139,7 @@
                     @lang('masterdata::app.approvals.show.details')
                 </p>
 
-                <dl class="grid grid-cols-[1fr_2fr] gap-x-4 gap-y-3 text-sm">
+                <dl class="grid grid-cols-[1fr_2fr] gap-x-4 gap-y-3 text-sm" v-pre>
                     <dt class="font-semibold text-gray-800 dark:text-white">@lang('masterdata::app.approvals.datagrid.status')</dt>
                     <dd>
                         <x-admin::badge :variant="$changeRequest->status->badgeVariant()">

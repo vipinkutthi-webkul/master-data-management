@@ -4,7 +4,7 @@
     </x-slot>
 
     <x-admin::layouts.edit-page-header
-        :title="trans('masterdata::app.matching.show.title', ['id' => $candidate->external_id])"
+        :title="\Webkul\MasterDataManagement\Support\VueText::inert(trans('masterdata::app.matching.show.title', ['id' => $candidate->external_id]))"
         :back-url="route('admin.masterdata.matching.index')"
         :back-label="trans('admin::app.account.edit.back-btn')"
         :sticky="false"
@@ -113,6 +113,7 @@
                                     <p
                                         class="text-sm text-amber-700 dark:text-amber-400"
                                         data-create-blocked
+                                        v-pre
                                     >
                                         @lang('masterdata::app.matching.show.blocked-info', ['fields' => implode(', ', $missing['blocked'])])
                                     </p>
@@ -148,7 +149,7 @@
 
                 @if (! $candidate->isPending())
                     @if ($matched)
-                        <p class="text-sm text-gray-600 dark:text-gray-300">
+                        <p class="text-sm text-gray-600 dark:text-gray-300" v-pre>
                             <a
                                 href="{{ route('admin.masterdata.records.edit', $matched->uuid) }}"
                                 class="text-primary-600 hover:text-primary-700 dark:text-primary-400"
@@ -178,7 +179,7 @@
                                 @php($suggestion = $row['suggestion'])
 
                                 <x-admin::table.tbody.tr>
-                                    <x-admin::table.td>
+                                    <x-admin::table.td v-pre>
                                         <a
                                             href="{{ route('admin.masterdata.records.edit', $suggestion->record->uuid) }}"
                                             class="text-primary-600 hover:text-primary-700 dark:text-primary-400"
@@ -187,7 +188,7 @@
                                         </a>
                                     </x-admin::table.td>
 
-                                    <x-admin::table.td>{{ $suggestion->record->label }}</x-admin::table.td>
+                                    <x-admin::table.td v-pre>{{ $suggestion->record->label }}</x-admin::table.td>
 
                                     <x-admin::table.td>
                                         <x-admin::badge :variant="$suggestion->score >= 0.9 ? 'success' : ($suggestion->score >= 0.7 ? 'info' : 'neutral')">
@@ -222,7 +223,7 @@
                     @lang('masterdata::app.matching.show.details')
                 </p>
 
-                <dl class="grid grid-cols-[1fr_2fr] gap-x-4 gap-y-3 text-sm">
+                <dl class="grid grid-cols-[1fr_2fr] gap-x-4 gap-y-3 text-sm" v-pre>
                     <dt class="font-semibold text-gray-800 dark:text-white">@lang('masterdata::app.matching.fields.status')</dt>
                     <dd>
                         <x-admin::badge :variant="$candidate->status->badgeVariant()">
@@ -262,7 +263,7 @@
                 @endif
 
                 @unless ($candidate->isPending())
-                    <p class="mt-4 text-sm text-gray-600 dark:text-gray-300">
+                    <p class="mt-4 text-sm text-gray-600 dark:text-gray-300" v-pre>
                         {{ trans('masterdata::app.matching.show.resolved', [
                             'status' => trans('masterdata::app.matching.statuses.'.$candidate->status->value),
                             'admin'  => $candidate->resolvedBy?->name ?? trans('masterdata::app.matching.show.unknown-admin'),

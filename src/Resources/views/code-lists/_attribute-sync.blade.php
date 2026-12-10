@@ -98,7 +98,7 @@
         @endif
 
         @if ($link->status === CodeListAttributeLink::STATUS_FAILED && $link->last_error)
-            <p class="mt-1 text-xs text-red-600 dark:text-red-400">
+            <p class="mt-1 text-xs text-red-600 dark:text-red-400" v-pre>
                 {{ $link->last_error }}
             </p>
         @endif

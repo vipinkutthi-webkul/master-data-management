@@ -4,12 +4,12 @@
     </x-slot>
 
     <x-admin::layouts.edit-page-header
-        :title="trans('masterdata::app.records.index.title', ['type' => $entityType->name ?: $entityType->code])"
+        :title="\Webkul\MasterDataManagement\Support\VueText::inert(trans('masterdata::app.records.index.title', ['type' => $entityType->name ?: $entityType->code]))"
         :sticky="false"
     >
         @if ($canSwitchType)
             <x-slot:heading>
-                <span class="sr-only">{{ trans('masterdata::app.records.index.title', ['type' => $entityType->name ?: $entityType->code]) }}</span>
+                <span class="sr-only" v-pre>{{ trans('masterdata::app.records.index.title', ['type' => $entityType->name ?: $entityType->code]) }}</span>
 
                 <div class="w-72 max-w-full text-sm font-normal">
                     <x-masterdata::picker-wrapper>

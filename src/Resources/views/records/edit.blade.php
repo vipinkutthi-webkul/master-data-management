@@ -22,7 +22,7 @@
 
     <x-slot:pageHeader>
         <x-admin::layouts.edit-page-header
-            :title="trans('masterdata::app.records.edit.title', ['code' => $record->code])"
+            :title="\Webkul\MasterDataManagement\Support\VueText::inert(trans('masterdata::app.records.edit.title', ['code' => $record->code]))"
             :back-url="route('admin.masterdata.records.index', $record->entityType->code)"
             :back-label="trans('admin::app.account.edit.back-btn')"
             :save-label="$editable && $activeTab === 'general' ? trans('masterdata::app.records.edit.save-btn') : null"
@@ -56,7 +56,7 @@
                     @endif
 
                     @if ($dataOwner !== null)
-                        <x-admin::badge variant="info" class="!text-sm">
+                        <x-admin::badge variant="info" class="!text-sm" v-pre>
                             {{ trans('masterdata::app.records.owner-badge', ['name' => $dataOwner]) }}
                         </x-admin::badge>
                     @endif
@@ -144,7 +144,7 @@
                     :title="trans('masterdata::app.records.tabs.general')"
                     :is-selected="true"
                 >
-                    <dl class="grid grid-cols-[1fr_2fr] gap-x-6 gap-y-3 text-sm">
+                    <dl class="grid grid-cols-[1fr_2fr] gap-x-6 gap-y-3 text-sm" v-pre>
                         <dt class="font-semibold text-gray-800 dark:text-white">@lang('masterdata::app.records.fields.type')</dt>
                         <dd class="text-gray-600 dark:text-gray-300">{{ $record->entityType->name ?: $record->entityType->code }}</dd>
 
@@ -178,9 +178,9 @@
                             <x-admin::table.tbody>
                                 @foreach ($valueRows as $row)
                                     <x-admin::table.tbody.tr>
-                                        <x-admin::table.td>{{ $row['key'] }}</x-admin::table.td>
-                                        <x-admin::table.td>{{ $row['locale'] }}</x-admin::table.td>
-                                        <x-admin::table.td class="!whitespace-normal">
+                                        <x-admin::table.td v-pre>{{ $row['key'] }}</x-admin::table.td>
+                                        <x-admin::table.td v-pre>{{ $row['locale'] }}</x-admin::table.td>
+                                        <x-admin::table.td class="!whitespace-normal" v-pre>
                                             @if ($row['url'])
                                                 <a href="{{ $row['url'] }}" class="text-primary-700 dark:text-primary-400">{{ $row['value'] }}</a>
                                             @else

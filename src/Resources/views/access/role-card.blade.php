@@ -31,8 +31,8 @@
                 <x-admin::table.tbody>
                     @foreach ($accessGrants as $accessGrant)
                         <x-admin::table.tbody.tr>
-                            <x-admin::table.td>{{ trim(($accessGrant->record?->code ?? '').' '.($accessGrant->record?->label ?? '')) }}</x-admin::table.td>
-                            <x-admin::table.td>{{ $accessGrant->entityType?->name ?: ($accessGrant->entityType?->code ?? trans('masterdata::app.access.form.any-entity-type')) }}</x-admin::table.td>
+                            <x-admin::table.td v-pre>{{ trim(($accessGrant->record?->code ?? '').' '.($accessGrant->record?->label ?? '')) }}</x-admin::table.td>
+                            <x-admin::table.td v-pre>{{ $accessGrant->entityType?->name ?: ($accessGrant->entityType?->code ?? trans('masterdata::app.access.form.any-entity-type')) }}</x-admin::table.td>
                             <x-admin::table.td>{{ collect($accessGrant->actions)->map(fn ($action) => trans('masterdata::app.access.actions.'.$action))->implode(', ') }}</x-admin::table.td>
 
                             @if ($canRemoveGrant)

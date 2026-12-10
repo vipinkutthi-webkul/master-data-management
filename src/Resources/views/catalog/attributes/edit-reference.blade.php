@@ -14,7 +14,7 @@
 @if ($reference)
     <x-admin::accordion :title="trans('masterdata::app.attribute-type.settings')">
         <x-slot:content>
-            <dl class="flex flex-col gap-3 text-sm text-gray-800 dark:text-white">
+            <dl class="flex flex-col gap-3 text-sm text-gray-800 dark:text-white" v-pre>
                 <div>
                     <dt class="text-xs text-gray-500 dark:text-gray-400">@lang('masterdata::app.attribute-type.entity-type')</dt>
                     <dd class="font-semibold">{{ $entityTypeName }}</dd>

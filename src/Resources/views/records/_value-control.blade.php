@@ -3,6 +3,7 @@
         :class="$field['required'] ? 'required' : ''"
         :localizable="$field['locale'] !== null ? 'true' : null"
         :current-locale-code="$field['locale']"
+        v-pre
     >
         {{ $field['label'] }}
     </x-admin::form.control-group.label>
@@ -171,7 +172,7 @@
             @break
 
         @default
-            <p class="text-sm text-gray-600 dark:text-gray-300">
+            <p class="text-sm text-gray-600 dark:text-gray-300" v-pre>
                 {{ $field['display'] }}
             </p>
 
@@ -183,7 +184,7 @@
     <x-admin::form.control-group.error :control-name="$field['name']" />
 
     @if ($field['help'])
-        <x-masterdata::hint class="mt-1">
+        <x-masterdata::hint class="mt-1" v-pre>
             {{ $field['help'] }}
         </x-masterdata::hint>
     @endif

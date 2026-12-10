@@ -16,7 +16,7 @@
 
         @foreach ($groups as $group)
             <div class="p-4 bg-white dark:bg-cherry-900 rounded box-shadow">
-                <p class="mb-4 text-base text-gray-800 dark:text-white font-semibold">
+                <p class="mb-4 text-base text-gray-800 dark:text-white font-semibold" v-pre>
                     {{ $group['group'] ?? (count($groups) > 1 ? trans('masterdata::app.records.form.other-group') : trans('masterdata::app.records.form.values')) }}
                 </p>
 
@@ -48,9 +48,9 @@
                     <x-admin::table.tbody>
                         @foreach ($otherValues as $row)
                             <x-admin::table.tbody.tr>
-                                <x-admin::table.td>{{ $row['key'] }}</x-admin::table.td>
-                                <x-admin::table.td>{{ $row['locale'] }}</x-admin::table.td>
-                                <x-admin::table.td class="!whitespace-normal">{{ $row['value'] }}</x-admin::table.td>
+                                <x-admin::table.td v-pre>{{ $row['key'] }}</x-admin::table.td>
+                                <x-admin::table.td v-pre>{{ $row['locale'] }}</x-admin::table.td>
+                                <x-admin::table.td v-pre class="!whitespace-normal">{{ $row['value'] }}</x-admin::table.td>
                             </x-admin::table.tbody.tr>
                         @endforeach
                     </x-admin::table.tbody>
@@ -91,7 +91,7 @@
                         @lang('masterdata::app.help.records.code')
                     </x-masterdata::hint>
                 @elseif ($codeMode['generated'])
-                    <p class="text-sm text-gray-600 dark:text-gray-300">
+                    <p class="text-sm text-gray-600 dark:text-gray-300" v-pre>
                         {{ $codeMode['hint'] }}
                     </p>
                 @else
@@ -127,7 +127,7 @@
                         />
                     @endunless
 
-                    <x-masterdata::hint class="mt-1">
+                    <x-masterdata::hint class="mt-1" v-pre>
                         {{ trans('masterdata::app.records.form.label-from-field', ['field' => $labelField->label ?: $labelField->code]) }}
                     </x-masterdata::hint>
                 @else

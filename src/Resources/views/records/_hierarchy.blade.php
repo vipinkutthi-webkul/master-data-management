@@ -87,7 +87,7 @@
         </p>
 
         @if ($childTypes !== [])
-            <div class="flex flex-wrap items-center gap-3 text-sm">
+            <div class="flex flex-wrap items-center gap-3 text-sm" v-pre>
                 @foreach ($childTypes as $childType)
                     <a
                         href="{{ $childType['url'] }}"
@@ -100,58 +100,60 @@
         @endif
     </div>
 
-    @if ($hierarchy['children']->isEmpty())
-        <x-admin::list.empty-state
-            :title="trans('masterdata::app.hierarchy.empty-children')"
-            :description="$childTypes === []
-                ? trans('masterdata::app.hierarchy.empty-children-none', ['type' => $record->entityType->name ?: $record->entityType->code])
-                : trans('masterdata::app.hierarchy.empty-children-types', ['children' => implode(', ', array_column($childTypes, 'name')), 'type' => $record->entityType->name ?: $record->entityType->code])"
-        />
-    @else
-        <x-admin::table>
-            <x-admin::table.thead class="text-sm font-medium dark:bg-gray-800">
-                <x-admin::table.thead.tr>
-                    <x-admin::table.th>@lang('masterdata::app.records.fields.code')</x-admin::table.th>
-                    <x-admin::table.th>@lang('masterdata::app.records.fields.label')</x-admin::table.th>
-                    <x-admin::table.th>@lang('masterdata::app.records.fields.type')</x-admin::table.th>
-                    <x-admin::table.th>@lang('masterdata::app.records.fields.status')</x-admin::table.th>
-                </x-admin::table.thead.tr>
-            </x-admin::table.thead>
+    <div v-pre>
+        @if ($hierarchy['children']->isEmpty())
+            <x-admin::list.empty-state
+                :title="trans('masterdata::app.hierarchy.empty-children')"
+                :description="$childTypes === []
+                    ? trans('masterdata::app.hierarchy.empty-children-none', ['type' => $record->entityType->name ?: $record->entityType->code])
+                    : trans('masterdata::app.hierarchy.empty-children-types', ['children' => implode(', ', array_column($childTypes, 'name')), 'type' => $record->entityType->name ?: $record->entityType->code])"
+            />
+        @else
+            <x-admin::table>
+                <x-admin::table.thead class="text-sm font-medium dark:bg-gray-800">
+                    <x-admin::table.thead.tr>
+                        <x-admin::table.th>@lang('masterdata::app.records.fields.code')</x-admin::table.th>
+                        <x-admin::table.th>@lang('masterdata::app.records.fields.label')</x-admin::table.th>
+                        <x-admin::table.th>@lang('masterdata::app.records.fields.type')</x-admin::table.th>
+                        <x-admin::table.th>@lang('masterdata::app.records.fields.status')</x-admin::table.th>
+                    </x-admin::table.thead.tr>
+                </x-admin::table.thead>
 
-            <x-admin::table.tbody>
-                @foreach ($hierarchy['children'] as $child)
-                    <x-admin::table.tbody.tr>
-                        <x-admin::table.td>
-                            <a
-                                href="{{ route('admin.masterdata.records.edit', $child->uuid) }}"
-                                class="text-primary-600 hover:text-primary-700 dark:text-primary-400"
-                            >
-                                {{ $child->code }}
-                            </a>
-                        </x-admin::table.td>
+                <x-admin::table.tbody>
+                    @foreach ($hierarchy['children'] as $child)
+                        <x-admin::table.tbody.tr>
+                            <x-admin::table.td>
+                                <a
+                                    href="{{ route('admin.masterdata.records.edit', $child->uuid) }}"
+                                    class="text-primary-600 hover:text-primary-700 dark:text-primary-400"
+                                >
+                                    {{ $child->code }}
+                                </a>
+                            </x-admin::table.td>
 
-                        <x-admin::table.td>{{ $child->label }}</x-admin::table.td>
+                            <x-admin::table.td>{{ $child->label }}</x-admin::table.td>
 
-                        <x-admin::table.td>
-                            <x-admin::badge variant="info">
-                                {{ $child->entityType?->name ?: $child->entityType?->code }}
-                            </x-admin::badge>
-                        </x-admin::table.td>
+                            <x-admin::table.td>
+                                <x-admin::badge variant="info">
+                                    {{ $child->entityType?->name ?: $child->entityType?->code }}
+                                </x-admin::badge>
+                            </x-admin::table.td>
 
-                        <x-admin::table.td>
-                            <x-admin::badge :variant="$child->status === \Webkul\MasterDataManagement\Enums\RecordStatus::Active ? 'success' : 'neutral'">
-                                @lang('masterdata::app.records.statuses.'.$child->status->value)
-                            </x-admin::badge>
-                        </x-admin::table.td>
-                    </x-admin::table.tbody.tr>
-                @endforeach
-            </x-admin::table.tbody>
-        </x-admin::table>
+                            <x-admin::table.td>
+                                <x-admin::badge :variant="$child->status === \Webkul\MasterDataManagement\Enums\RecordStatus::Active ? 'success' : 'neutral'">
+                                    @lang('masterdata::app.records.statuses.'.$child->status->value)
+                                </x-admin::badge>
+                            </x-admin::table.td>
+                        </x-admin::table.tbody.tr>
+                    @endforeach
+                </x-admin::table.tbody>
+            </x-admin::table>
 
-        @if ($hierarchy['children']->count() >= $hierarchy['limit'])
-            <p class="mt-2 text-xs text-gray-600 dark:text-gray-300">
-                {{ trans('masterdata::app.hierarchy.children-limited', ['count' => $hierarchy['limit']]) }}
-            </p>
+            @if ($hierarchy['children']->count() >= $hierarchy['limit'])
+                <p class="mt-2 text-xs text-gray-600 dark:text-gray-300">
+                    {{ trans('masterdata::app.hierarchy.children-limited', ['count' => $hierarchy['limit']]) }}
+                </p>
+            @endif
         @endif
-    @endif
+    </div>
 </div>

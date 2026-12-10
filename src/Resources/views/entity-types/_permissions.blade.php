@@ -25,7 +25,7 @@
                 <x-admin::table.tbody>
                     @foreach ($roles as $role)
                         <x-admin::table.tbody.tr>
-                            <x-admin::table.td>{{ $role->name }}</x-admin::table.td>
+                            <x-admin::table.td v-pre>{{ $role->name }}</x-admin::table.td>
 
                             @foreach ($recordActions as $action)
                                 @php

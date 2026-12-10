@@ -106,14 +106,14 @@
         <x-admin::table.tbody>
             @foreach ($xrefs as $xref)
                 <x-admin::table.tbody.tr>
-                    <x-admin::table.td>{{ $xref->code }}</x-admin::table.td>
-                    <x-admin::table.td>{{ $xref->external_id }}</x-admin::table.td>
+                    <x-admin::table.td v-pre>{{ $xref->code }}</x-admin::table.td>
+                    <x-admin::table.td v-pre>{{ $xref->external_id }}</x-admin::table.td>
                     <x-admin::table.td>
                         <x-admin::badge :variant="$xref->status === \Webkul\MasterDataManagement\Enums\XrefStatus::Active->value ? 'success' : 'neutral'">
                             @lang('masterdata::app.records.xref-statuses.'.$xref->status)
                         </x-admin::badge>
                     </x-admin::table.td>
-                    <x-admin::table.td>{{ $xref->last_seen_at }}</x-admin::table.td>
+                    <x-admin::table.td v-pre>{{ $xref->last_seen_at }}</x-admin::table.td>
 
                     @if ($canLinkXrefs)
                         <x-admin::table.td>
