@@ -36,18 +36,20 @@
                     @lang('masterdata::app.records.merge.duplicate')
                 </x-admin::form.control-group.label>
 
-                <x-admin::form.control-group.control
-                    type="select"
-                    name="with"
-                    rules="required"
-                    :value="$merged?->uuid"
-                    :label="trans('masterdata::app.records.merge.duplicate')"
-                    :placeholder="trans('masterdata::app.records.merge.select-duplicate')"
-                    async="true"
-                    :list-route="route('admin.masterdata.records.merge.options', $survivor->uuid)"
-                    track-by="id"
-                    label-by="label"
-                />
+                <x-masterdata::picker-wrapper>
+                    <x-admin::form.control-group.control
+                        type="select"
+                        name="with"
+                        rules="required"
+                        :value="$merged?->uuid"
+                        :label="trans('masterdata::app.records.merge.duplicate')"
+                        :placeholder="trans('masterdata::app.records.merge.select-duplicate')"
+                        async="true"
+                        :list-route="route('admin.masterdata.records.merge.options', $survivor->uuid)"
+                        track-by="id"
+                        label-by="label"
+                    />
+                </x-masterdata::picker-wrapper>
 
                 <x-masterdata::hint class="mt-1">
                     @lang('masterdata::app.help.records.merge-duplicate')

@@ -3,7 +3,6 @@
 namespace Webkul\MasterDataManagement\Repositories;
 
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Collection as BaseCollection;
 use Illuminate\Support\Facades\DB;
 use Webkul\Core\Eloquent\Repository;
 use Webkul\Core\RequestMemo;
@@ -21,20 +20,33 @@ class FieldRepository extends Repository
     }
 
     /**
-     * Select options for every field, labelled `entity_type.field`, as an alias scope.
+     * One page of the fields an alias can be scoped to, labelled `type.field`, matching the term or the given ids.
      *
-     * @return BaseCollection<int, array{id: int, label: string}>
+     * @param  list<int>  $ids
+     * @return array{options: list<array{id: int, label: string}>, page: int, lastPage: int}
      */
-    public function scopeOptions(): BaseCollection
+    public function scopeOptions(string $term, array $ids, int $page, int $perPage): array
     {
-        return DB::table('mdm_fields')
+        [$typeTerm, $fieldTerm] = array_pad(explode('.', $term, 2), 2, null);
+
+        $like = fn (string $value): string => '%'.addcslashes($value, '%_\\').'%';
+
+        $rows = DB::table('mdm_fields')
             ->join('mdm_entity_types', 'mdm_entity_types.id', '=', 'mdm_fields.entity_type_id')
+            ->when($ids !== [], fn ($query) => $query->whereIn('mdm_fields.id', $ids))
+            ->when($ids === [] && $term !== '', fn ($query) => $query->where(fn ($match) => $fieldTerm === null
+                ? $match->whereLike('mdm_fields.code', $like($term))->orWhereLike('mdm_entity_types.code', $like($term))
+                : $match->whereLike('mdm_entity_types.code', $like($typeTerm))->whereLike('mdm_fields.code', $like($fieldTerm))))
             ->orderBy('mdm_entity_types.sort_order')
             ->orderBy('mdm_entity_types.code')
             ->orderBy('mdm_fields.code')
-            ->get(['mdm_fields.id', 'mdm_fields.code', 'mdm_entity_types.code as entity_type_code'])
-            ->map(fn ($row): array => ['id' => (int) $row->id, 'label' => $row->entity_type_code.'.'.$row->code])
-            ->values();
+            ->simplePaginate($perPage, ['mdm_fields.id', 'mdm_fields.code', 'mdm_entity_types.code as entity_type_code'], 'page', $page);
+
+        return [
+            'options'  => array_map(fn ($row): array => ['id' => (int) $row->id, 'label' => $row->entity_type_code.'.'.$row->code], $rows->items()),
+            'page'     => $page,
+            'lastPage' => $rows->hasMorePages() ? $page + 1 : $page,
+        ];
     }
 
     /**

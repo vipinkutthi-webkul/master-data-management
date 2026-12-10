@@ -37,17 +37,19 @@
                                     @lang('masterdata::app.matching.fields.system')
                                 </x-admin::form.control-group.label>
 
-                                <x-admin::form.control-group.control
-                                    type="select"
-                                    name="source_system_id"
-                                    rules="required"
-                                    :label="trans('masterdata::app.matching.fields.system')"
-                                    :placeholder="trans('masterdata::app.crosswalk.fields.select')"
-                                    async="true"
-                                    :list-route="route('admin.masterdata.source_systems.options')"
-                                    track-by="id"
-                                    label-by="label"
-                                />
+                                <x-masterdata::picker-wrapper>
+                                    <x-admin::form.control-group.control
+                                        type="select"
+                                        name="source_system_id"
+                                        rules="required"
+                                        :label="trans('masterdata::app.matching.fields.system')"
+                                        :placeholder="trans('masterdata::app.crosswalk.fields.select')"
+                                        async="true"
+                                        :list-route="route('admin.masterdata.source_systems.options')"
+                                        track-by="id"
+                                        label-by="label"
+                                    />
+                                </x-masterdata::picker-wrapper>
 
                                 <x-masterdata::hint class="mt-1">
                                     @lang('masterdata::app.help.matching.system')
@@ -61,16 +63,19 @@
                                     @lang('masterdata::app.matching.fields.entity-type')
                                 </x-admin::form.control-group.label>
 
-                                <x-admin::form.control-group.control
-                                    type="select"
-                                    name="entity_type_id"
-                                    rules="required"
-                                    :label="trans('masterdata::app.matching.fields.entity-type')"
-                                    :placeholder="trans('masterdata::app.crosswalk.fields.select')"
-                                    :options="json_encode($typeOptions)"
-                                    track-by="id"
-                                    label-by="label"
-                                />
+                                <x-masterdata::picker-wrapper>
+                                    <x-admin::form.control-group.control
+                                        type="select"
+                                        name="entity_type_id"
+                                        rules="required"
+                                        :label="trans('masterdata::app.matching.fields.entity-type')"
+                                        :placeholder="trans('masterdata::app.crosswalk.fields.select')"
+                                        async="true"
+                                        :list-route="route('admin.masterdata.option_lists.entity_types', ['for' => 'matching'])"
+                                        track-by="id"
+                                        label-by="label"
+                                    />
+                                </x-masterdata::picker-wrapper>
 
                                 <x-masterdata::hint class="mt-1">
                                     @lang('masterdata::app.help.matching.entity-type')

@@ -357,7 +357,9 @@ it('names the allowed parent type options, falling back to the code of an unname
     $unnamed = $repository->create(['code' => $this->uniqueCode('site')]);
     $type = $repository->create(['code' => $this->uniqueCode('line')]);
 
-    $labels = collect($this->get(route('admin.masterdata.entity_types.edit', $type->id))->assertOk()->viewData('parentOptions'))
+    $prefix = [$named->code, $unnamed->code, $type->code];
+
+    $labels = collect($prefix)->flatMap(fn (string $code): array => $this->getJson(route('admin.masterdata.option_lists.form_options', ['for' => 'parents', 'except' => $type->id, 'query' => $code]))->assertOk()->json('options'))
         ->pluck('label', 'id');
 
     expect($labels[$named->id])->toBe('Plant')
@@ -365,15 +367,18 @@ it('names the allowed parent type options, falling back to the code of an unname
         ->and($labels)->not->toHaveKey($type->id);
 });
 
-it('keeps a saved parent type among the options even beyond the option limit', function () {
+it('shows a saved parent type on the form without loading the others', function () {
+    $this->loginAsAdmin();
+
     $repository = app(EntityTypeRepository::class);
-    $repository->create(['code' => $this->uniqueCode('first'), 'sort_order' => 0]);
+    $other = $repository->create(['code' => $this->uniqueCode('first'), 'sort_order' => 0]);
     $parent = $repository->create(['code' => $this->uniqueCode('last'), 'sort_order' => 9999]);
+    $type = $repository->create(['code' => $this->uniqueCode('line'), 'allowed_parent_type_ids' => [$parent->id]]);
 
-    $ids = array_column($repository->nameOptions(1, null, [$parent->id]), 'id');
-
-    expect($ids)->toHaveCount(2)
-        ->and($ids)->toContain($parent->id);
+    $this->get(route('admin.masterdata.entity_types.edit', $type->id))
+        ->assertOk()
+        ->assertSee($parent->code)
+        ->assertDontSee($other->code);
 });
 
 it('finds a target type option by its name or its code', function (string $by) {

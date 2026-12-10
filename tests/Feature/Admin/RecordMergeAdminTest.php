@@ -122,3 +122,18 @@ it('compares stored values as readable text rather than raw data', function () {
     expect($preview['active']['merged'])->toBe('false')
         ->and($preview['plant']['merged'])->toBe('PLANT-1');
 });
+
+it('pages the merge candidates', function () {
+    $this->loginAsAdmin();
+
+    foreach (range(1, 20) as $number) {
+        app(RecordWriter::class)->create($this->type->fresh(), ['values' => ['common' => ['name' => 'Extra '.$number]]], null);
+    }
+
+    $first = $this->getJson(route('admin.masterdata.records.merge.options', $this->survivor->uuid))->assertOk();
+    $second = $this->getJson(route('admin.masterdata.records.merge.options', [$this->survivor->uuid, 'page' => 2]))->assertOk();
+
+    expect($first->json('options'))->toHaveCount(20)
+        ->and($first->json('lastPage'))->toBe(2)
+        ->and($second->json('options'))->toHaveCount(1);
+});

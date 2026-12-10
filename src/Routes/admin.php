@@ -19,6 +19,7 @@ use Webkul\MasterDataManagement\Http\Controllers\Admin\ImportFilterController;
 use Webkul\MasterDataManagement\Http\Controllers\Admin\MatchingController;
 use Webkul\MasterDataManagement\Http\Controllers\Admin\MatchRuleController;
 use Webkul\MasterDataManagement\Http\Controllers\Admin\ModelTransferController;
+use Webkul\MasterDataManagement\Http\Controllers\Admin\OptionListController;
 use Webkul\MasterDataManagement\Http\Controllers\Admin\QualityController;
 use Webkul\MasterDataManagement\Http\Controllers\Admin\QualityDashboardController;
 use Webkul\MasterDataManagement\Http\Controllers\Admin\RecordController;
@@ -123,6 +124,7 @@ Route::group(['middleware' => ['admin'], 'prefix' => config('app.admin_url')], f
 
         Route::controller(AliasController::class)->prefix('code-lists/aliases')->group(function (): void {
             Route::get('', 'index')->name('admin.masterdata.aliases.index');
+            Route::get('field-options', 'fieldOptions')->name('admin.masterdata.aliases.field_options');
             Route::post('', 'store')->name('admin.masterdata.aliases.store');
             Route::put('{id}', 'update')->name('admin.masterdata.aliases.update')->whereNumber('id');
             Route::delete('{id}', 'destroy')->name('admin.masterdata.aliases.destroy')->whereNumber('id');
@@ -154,6 +156,7 @@ Route::group(['middleware' => ['admin'], 'prefix' => config('app.admin_url')], f
             ->whereNumber('attributeId');
 
         Route::controller(RecordController::class)->prefix('records')->group(function (): void {
+            Route::get('type-options', 'typeOptions')->name('admin.masterdata.records.type_options');
             Route::get('{entity_type}', 'index')->name('admin.masterdata.records.index')->where('entity_type', '[A-Za-z0-9_\-]+');
             Route::get('{entity_type}/create', 'create')->name('admin.masterdata.records.create')->where('entity_type', '[A-Za-z0-9_\-]+');
             Route::get('{entity_type}/options', 'options')->name('admin.masterdata.records.options')->where('entity_type', '[A-Za-z0-9_\-]+');
@@ -200,6 +203,12 @@ Route::group(['middleware' => ['admin'], 'prefix' => config('app.admin_url')], f
             Route::get('{id}/file/{side}/{fieldCode}', 'file')->name('admin.masterdata.approvals.file')->whereNumber('id')->whereIn('side', ['before', 'after'])->where('fieldCode', '[A-Za-z0-9_\-]+');
             Route::post('{id}/approve', 'approve')->name('admin.masterdata.approvals.approve')->whereNumber('id');
             Route::post('{id}/reject', 'reject')->name('admin.masterdata.approvals.reject')->whereNumber('id');
+        });
+
+        Route::controller(OptionListController::class)->prefix('option-lists')->group(function (): void {
+            Route::get('entity-types', 'entityTypes')->name('admin.masterdata.option_lists.entity_types');
+            Route::get('source-codes', 'sourceCodes')->name('admin.masterdata.option_lists.source_codes');
+            Route::get('form-options', 'formOptions')->name('admin.masterdata.option_lists.form_options');
         });
 
         Route::get('crosswalk', [CrosswalkController::class, 'index'])->name('admin.masterdata.crosswalk.index');

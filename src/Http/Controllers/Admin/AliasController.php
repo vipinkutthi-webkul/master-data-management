@@ -12,6 +12,7 @@ use Webkul\MasterDataManagement\Enums\AliasScope;
 use Webkul\MasterDataManagement\Http\Controllers\Concerns\RespondsWithRedirect;
 use Webkul\MasterDataManagement\Http\Requests\AliasRequest;
 use Webkul\MasterDataManagement\Http\Requests\AliasResolveRequest;
+use Webkul\MasterDataManagement\Http\Requests\SelectOptionsRequest;
 use Webkul\MasterDataManagement\Repositories\AliasRepository;
 use Webkul\MasterDataManagement\Repositories\FieldRepository;
 use Webkul\MasterDataManagement\Services\AliasResolver;
@@ -68,11 +69,25 @@ class AliasController extends Controller
                 fn (AliasScope $scope): array => ['id' => $scope->value, 'label' => trans('masterdata::app.aliases.scopes.'.$scope->value)],
                 AliasScope::cases()
             ),
-            'fieldOptions'  => $this->fieldRepository->scopeOptions(),
             'localeOptions' => $this->localeRepository->getActiveLocales()
                 ->map(fn ($locale): array => ['id' => $locale->code, 'label' => $locale->name])
                 ->values(),
         ]);
+    }
+
+    /**
+     * The fields an alias can be scoped to, one page at a time.
+     */
+    public function fieldOptions(SelectOptionsRequest $request): JsonResponse
+    {
+        abort_unless(bouncer()->hasPermission('masterdata.code_lists.edit'), 403);
+
+        return new JsonResponse($this->fieldRepository->scopeOptions(
+            (string) $request->term(),
+            $request->ids(),
+            $request->pageNumber(),
+            SelectOptionsRequest::PER_PAGE,
+        ));
     }
 
     /**

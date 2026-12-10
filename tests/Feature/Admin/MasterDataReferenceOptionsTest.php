@@ -86,3 +86,12 @@ it('rejects guests', function () {
 
     $this->getJson(route('admin.masterdata.attribute_references.options', $this->attribute->id))->assertRedirect();
 });
+
+it('pages the records the attribute can point at', function () {
+    foreach (range(1, 21) as $number) {
+        ($this->record)(sprintf('team_%02d', $number), 'Team');
+    }
+
+    ($this->fetch)()->assertOk()->assertJsonCount(20, 'options')->assertJsonPath('lastPage', 2);
+    ($this->fetch)(['page' => 2])->assertOk()->assertJsonCount(1, 'options')->assertJsonPath('options.0.code', 'team_21');
+});

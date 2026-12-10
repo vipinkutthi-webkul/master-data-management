@@ -27,16 +27,30 @@ class WebhookFiltersCardComposer
     {
         $webhook = $view->getData()['webhook'] ?? null;
 
+        $filters = $this->webhookRecordFilters->current($webhook instanceof Webhook ? $webhook : null);
+
+        $typeCodes = $this->codes(old('masterdata_webhook.entity_types', $filters['entity_types']));
+        $systemCodes = $this->codes(old('masterdata_webhook.ignore_source_systems', $filters['ignore_source_systems']));
+
         $view->with([
-            'masterdataFilters'   => $this->webhookRecordFilters->current($webhook instanceof Webhook ? $webhook : null),
-            'entityTypeOptions'   => $this->entityTypeRepository->listActive()
+            'selectedEntityTypes' => $typeCodes === [] ? [] : $this->entityTypeRepository->listActive()
+                ->whereIn('code', $typeCodes)
                 ->map(fn (EntityType $type): array => ['id' => $type->code, 'label' => $type->name ?: $type->code])
                 ->values()
                 ->all(),
-            'sourceSystemOptions' => collect($this->sourceSystemRepository->namesByCode())
-                ->map(fn (mixed $name, string $code): array => ['id' => $code, 'label' => (string) ($name ?: $code)])
-                ->values()
-                ->all(),
+            'selectedSourceSystems' => $systemCodes === [] ? [] : $this->sourceSystemRepository->searchCodeOptions(null, $systemCodes, 1, count($systemCodes))['options'],
         ]);
+    }
+
+    /**
+     * The codes of a saved filter or of a submitted multiselect value.
+     *
+     * @return list<string>
+     */
+    protected function codes(mixed $value): array
+    {
+        $decoded = is_string($value) ? (json_decode($value, true) ?? explode(',', $value)) : $value;
+
+        return array_values(array_filter((array) $decoded, fn (mixed $code): bool => is_string($code) && $code !== ''));
     }
 }

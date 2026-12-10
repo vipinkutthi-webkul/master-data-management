@@ -2,6 +2,8 @@
 
 namespace Webkul\MasterDataManagement\Http\Controllers\Admin;
 
+use Closure;
+use Illuminate\Contracts\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -15,12 +17,14 @@ use Webkul\MasterDataManagement\DataGrids\RecordDataGrid;
 use Webkul\MasterDataManagement\Enums\EntityTypeStatus;
 use Webkul\MasterDataManagement\Enums\RecordStatus;
 use Webkul\MasterDataManagement\Exceptions\StaleRecordException;
+use Webkul\MasterDataManagement\Http\Controllers\Admin\Concerns\PagesRecordOptions;
 use Webkul\MasterDataManagement\Http\Controllers\Concerns\ResolvesAdmin;
 use Webkul\MasterDataManagement\Http\Controllers\Concerns\RespondsWithRedirect;
 use Webkul\MasterDataManagement\Http\Requests\RecordOptionsRequest;
 use Webkul\MasterDataManagement\Http\Requests\RecordParentRequest;
 use Webkul\MasterDataManagement\Http\Requests\RecordRequest;
 use Webkul\MasterDataManagement\Http\Requests\RecordRetireRequest;
+use Webkul\MasterDataManagement\Http\Requests\SelectOptionsRequest;
 use Webkul\MasterDataManagement\Models\EntityType;
 use Webkul\MasterDataManagement\Models\Field;
 use Webkul\MasterDataManagement\Models\Record;
@@ -46,6 +50,7 @@ use Webkul\User\Models\Admin;
 
 class RecordController extends Controller
 {
+    use PagesRecordOptions;
     use ResolvesAdmin, RespondsWithRedirect;
 
     public function __construct(
@@ -73,14 +78,31 @@ class RecordController extends Controller
     protected const int CHANGE_REQUEST_LIMIT = 20;
 
     /**
-     * The most records one async picker response holds.
-     */
-    protected const int OPTIONS_LIMIT = 20;
-
-    /**
      * The field types whose values are codes of the field's code list.
      */
     protected const array CODE_FIELD_TYPES = ['select', 'multiselect'];
+
+    /**
+     * The entity types the records title picker offers, one page at a time.
+     */
+    public function typeOptions(SelectOptionsRequest $request): JsonResponse
+    {
+        abort_unless(bouncer()->hasPermission('masterdata.records'), 403);
+
+        $page = $request->pageNumber();
+
+        $types = $this->pageOfSwitchableTypes((string) $request->term(), $page, SelectOptionsRequest::PER_PAGE);
+
+        return new JsonResponse([
+            'options' => collect($types->items())->map(fn (EntityType $type): array => [
+                'id'    => $type->code,
+                'label' => $type->name ?: $type->code,
+                'url'   => route('admin.masterdata.records.index', $type->code),
+            ])->all(),
+            'page'     => $page,
+            'lastPage' => $types->hasMorePages() ? $page + 1 : $page,
+        ]);
+    }
 
     /**
      * Display the records of an entity type.
@@ -94,10 +116,10 @@ class RecordController extends Controller
         }
 
         return view('masterdata::records.index', [
-            'entityType'  => $entityType,
-            'switchTypes' => $this->visibleEntityTypes(),
-            'canCreate'   => $entityType->status === EntityTypeStatus::Active && Gate::allows('masterdata.records.create', $entityType),
-            'topLevelUrl' => $entityType->is_hierarchical && in_array((int) $entityType->id, $this->hierarchyService->allowedParentTypeIds($entityType), true)
+            'entityType'    => $entityType,
+            'canSwitchType' => $this->pageOfSwitchableTypes('', 1, 1)->hasMorePages(),
+            'canCreate'     => $entityType->status === EntityTypeStatus::Active && Gate::allows('masterdata.records.create', $entityType),
+            'topLevelUrl'   => $entityType->is_hierarchical && in_array((int) $entityType->id, $this->hierarchyService->allowedParentTypeIds($entityType), true)
                 ? $this->recordPresenter->childrenUrl($entityType, RecordParentRequest::ROOT)
                 : null,
         ]);
@@ -347,18 +369,19 @@ class RecordController extends Controller
 
         $term = (string) $request->validated('query', '');
 
-        $options = $this->recordRepository
-            ->parentCandidates($record, $typeIds, self::OPTIONS_LIMIT, $this->admin(), $term, array_values(array_diff($uuids, [RecordParentRequest::ROOT])))
-            ->map($this->recordPresenter->option(...))
-            ->values()
-            ->all();
+        $wanted = array_values(array_diff($uuids, [RecordParentRequest::ROOT]));
 
-        $showRoot = $entityType->is_hierarchical && ($uuids === [] ? $term === '' : in_array(RecordParentRequest::ROOT, $uuids, true));
+        $page = $this->pageOfRecords($request->integer('page', 1), fn (int $limit, Closure $skip) => $this->recordRepository
+            ->parentCandidates($record, $typeIds, $limit, $this->admin(), $term, $wanted, $skip));
+
+        $options = $page['records']->map($this->recordPresenter->option(...))->values()->all();
+
+        $showRoot = $entityType->is_hierarchical && ($uuids === [] ? $term === '' && $page['page'] === 1 : in_array(RecordParentRequest::ROOT, $uuids, true));
 
         return new JsonResponse([
             'options'  => $showRoot ? [$this->recordPresenter->rootOption(), ...$options] : $options,
-            'page'     => 1,
-            'lastPage' => 1,
+            'page'     => $page['page'],
+            'lastPage' => $page['lastPage'],
         ]);
     }
 
@@ -372,6 +395,22 @@ class RecordController extends Controller
         $admin = $this->admin();
 
         return $this->entityTypeRepository->listActive($admin instanceof Admin ? $this->entityTypePermissions->visibleEntityTypeIds($admin) : []);
+    }
+
+    /**
+     * One page of the active entity types the admin may see, matching the search.
+     */
+    protected function pageOfSwitchableTypes(string $search, int $page, int $perPage): Paginator
+    {
+        $admin = $this->admin();
+
+        return $this->entityTypeRepository->pageOfActive(
+            $admin instanceof Admin ? $this->entityTypePermissions->visibleEntityTypeIds($admin) : [],
+            [],
+            $search,
+            $page,
+            $perPage,
+        );
     }
 
     /**
@@ -393,26 +432,29 @@ class RecordController extends Controller
                 (string) $request->validated('query', ''),
                 array_values(array_map(strval(...), (array) $request->validated('identifiers.values', []))),
                 max(1, (int) $request->validated('page', 1)),
-                self::OPTIONS_LIMIT,
+                self::PER_PAGE,
             ));
         }
 
         abort_if($field->reference_entity_type_id === null, 404);
 
-        $options = $this->recordRepository
-            ->parentCandidates(
-                null,
-                [(int) $field->reference_entity_type_id],
-                self::OPTIONS_LIMIT,
-                $this->admin(),
-                (string) $request->validated('query', ''),
-                array_values(array_map(strval(...), (array) $request->validated('identifiers.values', []))),
-            )
-            ->map($this->recordPresenter->option(...))
-            ->values()
-            ->all();
+        $uuids = array_values(array_map(strval(...), (array) $request->validated('identifiers.values', [])));
 
-        return new JsonResponse(['options' => $options, 'page' => 1, 'lastPage' => 1]);
+        $page = $this->pageOfRecords($request->integer('page', 1), fn (int $limit, Closure $skip) => $this->recordRepository->parentCandidates(
+            null,
+            [(int) $field->reference_entity_type_id],
+            $limit,
+            $this->admin(),
+            (string) $request->validated('query', ''),
+            $uuids,
+            $skip,
+        ));
+
+        return new JsonResponse([
+            'options'  => $page['records']->map($this->recordPresenter->option(...))->values()->all(),
+            'page'     => $page['page'],
+            'lastPage' => $page['lastPage'],
+        ]);
     }
 
     /**

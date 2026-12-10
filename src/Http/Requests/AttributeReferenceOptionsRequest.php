@@ -18,6 +18,7 @@ class AttributeReferenceOptionsRequest extends FormRequest
     {
         return [
             'query'                => ['nullable', 'string', 'max:255'],
+            'page'                 => ['nullable', 'integer', 'min:1'],
             'identifiers'          => ['nullable', 'array'],
             'identifiers.values'   => ['nullable', 'array', 'max:50'],
             'identifiers.values.*' => ['string', 'max:255'],

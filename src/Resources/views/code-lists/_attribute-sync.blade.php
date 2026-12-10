@@ -19,19 +19,21 @@
             @lang('masterdata::app.code-lists.attribute-sync.attribute')
         </x-admin::form.control-group.label>
 
-        <x-admin::form.control-group.control
-            type="select"
-            name="attribute_id"
-            async="true"
-            :list-route="route('admin.masterdata.code_lists.attribute_options', $codeList->id)"
-            :value="$attributeValue ? json_encode($attributeValue) : ''"
-            :label="trans('masterdata::app.code-lists.attribute-sync.attribute')"
-            :placeholder="trans('masterdata::app.code-lists.attribute-sync.attribute-placeholder')"
-            track-by="id"
-            label-by="label"
-            @select-option="setLinked(true)"
-            @remove-option="setLinked(false)"
-        />
+        <x-masterdata::picker-wrapper>
+            <x-admin::form.control-group.control
+                type="select"
+                name="attribute_id"
+                async="true"
+                :list-route="route('admin.masterdata.code_lists.attribute_options', $codeList->id)"
+                :value="$attributeValue ? json_encode($attributeValue) : ''"
+                :label="trans('masterdata::app.code-lists.attribute-sync.attribute')"
+                :placeholder="trans('masterdata::app.code-lists.attribute-sync.attribute-placeholder')"
+                track-by="id"
+                label-by="label"
+                @select-option="setLinked(true)"
+                @remove-option="setLinked(false)"
+            />
+        </x-masterdata::picker-wrapper>
 
         <x-masterdata::hint class="mt-1">
             @lang('masterdata::app.help.code-lists.attribute')

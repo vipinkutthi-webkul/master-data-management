@@ -27,18 +27,20 @@
                     @lang('masterdata::app.access.form.root')
                 </x-admin::form.control-group.label>
 
-                <x-admin::form.control-group.control
-                    type="select"
-                    name="record"
-                    async="true"
-                    :list-route="route('admin.masterdata.access.options')"
-                    rules="required"
-                    :value="old('record') ?? $grant->record?->uuid"
-                    :label="trans('masterdata::app.access.form.root')"
-                    :placeholder="trans('masterdata::app.access.form.root')"
-                    track-by="id"
-                    label-by="label"
-                />
+                <x-masterdata::picker-wrapper>
+                    <x-admin::form.control-group.control
+                        type="select"
+                        name="record"
+                        async="true"
+                        :list-route="route('admin.masterdata.access.options')"
+                        rules="required"
+                        :value="$selectedRecord === null ? '' : json_encode($selectedRecord)"
+                        :label="trans('masterdata::app.access.form.root')"
+                        :placeholder="trans('masterdata::app.access.form.root')"
+                        track-by="id"
+                        label-by="label"
+                    />
+                </x-masterdata::picker-wrapper>
 
                 <x-masterdata::hint class="mt-1">
                     @lang('masterdata::app.access.form.root-info')
@@ -52,16 +54,19 @@
                     @lang('masterdata::app.access.form.entity-type')
                 </x-admin::form.control-group.label>
 
-                <x-admin::form.control-group.control
-                    type="select"
-                    name="entity_type_id"
-                    :value="old('entity_type_id') ?? ($grant->entity_type_id ?? '')"
-                    :label="trans('masterdata::app.access.form.entity-type')"
-                    :placeholder="trans('masterdata::app.access.form.any-entity-type')"
-                    :options="json_encode($entityTypeOptions)"
-                    track-by="id"
-                    label-by="label"
-                />
+                <x-masterdata::picker-wrapper>
+                    <x-admin::form.control-group.control
+                        type="select"
+                        name="entity_type_id"
+                        :value="$selectedEntityType === null ? '' : json_encode($selectedEntityType)"
+                        :label="trans('masterdata::app.access.form.entity-type')"
+                        :placeholder="trans('masterdata::app.access.form.any-entity-type')"
+                        async="true"
+                        :list-route="route('admin.masterdata.option_lists.entity_types', ['for' => 'access'])"
+                        track-by="id"
+                        label-by="label"
+                    />
+                </x-masterdata::picker-wrapper>
 
                 <x-masterdata::hint class="mt-1">
                     @lang('masterdata::app.access.form.entity-type-info')
@@ -128,16 +133,19 @@
                     @lang('masterdata::app.access.form.role')
                 </x-admin::form.control-group.label>
 
-                <x-admin::form.control-group.control
-                    type="select"
-                    name="role_id"
-                    :value="old('role_id') ?? ($isRole ? $grant->principal_id : '')"
-                    :label="trans('masterdata::app.access.form.role')"
-                    :placeholder="trans('masterdata::app.access.form.role')"
-                    :options="json_encode($roleOptions)"
-                    track-by="id"
-                    label-by="label"
-                />
+                <x-masterdata::picker-wrapper>
+                    <x-admin::form.control-group.control
+                        type="select"
+                        name="role_id"
+                        :value="$selectedRole === null ? '' : json_encode($selectedRole)"
+                        :label="trans('masterdata::app.access.form.role')"
+                        :placeholder="trans('masterdata::app.access.form.role')"
+                        async="true"
+                        :list-route="route('admin.masterdata.option_lists.form_options', ['for' => 'access-role'])"
+                        track-by="id"
+                        label-by="label"
+                    />
+                </x-masterdata::picker-wrapper>
 
                 <x-admin::form.control-group.error control-name="role_id" />
             </x-admin::form.control-group>
@@ -147,16 +155,19 @@
                     @lang('masterdata::app.access.form.user')
                 </x-admin::form.control-group.label>
 
-                <x-admin::form.control-group.control
-                    type="select"
-                    name="admin_id"
-                    :value="old('admin_id') ?? ($isRole ? '' : $grant->principal_id)"
-                    :label="trans('masterdata::app.access.form.user')"
-                    :placeholder="trans('masterdata::app.access.form.user')"
-                    :options="json_encode($userOptions)"
-                    track-by="id"
-                    label-by="label"
-                />
+                <x-masterdata::picker-wrapper>
+                    <x-admin::form.control-group.control
+                        type="select"
+                        name="admin_id"
+                        :value="$selectedUser === null ? '' : json_encode($selectedUser)"
+                        :label="trans('masterdata::app.access.form.user')"
+                        :placeholder="trans('masterdata::app.access.form.user')"
+                        async="true"
+                        :list-route="route('admin.masterdata.option_lists.form_options', ['for' => 'access-user'])"
+                        track-by="id"
+                        label-by="label"
+                    />
+                </x-masterdata::picker-wrapper>
 
                 <x-admin::form.control-group.error control-name="admin_id" />
             </x-admin::form.control-group>

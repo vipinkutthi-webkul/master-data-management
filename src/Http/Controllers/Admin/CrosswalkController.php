@@ -65,7 +65,7 @@ class CrosswalkController extends Controller
         }
 
         $view = view('masterdata::crosswalk.index', [
-            'typeOptions'   => $this->entityTypeRepository->options($admin instanceof Admin ? $this->entityTypePermissions->visibleEntityTypeIds($admin) : []),
+            'selectedType'  => $this->selectedType($admin, $request->isLookup() ? (int) $request->validated('entity_type_id') : 0),
             'lookup'        => $request->isLookup() ? $request->validated() : [],
             'result'        => $result,
         ]);
@@ -89,5 +89,22 @@ class CrosswalkController extends Controller
         }
 
         return $rows;
+    }
+
+    /**
+     * The option of the looked up entity type, when the admin may view it.
+     *
+     * @return array{id: int, label: string}|null
+     */
+    protected function selectedType(mixed $admin, int $id): ?array
+    {
+        $type = $id > 0 ? $this->entityTypeRepository->find($id) : null;
+        $visibleIds = $admin instanceof Admin ? $this->entityTypePermissions->visibleEntityTypeIds($admin) : [];
+
+        if ($type === null || ($visibleIds !== null && ! in_array($id, $visibleIds, true))) {
+            return null;
+        }
+
+        return ['id' => $id, 'label' => (string) ($type->name ?: $type->code)];
     }
 }

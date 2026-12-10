@@ -4,8 +4,8 @@ namespace Webkul\MasterDataManagement\Services;
 
 use Webkul\MasterDataManagement\Enums\GrantAction;
 use Webkul\MasterDataManagement\Enums\GrantPrincipal;
+use Webkul\MasterDataManagement\Models\EntityType;
 use Webkul\MasterDataManagement\Repositories\EntityTypeRepository;
-use Webkul\User\Models\Role;
 
 /**
  * Builds the select options of the data access forms: on the Data access screen and on the role page card.
@@ -29,34 +29,15 @@ class AccessGrantFormOptions
     }
 
     /**
-     * The custom roles a grant can name; a full access role reaches every record already.
+     * The option of the entity type a grant is limited to, or null for every scoped type.
      *
-     * @return list<array{id: int, label: string}>
+     * @return array{id: int, label: string}|null
      */
-    public function roles(): array
+    public function entityType(mixed $id): ?array
     {
-        return $this->entityTypeFormOptions->customRoles()
-            ->map(fn (Role $role): array => ['id' => (int) $role->id, 'label' => (string) $role->name])
-            ->values()
-            ->all();
-    }
+        $type = is_numeric($id) ? $this->entityTypeRepository->find((int) $id) : null;
 
-    /**
-     * @return list<array{id: int, label: string}>
-     */
-    public function users(): array
-    {
-        return $this->entityTypeFormOptions->adminOptions();
-    }
-
-    /**
-     * The entity types a grant can be limited to, led by "every scoped type".
-     *
-     * @return list<array{id: int|string, label: string}>
-     */
-    public function entityTypes(): array
-    {
-        return [['id' => '', 'label' => trans('masterdata::app.access.form.any-entity-type')], ...$this->entityTypeRepository->options()];
+        return $type instanceof EntityType ? ['id' => (int) $type->id, 'label' => (string) ($type->name ?: $type->code)] : null;
     }
 
     /**

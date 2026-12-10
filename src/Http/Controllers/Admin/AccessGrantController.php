@@ -2,11 +2,16 @@
 
 namespace Webkul\MasterDataManagement\Http\Controllers\Admin;
 
+use Closure;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Webkul\Admin\Http\Controllers\Controller;
 use Webkul\MasterDataManagement\DataGrids\AccessGrantDataGrid;
+use Webkul\MasterDataManagement\Enums\GrantPrincipal;
+use Webkul\MasterDataManagement\Http\Controllers\Admin\Concerns\PagesRecordOptions;
 use Webkul\MasterDataManagement\Http\Controllers\Concerns\ResolvesAdmin;
 use Webkul\MasterDataManagement\Http\Controllers\Concerns\RespondsWithRedirect;
 use Webkul\MasterDataManagement\Http\Requests\AccessGrantRequest;
@@ -17,6 +22,7 @@ use Webkul\MasterDataManagement\Repositories\AccessGrantRepository;
 use Webkul\MasterDataManagement\Repositories\EntityTypeRepository;
 use Webkul\MasterDataManagement\Repositories\RecordRepository;
 use Webkul\MasterDataManagement\Services\AccessGrantFormOptions;
+use Webkul\MasterDataManagement\Services\EntityTypeFormOptions;
 use Webkul\MasterDataManagement\Services\RecordPresenter;
 
 /**
@@ -24,12 +30,8 @@ use Webkul\MasterDataManagement\Services\RecordPresenter;
  */
 class AccessGrantController extends Controller
 {
+    use PagesRecordOptions;
     use ResolvesAdmin, RespondsWithRedirect;
-
-    /**
-     * The most records the subtree root picker returns per search.
-     */
-    public const int OPTIONS_LIMIT = 50;
 
     public function __construct(
         protected AccessGrantRepository $accessGrantRepository,
@@ -37,6 +39,7 @@ class AccessGrantController extends Controller
         protected EntityTypeRepository $entityTypeRepository,
         protected RecordPresenter $recordPresenter,
         protected AccessGrantFormOptions $formOptions,
+        protected EntityTypeFormOptions $entityTypeFormOptions,
     ) {}
 
     /**
@@ -59,14 +62,13 @@ class AccessGrantController extends Controller
     public function options(AccessRootOptionsRequest $request): JsonResponse
     {
         $uuids = array_values(array_map(strval(...), (array) $request->validated('identifiers.values', [])));
+        $page = $this->pageOfRecords($request->integer('page', 1), fn (int $limit, Closure $skip) => $this->rootCandidates((string) $request->validated('query', ''), $uuids, $limit, $skip));
 
-        $options = $this->recordRepository
-            ->parentCandidates(null, $this->entityTypeRepository->getModel()->newQuery()->pluck('id')->map(intval(...))->all(), self::OPTIONS_LIMIT, $this->admin(), (string) $request->validated('query', ''), $uuids)
-            ->map($this->recordPresenter->option(...))
-            ->values()
-            ->all();
-
-        return new JsonResponse(['options' => $options, 'page' => 1, 'lastPage' => 1]);
+        return new JsonResponse([
+            'options'  => $page['records']->map($this->recordPresenter->option(...))->values()->all(),
+            'page'     => $page['page'],
+            'lastPage' => $page['lastPage'],
+        ]);
     }
 
     /**
@@ -137,10 +139,41 @@ class AccessGrantController extends Controller
         return [
             'grant'              => $grant,
             'principalOptions'   => $this->formOptions->principalTypes(),
-            'roleOptions'        => $this->formOptions->roles(),
-            'userOptions'        => $this->formOptions->users(),
-            'entityTypeOptions'  => $this->formOptions->entityTypes(),
+            'selectedRole'       => $this->entityTypeFormOptions->roleOption(old('role_id') ?? ($grant->principal_type === GrantPrincipal::Role ? $grant->principal_id : null)),
+            'selectedUser'       => $this->entityTypeFormOptions->adminOption(old('admin_id') ?? ($grant->principal_type === GrantPrincipal::User ? $grant->principal_id : null)),
+            'selectedEntityType' => $this->formOptions->entityType(old('entity_type_id') ?? $grant->entity_type_id),
+            'selectedRecord'     => $this->selectedRoot((string) (old('record') ?? $grant->record?->uuid)),
             'actionOptions'      => $this->formOptions->actions(),
         ];
+    }
+
+    /**
+     * The option of the saved subtree root, when the admin may still pick it.
+     *
+     * @return array{id: string, label: string}|null
+     */
+    protected function selectedRoot(string $uuid): ?array
+    {
+        $record = Str::isUuid($uuid) ? $this->rootCandidates('', [$uuid], 1)->first() : null;
+
+        return $record === null ? null : $this->recordPresenter->option($record);
+    }
+
+    /**
+     * Subtree root candidates of every entity type.
+     *
+     * @param  list<string>  $uuids
+     */
+    protected function rootCandidates(string $term, array $uuids, int $limit, ?Closure $constrain = null): Collection
+    {
+        return $this->recordRepository->parentCandidates(
+            null,
+            $this->entityTypeRepository->getModel()->newQuery()->pluck('id')->map(intval(...))->all(),
+            $limit,
+            $this->admin(),
+            $term,
+            $uuids,
+            $constrain,
+        );
     }
 }

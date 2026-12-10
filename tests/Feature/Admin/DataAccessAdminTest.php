@@ -4,6 +4,7 @@ use Webkul\MasterDataManagement\Enums\GrantPrincipal;
 use Webkul\MasterDataManagement\Models\AccessGrant;
 use Webkul\MasterDataManagement\Repositories\AccessGrantRepository;
 use Webkul\MasterDataManagement\Repositories\EntityTypeRepository;
+use Webkul\MasterDataManagement\Services\RecordPresenter;
 use Webkul\MasterDataManagement\Services\RecordWriter;
 use Webkul\User\Models\Admin;
 use Webkul\User\Models\Role;
@@ -238,4 +239,33 @@ it('accepts the actions as the comma separated string the multiselect submits', 
     ])->assertOk();
 
     expect(AccessGrant::query()->where('principal_type', 'role')->where('principal_id', $other->id)->sole()->actions)->toBe(['approve']);
+});
+
+it('pages the subtree root dropdown', function () {
+    $this->loginWithPermissions('all');
+
+    $type = $this->plant->entityType;
+    $prefix = $this->uniqueCode('root');
+
+    foreach (range(1, 21) as $number) {
+        app(RecordWriter::class)->create($type, ['code' => sprintf('%s-%02d', $prefix, $number), 'label' => 'Root'], null);
+    }
+
+    $first = $this->getJson(route('admin.masterdata.access.options', ['query' => $prefix]))->assertOk();
+    $second = $this->getJson(route('admin.masterdata.access.options', ['query' => $prefix, 'page' => 2]))->assertOk();
+
+    expect($first->json('options'))->toHaveCount(20)
+        ->and($first->json('lastPage'))->toBe(2)
+        ->and($second->json('options'))->toHaveCount(1)
+        ->and($second->json('lastPage'))->toBe(2);
+});
+
+it('prints the saved subtree root with its label so that opening the dropdown changes nothing', function () {
+    $this->loginWithPermissions('all');
+
+    $grant = AccessGrant::query()->create(['principal_type' => 'role', 'principal_id' => $this->role->id, 'record_id' => $this->plant->id, 'actions' => ['view']]);
+
+    $this->get(route('admin.masterdata.access.edit', $grant->id))
+        ->assertOk()
+        ->assertSee(e(json_encode(app(RecordPresenter::class)->option($this->plant))), false);
 });

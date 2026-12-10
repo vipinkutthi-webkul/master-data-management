@@ -89,18 +89,20 @@
                         @lang('masterdata::app.fields.form.code-list')
                     </x-admin::form.control-group.label>
 
-                    <x-admin::form.control-group.control
-                        type="select"
-                        name="code_list_id"
-                        rules="required"
-                        ::value="current.code_list_id"
-                        :label="trans('masterdata::app.fields.form.code-list')"
-                        :placeholder="trans('masterdata::app.fields.form.select-code-list')"
-                        async="true"
-                        :list-route="route('admin.masterdata.code_lists.options')"
-                        track-by="id"
-                        label-by="label"
-                    />
+                    <x-masterdata::picker-wrapper>
+                        <x-admin::form.control-group.control
+                            type="select"
+                            name="code_list_id"
+                            rules="required"
+                            ::value="current.code_list_id"
+                            :label="trans('masterdata::app.fields.form.code-list')"
+                            :placeholder="trans('masterdata::app.fields.form.select-code-list')"
+                            async="true"
+                            :list-route="route('admin.masterdata.code_lists.options')"
+                            track-by="id"
+                            label-by="label"
+                        />
+                    </x-masterdata::picker-wrapper>
 
                     <x-masterdata::hint class="mt-1">
                         @lang('masterdata::app.help.fields.code-list')
@@ -114,19 +116,21 @@
                         @lang('masterdata::app.fields.form.reference-type')
                     </x-admin::form.control-group.label>
 
-                    <x-admin::form.control-group.control
-                        type="select"
-                        name="reference_entity_type_id"
-                        rules="required"
-                        ::value="current.reference_entity_type_id"
-                        ::disabled="!! current.reference_locked"
-                        :label="trans('masterdata::app.fields.form.reference-type')"
-                        :placeholder="trans('masterdata::app.fields.form.select-reference-type')"
-                        async="true"
-                        :list-route="route('admin.masterdata.entity_types.options')"
-                        track-by="id"
-                        label-by="label"
-                    />
+                    <x-masterdata::picker-wrapper>
+                        <x-admin::form.control-group.control
+                            type="select"
+                            name="reference_entity_type_id"
+                            rules="required"
+                            ::value="current.reference_entity_type_id"
+                            ::disabled="!! current.reference_locked"
+                            :label="trans('masterdata::app.fields.form.reference-type')"
+                            :placeholder="trans('masterdata::app.fields.form.select-reference-type')"
+                            async="true"
+                            :list-route="route('admin.masterdata.entity_types.options')"
+                            track-by="id"
+                            label-by="label"
+                        />
+                    </x-masterdata::picker-wrapper>
 
                     <x-masterdata::hint class="mt-1">
                         @lang('masterdata::app.help.fields.reference-type')

@@ -25,19 +25,21 @@
                         @lang('masterdata::app.crosswalk.fields.system')
                     </x-admin::form.control-group.label>
 
-                    <x-admin::form.control-group.control
-                        type="select"
-                        name="source_system_id"
-                        rules="required"
-                        :value="$lookup['source_system_id'] ?? null"
-                        :label="trans('masterdata::app.crosswalk.fields.system')"
-                        :placeholder="trans('masterdata::app.crosswalk.fields.select')"
-                        async="true"
-                        :list-route="route('admin.masterdata.source_systems.options')"
-                        query-params='{"inactive":1}'
-                        track-by="id"
-                        label-by="label"
-                    />
+                    <x-masterdata::picker-wrapper>
+                        <x-admin::form.control-group.control
+                            type="select"
+                            name="source_system_id"
+                            rules="required"
+                            :value="$lookup['source_system_id'] ?? null"
+                            :label="trans('masterdata::app.crosswalk.fields.system')"
+                            :placeholder="trans('masterdata::app.crosswalk.fields.select')"
+                            async="true"
+                            :list-route="route('admin.masterdata.source_systems.options')"
+                            query-params='{"inactive":1}'
+                            track-by="id"
+                            label-by="label"
+                        />
+                    </x-masterdata::picker-wrapper>
 
                     <x-masterdata::hint class="mt-1">
                         @lang('masterdata::app.help.crosswalk.system')
@@ -51,17 +53,20 @@
                         @lang('masterdata::app.crosswalk.fields.entity-type')
                     </x-admin::form.control-group.label>
 
-                    <x-admin::form.control-group.control
-                        type="select"
-                        name="entity_type_id"
-                        rules="required"
-                        :value="$lookup['entity_type_id'] ?? null"
-                        :label="trans('masterdata::app.crosswalk.fields.entity-type')"
-                        :placeholder="trans('masterdata::app.crosswalk.fields.select')"
-                        :options="json_encode($typeOptions)"
-                        track-by="id"
-                        label-by="label"
-                    />
+                    <x-masterdata::picker-wrapper>
+                        <x-admin::form.control-group.control
+                            type="select"
+                            name="entity_type_id"
+                            rules="required"
+                            :value="$selectedType === null ? '' : json_encode($selectedType)"
+                            :label="trans('masterdata::app.crosswalk.fields.entity-type')"
+                            :placeholder="trans('masterdata::app.crosswalk.fields.select')"
+                            async="true"
+                            :list-route="route('admin.masterdata.option_lists.entity_types', ['for' => 'crosswalk'])"
+                            track-by="id"
+                            label-by="label"
+                        />
+                    </x-masterdata::picker-wrapper>
 
                     <x-masterdata::hint class="mt-1">
                         @lang('masterdata::app.help.crosswalk.entity-type')

@@ -45,7 +45,7 @@ trait PagesSelectOptions
         return [
             'options'  => collect($paginator->items())->map($toOption)->values()->all(),
             'page'     => $paginator->currentPage(),
-            'lastPage' => $paginator->lastPage(),
+            'lastPage' => $paginator->hasMorePages() ? $paginator->currentPage() + 1 : $paginator->currentPage(),
         ];
     }
 }

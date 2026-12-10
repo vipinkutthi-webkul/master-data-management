@@ -31,7 +31,7 @@ use Webkul\User\Repositories\RoleRepository;
 /**
  * Builds the select options and view data of the entity type create, edit, fields and permissions screens.
  *
- * Parent types, owners and custom roles are small, admin-maintained sets, so they load eagerly up to `OPTIONS_CAP`;
+ * Custom roles and relation types load eagerly up to `OPTIONS_CAP`; parent types, owners and grant principals page;
  * target types, code lists and source systems load through their async option endpoints.
  */
 class EntityTypeFormOptions
@@ -64,16 +64,12 @@ class EntityTypeFormOptions
         return [
             'entityType'               => $entityType,
             'locales'                  => $this->localeRepository->getActiveLocales(),
-            'parentOptions'            => $this->entityTypeRepository->nameOptions(
-                self::OPTIONS_CAP,
-                $entityType->id,
-                array_map(intval(...), (array) $entityType->allowed_parent_type_ids),
-            ),
+            'selectedParentOptions'    => $this->parentOptions((array) (old('allowed_parent_type_ids') ?? $entityType->allowed_parent_type_ids)),
             'styleOptions'             => $this->enumOptions(MasteringStyle::cases(), 'masterdata::app.entity-types.mastering-styles'),
             'strategyOptions'          => $this->enumOptions(CodeStrategy::cases(), 'masterdata::app.entity-types.code-strategies'),
             'statusOptions'            => $this->enumOptions(EntityTypeStatus::cases(), 'masterdata::app.entity-types.statuses'),
             'requiredSystemOptions'    => $this->sourceSystemRepository->optionsFor(RequiredXrefRule::requiredSystemIds($entityType)),
-            'ownerOptions'             => $this->ownerOptions(),
+            'selectedOwnerOption'      => $this->adminOption(old('data_owner_id') ?? $entityType->data_owner_id) ?? $this->noOwnerOption(),
             'canChangeGovernance'      => bouncer()->hasPermission(EntityTypeRequest::GOVERNANCE_ACL),
             'iconOptions'              => $this->iconOptions(),
             'labelFieldOptions'        => $this->labelFieldOptions($entityType),
@@ -221,31 +217,107 @@ class EntityTypeFormOptions
     }
 
     /**
-     * The active admins who can own a type's data, as select options led by "no owner".
+     * The option that leaves an entity type without a data owner.
      *
-     * @return list<array{id: int|string, label: string}>
+     * @return array{id: string, label: string}
      */
-    protected function ownerOptions(): array
+    public function noOwnerOption(): array
     {
-        return [['id' => '', 'label' => trans('masterdata::app.entity-types.form.no-owner')], ...$this->adminOptions()];
+        return ['id' => '', 'label' => trans('masterdata::app.entity-types.form.no-owner')];
     }
 
     /**
-     * Select options for the active admins, by name, up to `OPTIONS_CAP`.
+     * One page of the active admins matching the term by name or e-mail.
      *
+     * @return array{options: list<array{id: int, label: string}>, page: int, lastPage: int}
+     */
+    public function adminPage(string $term, int $page, int $perPage): array
+    {
+        $like = '%'.addcslashes($term, '%_\\').'%';
+
+        $admins = $this->adminRepository->getModel()->newQuery()
+            ->where('status', 1)
+            ->when($term !== '', fn ($query) => $query->where(fn ($match) => $match->whereLike('name', $like)->orWhereLike('email', $like)))
+            ->orderBy('name')
+            ->orderBy('id')
+            ->simplePaginate($perPage, ['id', 'name', 'email'], 'page', $page);
+
+        return [
+            'options'  => array_map($this->toAdminOption(...), $admins->items()),
+            'page'     => $page,
+            'lastPage' => $admins->hasMorePages() ? $page + 1 : $page,
+        ];
+    }
+
+    /**
+     * One page of the custom roles matching the term.
+     *
+     * @return array{options: list<array{id: int, label: string}>, page: int, lastPage: int}
+     */
+    public function rolePage(string $term, int $page, int $perPage): array
+    {
+        $like = '%'.addcslashes($term, '%_\\').'%';
+
+        $roles = $this->roleRepository->getModel()->newQuery()
+            ->where('permission_type', 'custom')
+            ->when($term !== '', fn ($query) => $query->whereLike('name', $like))
+            ->orderBy('name')
+            ->orderBy('id')
+            ->simplePaginate($perPage, ['id', 'name'], 'page', $page);
+
+        return [
+            'options'  => array_map(fn ($role): array => ['id' => (int) $role->id, 'label' => (string) $role->name], $roles->items()),
+            'page'     => $page,
+            'lastPage' => $roles->hasMorePages() ? $page + 1 : $page,
+        ];
+    }
+
+    /**
+     * The option of an admin, or null when there is none.
+     *
+     * @return array{id: int, label: string}|null
+     */
+    public function adminOption(mixed $id): ?array
+    {
+        $admin = is_numeric($id) ? $this->adminRepository->find((int) $id) : null;
+
+        return $admin === null ? null : $this->toAdminOption($admin);
+    }
+
+    /**
+     * The option of a role, or null when there is none.
+     *
+     * @return array{id: int, label: string}|null
+     */
+    public function roleOption(mixed $id): ?array
+    {
+        $role = is_numeric($id) ? $this->roleRepository->find((int) $id) : null;
+
+        return $role === null ? null : ['id' => (int) $role->id, 'label' => (string) $role->name];
+    }
+
+    /**
+     * The options of the saved parent types.
+     *
+     * @param  array<int, mixed>  $ids
      * @return list<array{id: int, label: string}>
      */
-    public function adminOptions(): array
+    protected function parentOptions(array $ids): array
     {
-        return $this->adminRepository
-            ->scopeQuery(fn ($query) => $query->where('status', 1)->orderBy('name')->limit(self::OPTIONS_CAP))
-            ->get(['id', 'name', 'email'])
-            ->map(fn ($admin): array => [
-                'id'    => (int) $admin->id,
-                'label' => trans('masterdata::app.entity-types.form.owner-option', ['name' => $admin->name, 'email' => $admin->email]),
-            ])
-            ->values()
-            ->all();
+        $ids = array_values(array_filter(array_map(intval(...), $ids)));
+
+        return $ids === [] ? [] : $this->entityTypeRepository->searchOptions(null, $ids, 1, count($ids))['options'];
+    }
+
+    /**
+     * @return array{id: int, label: string}
+     */
+    protected function toAdminOption(object $admin): array
+    {
+        return [
+            'id'    => (int) $admin->id,
+            'label' => trans('masterdata::app.entity-types.form.owner-option', ['name' => $admin->name, 'email' => $admin->email]),
+        ];
     }
 
     /**

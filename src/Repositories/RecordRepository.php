@@ -585,6 +585,7 @@ class RecordRepository extends Repository
                 ->orWhereLike('label', $pattern)))
             ->with('entityType.translations')
             ->orderBy('code')
+            ->orderBy('id')
             ->limit($limit)
             ->get(['id', 'uuid', 'entity_type_id', 'code', 'label', 'path']);
     }

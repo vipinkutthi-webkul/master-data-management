@@ -70,16 +70,18 @@
                 @lang('masterdata::app.access.form.root')
             </x-admin::form.control-group.label>
 
-            <x-admin::form.control-group.control
-                type="select"
-                name="masterdata_access[record]"
-                async="true"
-                :list-route="route('admin.masterdata.access.options')"
-                :label="trans('masterdata::app.access.form.root')"
-                :placeholder="trans('masterdata::app.access.form.root')"
-                track-by="id"
-                label-by="label"
-            />
+            <x-masterdata::picker-wrapper>
+                <x-admin::form.control-group.control
+                    type="select"
+                    name="masterdata_access[record]"
+                    async="true"
+                    :list-route="route('admin.masterdata.access.options')"
+                    :label="trans('masterdata::app.access.form.root')"
+                    :placeholder="trans('masterdata::app.access.form.root')"
+                    track-by="id"
+                    label-by="label"
+                />
+            </x-masterdata::picker-wrapper>
 
             <x-admin::form.control-group.error control-name="masterdata_access.record" />
         </x-admin::form.control-group>
@@ -89,15 +91,18 @@
                 @lang('masterdata::app.access.form.entity-type')
             </x-admin::form.control-group.label>
 
-            <x-admin::form.control-group.control
-                type="select"
-                name="masterdata_access[entity_type_id]"
-                :label="trans('masterdata::app.access.form.entity-type')"
-                :placeholder="trans('masterdata::app.access.form.any-entity-type')"
-                :options="json_encode($entityTypeOptions)"
-                track-by="id"
-                label-by="label"
-            />
+            <x-masterdata::picker-wrapper>
+                <x-admin::form.control-group.control
+                    type="select"
+                    name="masterdata_access[entity_type_id]"
+                    :label="trans('masterdata::app.access.form.entity-type')"
+                    :placeholder="trans('masterdata::app.access.form.any-entity-type')"
+                    async="true"
+                    :list-route="route('admin.masterdata.option_lists.entity_types', ['for' => 'access'])"
+                    track-by="id"
+                    label-by="label"
+                />
+            </x-masterdata::picker-wrapper>
         </x-admin::form.control-group>
 
         <x-admin::form.control-group class="!mb-0">

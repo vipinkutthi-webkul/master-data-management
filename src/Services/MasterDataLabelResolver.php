@@ -84,7 +84,7 @@ class MasterDataLabelResolver
      *
      * @return list<array{code: string, label: string, attribute: array{swatch_type: null}}>
      */
-    public function search(int $entityTypeId, string $term, int $limit): array
+    public function search(int $entityTypeId, string $term, int $limit, int $offset = 0): array
     {
         $term = trim($term);
 
@@ -96,6 +96,8 @@ class MasterDataLabelResolver
                 ->whereLike('code', $pattern)
                 ->orWhereLike('label', $pattern)))
             ->orderBy('code')
+            ->orderBy('id')
+            ->offset($offset)
             ->limit($limit)
             ->get(['code', 'label'])
             ->map(fn ($record): array => ['code' => (string) $record->code, 'attribute' => self::NO_SWATCH, 'label' => $this->display((string) $record->code, (string) $record->label)])

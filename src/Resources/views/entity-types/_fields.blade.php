@@ -1,5 +1,5 @@
 @php
-    $selectedParents = json_encode(array_map(intval(...), (array) (old('allowed_parent_type_ids') ?? ($entityType->allowed_parent_type_ids ?? []))));
+    $selectedParents = json_encode($selectedParentOptions);
     $defaultLocaleCode = core()->getDefaultLocaleCodeFromDefaultChannel();
     $completenessScope = old('settings.completeness_scope') ?? ($entityType->settings['completeness_scope'] ?? 'all');
     $autoMatchThreshold = old('settings.auto_match_threshold') ?? ($entityType->settings['auto_match_threshold'] ?? null);
@@ -323,16 +323,19 @@
                 />
 
                 <x-masterdata::clearable>
-                    <x-admin::form.control-group.control
-                        type="multiselect"
-                        name="allowed_parent_type_ids"
-                        :value="$selectedParents"
-                        :label="trans('masterdata::app.entity-types.form.allowed-parents')"
-                        :placeholder="trans('masterdata::app.entity-types.form.allowed-parents')"
-                        :options="json_encode($parentOptions)"
-                        track-by="id"
-                        label-by="label"
-                    />
+                    <x-masterdata::picker-wrapper>
+                        <x-admin::form.control-group.control
+                            type="multiselect"
+                            name="allowed_parent_type_ids"
+                            :value="$selectedParents"
+                            :label="trans('masterdata::app.entity-types.form.allowed-parents')"
+                            :placeholder="trans('masterdata::app.entity-types.form.allowed-parents')"
+                            async="true"
+                            :list-route="route('admin.masterdata.option_lists.form_options', ['for' => 'parents', 'except' => $entityType->id])"
+                            track-by="id"
+                            label-by="label"
+                        />
+                    </x-masterdata::picker-wrapper>
                 </x-masterdata::clearable>
 
                 <x-masterdata::hint class="mt-1">
@@ -398,16 +401,19 @@
                 </x-admin::form.control-group.label>
 
                 @if ($canChangeGovernance)
-                    <x-admin::form.control-group.control
-                        type="select"
-                        name="data_owner_id"
-                        :value="old('data_owner_id') ?? ($entityType->data_owner_id ?? '')"
-                        :label="trans('masterdata::app.entity-types.form.data-owner')"
-                        :placeholder="trans('masterdata::app.entity-types.form.no-owner')"
-                        :options="json_encode($ownerOptions)"
-                        track-by="id"
-                        label-by="label"
-                    />
+                    <x-masterdata::picker-wrapper>
+                        <x-admin::form.control-group.control
+                            type="select"
+                            name="data_owner_id"
+                            :value="json_encode($selectedOwnerOption)"
+                            :label="trans('masterdata::app.entity-types.form.data-owner')"
+                            :placeholder="trans('masterdata::app.entity-types.form.no-owner')"
+                            async="true"
+                            :list-route="route('admin.masterdata.option_lists.form_options', ['for' => 'owner'])"
+                            track-by="id"
+                            label-by="label"
+                        />
+                    </x-masterdata::picker-wrapper>
                 @else
                     <x-admin::form.control-group.control
                         type="text"
@@ -471,18 +477,20 @@
                 />
 
                 <x-masterdata::clearable>
-                    <x-admin::form.control-group.control
-                        type="multiselect"
-                        name="settings[required_source_system_ids]"
-                        :value="json_encode($requiredSystemOptions)"
-                        :label="trans('masterdata::app.entity-types.form.required-systems')"
-                        :placeholder="trans('masterdata::app.entity-types.form.required-systems')"
-                        async="true"
-                        :list-route="route('admin.masterdata.source_systems.options')"
-                        query-params='{"inactive":1}'
-                        track-by="id"
-                        label-by="label"
-                    />
+                    <x-masterdata::picker-wrapper>
+                        <x-admin::form.control-group.control
+                            type="multiselect"
+                            name="settings[required_source_system_ids]"
+                            :value="json_encode($requiredSystemOptions)"
+                            :label="trans('masterdata::app.entity-types.form.required-systems')"
+                            :placeholder="trans('masterdata::app.entity-types.form.required-systems')"
+                            async="true"
+                            :list-route="route('admin.masterdata.source_systems.options')"
+                            query-params='{"inactive":1}'
+                            track-by="id"
+                            label-by="label"
+                        />
+                    </x-masterdata::picker-wrapper>
                 </x-masterdata::clearable>
 
                 <x-masterdata::hint class="mt-1">

@@ -2,12 +2,15 @@
 
 namespace Webkul\MasterDataManagement\Http\Controllers\Admin;
 
+use Closure;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Webkul\Admin\Http\Controllers\Controller;
 use Webkul\MasterDataManagement\Enums\RecordStatus;
+use Webkul\MasterDataManagement\Http\Controllers\Admin\Concerns\PagesRecordOptions;
 use Webkul\MasterDataManagement\Http\Controllers\Concerns\ResolvesAdmin;
 use Webkul\MasterDataManagement\Http\Controllers\Concerns\RespondsWithRedirect;
 use Webkul\MasterDataManagement\Http\Requests\RecordOptionsRequest;
@@ -29,12 +32,8 @@ use Webkul\MasterDataManagement\Services\RecordPresenter;
  */
 class RecordHierarchyController extends Controller
 {
+    use PagesRecordOptions;
     use ResolvesAdmin, RespondsWithRedirect;
-
-    /**
-     * The most records one async parent picker response holds.
-     */
-    protected const int OPTIONS_LIMIT = 20;
 
     public function __construct(
         protected RecordRepository $recordRepository,
@@ -101,27 +100,27 @@ class RecordHierarchyController extends Controller
 
         $term = (string) $request->validated('query', '');
 
-        $options = $this->recordRepository
-            ->parentCandidates(
-                null,
-                [(int) $record->entity_type_id],
-                self::OPTIONS_LIMIT,
-                $this->admin(),
-                $term,
-                array_values(array_diff($uuids, [RecordParentRequest::ROOT])),
-                $this->hierarchyNodeRepository->outsideSubtree((int) $hierarchy->id, $node?->path ?? '/'.$record->id.'/'),
-            )
-            ->reject(fn (Record $candidate): bool => (int) $candidate->id === (int) $record->id)
-            ->map($this->recordPresenter->option(...))
-            ->values()
-            ->all();
+        $outsideSubtree = $this->hierarchyNodeRepository->outsideSubtree((int) $hierarchy->id, $node?->path ?? '/'.$record->id.'/');
+        $wanted = array_values(array_diff($uuids, [RecordParentRequest::ROOT]));
 
-        $showRoot = $uuids === [] ? $term === '' : in_array(RecordParentRequest::ROOT, $uuids, true);
+        $page = $this->pageOfRecords($request->integer('page', 1), fn (int $limit, Closure $skip) => $this->recordRepository->parentCandidates(
+            null,
+            [(int) $record->entity_type_id],
+            $limit,
+            $this->admin(),
+            $term,
+            $wanted,
+            fn (Builder $query) => $skip($query->where($outsideSubtree)->whereKeyNot($record->id)),
+        ));
+
+        $options = $page['records']->map($this->recordPresenter->option(...))->values()->all();
+
+        $showRoot = $uuids === [] ? $term === '' && $page['page'] === 1 : in_array(RecordParentRequest::ROOT, $uuids, true);
 
         return new JsonResponse([
             'options'  => $showRoot ? [$this->recordPresenter->rootOption(), ...$options] : $options,
-            'page'     => 1,
-            'lastPage' => 1,
+            'page'     => $page['page'],
+            'lastPage' => $page['lastPage'],
         ]);
     }
 

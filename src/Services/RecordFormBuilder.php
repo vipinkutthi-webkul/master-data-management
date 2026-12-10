@@ -13,6 +13,7 @@ use Webkul\MasterDataManagement\Models\Record;
 use Webkul\MasterDataManagement\Repositories\CodeListVersionRepository;
 use Webkul\MasterDataManagement\Repositories\CodeRepository;
 use Webkul\MasterDataManagement\Repositories\FieldRepository;
+use Webkul\MasterDataManagement\Repositories\RecordRepository;
 use Webkul\MasterDataManagement\Repositories\RelationRepository;
 
 /**
@@ -52,6 +53,7 @@ class RecordFormBuilder
         protected CodeRepository $codeRepository,
         protected RelationRepository $relationRepository,
         protected RecordFiles $recordFiles,
+        protected RecordRepository $recordRepository,
     ) {}
 
     /**
@@ -289,10 +291,14 @@ class RecordFormBuilder
             'required' => ($locale === null || $locale === $this->fieldRuleBuilder->defaultLocale()) && $this->fieldRuleBuilder->isRequired($type, $field),
             'value'    => $value,
             'display'  => $this->display($value, $field),
-            'options'  => in_array($control, ['select', 'multiselect'], true) ? $this->codeOptions($field) : $units,
+            'options'  => match ($control) {
+                'select', 'multiselect' => $this->selectedCodeOptions($field, (array) $value),
+                'reference'             => $this->selectedRecordOptions($field, $references[$field->code] ?? []),
+                default                 => $units,
+            },
             'multiple' => $field->multiple,
-            'route'    => $control === 'reference' ? route('admin.masterdata.records.options', $type->code) : null,
-            'query'    => $control === 'reference' ? ['field' => $field->code] : [],
+            'route'    => in_array($control, ['reference', 'select', 'multiselect'], true) ? route('admin.masterdata.records.options', $type->code) : null,
+            'query'    => in_array($control, ['reference', 'select', 'multiselect'], true) ? ['field' => $field->code] : [],
             ...($control === 'file' ? [
                 'image'      => $field->type === 'image',
                 'extensions' => $this->recordFiles->extensions($field),
@@ -321,21 +327,41 @@ class RecordFormBuilder
     }
 
     /**
-     * The codes of the field's code list version in effect today.
+     * The options of the codes stored on the record, in their stored order; the picker pages through the rest.
      *
+     * @param  array<int, mixed>  $values
      * @return list<array{id: string, label: string}>
      */
-    protected function codeOptions(Field $field): array
+    protected function selectedCodeOptions(Field $field, array $values): array
     {
-        if ($field->code_list_id === null) {
+        $codes = array_values(array_filter($values, fn (mixed $code): bool => is_string($code) && $code !== ''));
+
+        if ($codes === []) {
             return [];
         }
 
-        $today = new DateTimeImmutable('today');
+        $options = array_column($this->searchCodeOptions($field, null, $codes, 1, count($codes))['options'], null, 'id');
 
-        $version = $this->codeListVersionRepository->effectiveOn($field->code_list_id, $today);
+        return array_values(array_filter(array_map(fn (string $code): ?array => $options[$code] ?? null, $codes)));
+    }
 
-        return $version instanceof CodeListVersion ? $this->codeRepository->optionsForVersion($version->id, $today) : [];
+    /**
+     * The options of the records the field references, limited to those the picker would offer.
+     *
+     * @param  list<string>  $uuids
+     * @return list<array{id: string, label: string}>
+     */
+    protected function selectedRecordOptions(Field $field, array $uuids): array
+    {
+        if ($uuids === [] || $field->reference_entity_type_id === null) {
+            return [];
+        }
+
+        return $this->recordRepository
+            ->parentCandidates(null, [(int) $field->reference_entity_type_id], count($uuids), auth()->guard('admin')->user(), null, $uuids)
+            ->map(resolve(RecordPresenter::class)->option(...))
+            ->values()
+            ->all();
     }
 
     /**

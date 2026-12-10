@@ -39,17 +39,19 @@
                                 @lang('masterdata::app.hierarchy.parent')
                             </x-admin::form.control-group.label>
 
-                            <x-admin::form.control-group.control
-                                type="select"
-                                name="parent"
-                                async="true"
-                                :list-route="route('admin.masterdata.records.options', ['entity_type' => $record->entityType->code, 'record' => $record->uuid])"
-                                :value="json_encode($hierarchy['currentParent'])"
-                                :label="trans('masterdata::app.hierarchy.parent')"
-                                :placeholder="trans('masterdata::app.hierarchy.select-parent')"
-                                track-by="id"
-                                label-by="label"
-                            />
+                            <x-masterdata::picker-wrapper>
+                                <x-admin::form.control-group.control
+                                    type="select"
+                                    name="parent"
+                                    async="true"
+                                    :list-route="route('admin.masterdata.records.options', ['entity_type' => $record->entityType->code, 'record' => $record->uuid])"
+                                    :value="json_encode($hierarchy['currentParent'])"
+                                    :label="trans('masterdata::app.hierarchy.parent')"
+                                    :placeholder="trans('masterdata::app.hierarchy.select-parent')"
+                                    track-by="id"
+                                    label-by="label"
+                                />
+                            </x-masterdata::picker-wrapper>
 
                             <x-masterdata::hint class="mt-1">
                                 @lang('masterdata::app.help.records.parent')

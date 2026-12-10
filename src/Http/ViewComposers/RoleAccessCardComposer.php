@@ -26,7 +26,6 @@ class RoleAccessCardComposer
 
         $view->with([
             'accessGrants'      => is_numeric($roleId) ? $this->accessGrantRepository->forPrincipal(GrantPrincipal::Role, (int) $roleId) : collect(),
-            'entityTypeOptions' => $this->formOptions->entityTypes(),
             'actionOptions'     => $this->formOptions->actions(),
             'canAddGrant'       => bouncer()->hasPermission('masterdata.access.create'),
             'canRemoveGrant'    => bouncer()->hasPermission('masterdata.access.delete'),

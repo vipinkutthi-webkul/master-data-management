@@ -21,19 +21,22 @@
                         <span class="icon-information text-base align-middle cursor-help"></span>
                     </x-admin::form.control-group.label>
 
-                    <x-admin::form.control-group.control
-                        type="select"
-                        id="master_data_entity_type"
-                        class="cursor-pointer"
-                        name="master_data_entity_type"
-                        rules="required"
-                        v-model="entityType"
-                        :label="trans('masterdata::app.attribute-type.entity-type')"
-                        ::options="entityTypes"
-                        track-by="id"
-                        label-by="label"
-                        :placeholder="trans('masterdata::app.attribute-type.select-entity-type')"
-                    />
+                    <x-masterdata::picker-wrapper>
+                        <x-admin::form.control-group.control
+                            type="select"
+                            id="master_data_entity_type"
+                            class="cursor-pointer"
+                            name="master_data_entity_type"
+                            rules="required"
+                            v-model="entityType"
+                            :label="trans('masterdata::app.attribute-type.entity-type')"
+                            async="true"
+                            :list-route="route('admin.masterdata.option_lists.entity_types', ['for' => 'catalog'])"
+                            track-by="id"
+                            label-by="label"
+                            :placeholder="trans('masterdata::app.attribute-type.select-entity-type')"
+                        />
+                    </x-masterdata::picker-wrapper>
 
                     <input type="hidden" name="master_data_entity_type_id" :value="entityTypeId">
 
@@ -92,7 +95,6 @@
 
             props: {
                 selectedType: { type: String, default: '' },
-                entityTypes: { type: Array, required: true },
                 floating: { type: Boolean, default: false },
             },
 

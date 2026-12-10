@@ -107,17 +107,19 @@
                                                     @lang('masterdata::app.hierarchy.parent')
                                                 </x-admin::form.control-group.label>
 
-                                                <x-admin::form.control-group.control
-                                                    type="select"
-                                                    name="parent"
-                                                    async="true"
-                                                    :list-route="route('admin.masterdata.records.hierarchies.options', [$record->uuid, $placement['hierarchy']->id])"
-                                                    :value="json_encode($placement['parent'])"
-                                                    :label="trans('masterdata::app.hierarchy.parent')"
-                                                    :placeholder="trans('masterdata::app.hierarchy.select-parent')"
-                                                    track-by="id"
-                                                    label-by="label"
-                                                />
+                                                <x-masterdata::picker-wrapper>
+                                                    <x-admin::form.control-group.control
+                                                        type="select"
+                                                        name="parent"
+                                                        async="true"
+                                                        :list-route="route('admin.masterdata.records.hierarchies.options', [$record->uuid, $placement['hierarchy']->id])"
+                                                        :value="json_encode($placement['parent'])"
+                                                        :label="trans('masterdata::app.hierarchy.parent')"
+                                                        :placeholder="trans('masterdata::app.hierarchy.select-parent')"
+                                                        track-by="id"
+                                                        label-by="label"
+                                                    />
+                                                </x-masterdata::picker-wrapper>
 
                                                 <x-masterdata::hint class="mt-1 whitespace-normal">
                                                     @lang('masterdata::app.hierarchies.record.parent-info')

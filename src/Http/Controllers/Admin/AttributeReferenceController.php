@@ -11,7 +11,7 @@ use Webkul\MasterDataManagement\Services\MasterDataLabelResolver;
 
 class AttributeReferenceController extends Controller
 {
-    protected const int OPTIONS_LIMIT = 20;
+    protected const int PER_PAGE = 20;
 
     public function __construct(protected MasterDataLabelResolver $labelResolver) {}
 
@@ -28,10 +28,18 @@ class AttributeReferenceController extends Controller
 
         $codes = $request->validated('identifiers.values', []);
 
-        $options = $codes !== []
-            ? $this->labelResolver->options($entityTypeId, $codes)
-            : $this->labelResolver->search($entityTypeId, (string) $request->validated('query', ''), self::OPTIONS_LIMIT);
+        if ($codes !== []) {
+            return new JsonResponse(['options' => $this->labelResolver->options($entityTypeId, $codes), 'page' => 1, 'lastPage' => 1]);
+        }
 
-        return new JsonResponse(['options' => $options, 'page' => 1, 'lastPage' => 1]);
+        $page = max(1, $request->integer('page', 1));
+
+        $options = $this->labelResolver->search($entityTypeId, (string) $request->validated('query', ''), self::PER_PAGE + 1, ($page - 1) * self::PER_PAGE);
+
+        return new JsonResponse([
+            'options'  => array_slice($options, 0, self::PER_PAGE),
+            'page'     => $page,
+            'lastPage' => count($options) > self::PER_PAGE ? $page + 1 : $page,
+        ]);
     }
 }

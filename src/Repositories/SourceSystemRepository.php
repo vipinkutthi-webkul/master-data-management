@@ -49,7 +49,8 @@ class SourceSystemRepository extends Repository
     }
 
     /**
-     * One page of active source system options keyed by code, for filters that store the code.
+     * One page of source system options keyed by code, for filters that store the code. Only active systems are
+     * offered, but a saved code is restored whether or not its system is still active.
      *
      * @param  list<string>  $codes  The codes a picker restores; when given, their options are returned instead.
      * @return array{options: list<array<string, mixed>>, page: int, lastPage: int}
@@ -57,7 +58,7 @@ class SourceSystemRepository extends Repository
     public function searchCodeOptions(?string $term, array $codes, int $page, int $perPage): array
     {
         return $this->optionsPage(
-            $this->optionsQuery(true),
+            $this->optionsQuery($codes === []),
             ['code', 'name'],
             $term,
             $codes,

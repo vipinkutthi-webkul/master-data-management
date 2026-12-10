@@ -16,16 +16,19 @@
             @lang('masterdata::app.webhooks.card.entity-types')
         </x-admin::form.control-group.label>
 
-        <x-admin::form.control-group.control
-            type="multiselect"
-            name="masterdata_webhook[entity_types]"
-            :value="json_encode(old('masterdata_webhook.entity_types', $masterdataFilters['entity_types']))"
-            :label="trans('masterdata::app.webhooks.card.entity-types')"
-            :placeholder="trans('masterdata::app.webhooks.card.all-entity-types')"
-            :options="json_encode($entityTypeOptions)"
-            track-by="id"
-            label-by="label"
-        />
+        <x-masterdata::picker-wrapper>
+            <x-admin::form.control-group.control
+                type="multiselect"
+                name="masterdata_webhook[entity_types]"
+                :value="json_encode($selectedEntityTypes)"
+                :label="trans('masterdata::app.webhooks.card.entity-types')"
+                :placeholder="trans('masterdata::app.webhooks.card.all-entity-types')"
+                async="true"
+                :list-route="route('admin.masterdata.option_lists.entity_types', ['for' => 'webhooks'])"
+                track-by="id"
+                label-by="label"
+            />
+        </x-masterdata::picker-wrapper>
 
         <x-admin::form.control-group.error control-name="masterdata_webhook.entity_types" />
     </x-admin::form.control-group>
@@ -35,16 +38,19 @@
             @lang('masterdata::app.webhooks.card.ignore-source-systems')
         </x-admin::form.control-group.label>
 
-        <x-admin::form.control-group.control
-            type="multiselect"
-            name="masterdata_webhook[ignore_source_systems]"
-            :value="json_encode(old('masterdata_webhook.ignore_source_systems', $masterdataFilters['ignore_source_systems']))"
-            :label="trans('masterdata::app.webhooks.card.ignore-source-systems')"
-            :placeholder="trans('masterdata::app.webhooks.card.no-source-systems')"
-            :options="json_encode($sourceSystemOptions)"
-            track-by="id"
-            label-by="label"
-        />
+        <x-masterdata::picker-wrapper>
+            <x-admin::form.control-group.control
+                type="multiselect"
+                name="masterdata_webhook[ignore_source_systems]"
+                :value="json_encode($selectedSourceSystems)"
+                :label="trans('masterdata::app.webhooks.card.ignore-source-systems')"
+                :placeholder="trans('masterdata::app.webhooks.card.no-source-systems')"
+                async="true"
+                :list-route="route('admin.masterdata.option_lists.source_codes')"
+                track-by="code"
+                label-by="label"
+            />
+        </x-masterdata::picker-wrapper>
 
         <x-admin::form.control-group.error control-name="masterdata_webhook.ignore_source_systems" />
 

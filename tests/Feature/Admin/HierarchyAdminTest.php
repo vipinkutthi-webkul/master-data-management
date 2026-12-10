@@ -365,3 +365,28 @@ it('flags a tree level as limited once it holds the limit of top records and not
     expect($at->json('nodes'))->toHaveCount($limit)
         ->and($at->json('limited'))->toBeTrue();
 });
+
+it('pages the parent candidates of an alternate and of the primary hierarchy', function () {
+    $this->loginAsAdmin();
+
+    $hierarchy = ($this->alternate)();
+
+    foreach (range(1, 22) as $number) {
+        $site = $this->writer->create($this->type, ['code' => sprintf('PAGE-%02d', $number)], null);
+    }
+
+    foreach ([
+        'admin.masterdata.records.hierarchies.options' => [$site->uuid, $hierarchy->id],
+        'admin.masterdata.records.options'             => [$this->type->code, 'record' => $site->uuid],
+    ] as $route => $parameters) {
+        $this->type->update(['allowed_parent_type_ids' => [$this->type->id]]);
+
+        $first = $this->getJson(route($route, $parameters))->assertOk();
+        $second = $this->getJson(route($route, [...$parameters, 'page' => 2]))->assertOk();
+
+        expect($first->json('options'))->toHaveCount(21)
+            ->and($first->json('lastPage'))->toBe(2)
+            ->and($second->json('options'))->toHaveCount(1)
+            ->and($second->json('lastPage'))->toBe(2);
+    }
+});

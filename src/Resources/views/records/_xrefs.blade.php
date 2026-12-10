@@ -31,17 +31,19 @@
                             @lang('masterdata::app.records.xrefs.system')
                         </x-admin::form.control-group.label>
 
-                        <x-admin::form.control-group.control
-                            type="select"
-                            name="source_system_id"
-                            rules="required"
-                            :label="trans('masterdata::app.records.xrefs.system')"
-                            :placeholder="trans('masterdata::app.records.xrefs.select-system')"
-                            async="true"
-                            :list-route="route('admin.masterdata.source_systems.options')"
-                            track-by="id"
-                            label-by="label"
-                        />
+                        <x-masterdata::picker-wrapper>
+                            <x-admin::form.control-group.control
+                                type="select"
+                                name="source_system_id"
+                                rules="required"
+                                :label="trans('masterdata::app.records.xrefs.system')"
+                                :placeholder="trans('masterdata::app.records.xrefs.select-system')"
+                                async="true"
+                                :list-route="route('admin.masterdata.source_systems.options')"
+                                track-by="id"
+                                label-by="label"
+                            />
+                        </x-masterdata::picker-wrapper>
 
                         <x-masterdata::hint class="mt-1">
                             @lang('masterdata::app.help.records.xref-system')

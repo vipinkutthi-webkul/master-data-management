@@ -70,7 +70,6 @@ class MatchingController extends Controller
 
         return view('masterdata::matching.index', [
             'canSubmit'     => bouncer()->hasPermission('masterdata.matching.create'),
-            'typeOptions'   => $this->entityTypeRepository->options($admin instanceof Admin ? $this->entityTypePermissions->visibleEntityTypeIds($admin) : []),
         ]);
     }
 

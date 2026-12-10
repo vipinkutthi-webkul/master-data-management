@@ -10,11 +10,14 @@ use Webkul\MasterDataManagement\Models\ChangeRequest;
 use Webkul\MasterDataManagement\Models\EntityType;
 use Webkul\MasterDataManagement\Models\Field;
 use Webkul\MasterDataManagement\Models\Record;
+use Webkul\MasterDataManagement\Repositories\CodeListRepository;
+use Webkul\MasterDataManagement\Repositories\CodeRepository;
 use Webkul\MasterDataManagement\Repositories\EntityTypeRepository;
 use Webkul\MasterDataManagement\Repositories\RoleEntityPermissionRepository;
 use Webkul\MasterDataManagement\Repositories\SourceSystemRepository;
 use Webkul\MasterDataManagement\Services\ChangeRequestDiff;
 use Webkul\MasterDataManagement\Services\ChangeRequestService;
+use Webkul\MasterDataManagement\Services\CodeListPublisher;
 use Webkul\MasterDataManagement\Services\FieldService;
 use Webkul\MasterDataManagement\Services\MeasurementFamilies;
 use Webkul\MasterDataManagement\Services\RecordEraser;
@@ -543,3 +546,88 @@ it('shows a multiselect value as a comma separated list', function () {
 
     expect(app(RecordFormBuilder::class)->display(['red', 'blue'], $field))->toBe('red, blue');
 });
+
+it('sends a code list field only the stored codes and leaves the rest to the paged picker', function () {
+    $this->loginAsAdmin();
+
+    $list = app(CodeListRepository::class)->createWithDraft(['code' => $this->uniqueCode('colour'), 'en_US' => ['name' => 'Colour']]);
+    $draft = $list->versions()->first();
+
+    foreach (range(1, 45) as $number) {
+        app(CodeRepository::class)->create(['version_id' => $draft->id, 'code' => sprintf('colour_%02d', $number), 'sort' => $number, 'is_active' => true, 'en_US' => ['label' => sprintf('Shade %02d', $number)]]);
+    }
+
+    app(CodeListPublisher::class)->publish($draft);
+
+    $type = app(EntityTypeRepository::class)->create(['code' => $this->uniqueCode('paint'), 'code_strategy' => 'source_id', 'status' => EntityTypeStatus::Active->value]);
+    app(FieldService::class)->create($type, ['code' => 'colour', 'type' => 'select', 'code_list_id' => $list->id]);
+    $record = app(RecordWriter::class)->create($type, ['code' => 'P-1', 'values' => ['common' => ['colour' => 'colour_23']]], null);
+
+    $this->get(route('admin.masterdata.records.edit', $record->uuid))
+        ->assertOk()
+        ->assertSee('Shade 23')
+        ->assertDontSee('Shade 07')
+        ->assertSee(route('admin.masterdata.records.options', $type->code), false);
+
+    $first = $this->getJson(route('admin.masterdata.records.options', ['entity_type' => $type->code, 'field' => 'colour']))->assertOk();
+    $third = $this->getJson(route('admin.masterdata.records.options', ['entity_type' => $type->code, 'field' => 'colour', 'page' => 3]))->assertOk();
+
+    expect($first->json('options'))->toHaveCount(20)
+        ->and($first->json('lastPage'))->toBe(2)
+        ->and($third->json('options'))->toHaveCount(5)
+        ->and($third->json('lastPage'))->toBe(3);
+});
+
+it('prints saved references with their labels so that opening a picker changes nothing', function (bool $multiple) {
+    $this->loginAsAdmin();
+
+    $types = app(EntityTypeRepository::class);
+    $site = $types->create(['code' => $this->uniqueCode('site'), 'code_strategy' => 'source_id', 'status' => EntityTypeStatus::Active->value]);
+    $line = $types->create(['code' => $this->uniqueCode('line'), 'code_strategy' => 'source_id', 'status' => EntityTypeStatus::Active->value]);
+    app(FieldService::class)->create($line, ['code' => 'site', 'type' => 'reference', 'multiple' => $multiple, 'reference_entity_type_id' => $site->id]);
+
+    $writer = app(RecordWriter::class);
+    $plant = $writer->create($site, ['code' => 'S-1', 'label' => 'Pune'], null);
+    $record = $writer->create($line, ['code' => 'L-1', 'label' => 'Line', 'values' => ['common' => ['site' => $multiple ? [$plant->uuid] : $plant->uuid]]], null);
+
+    $option = app(RecordPresenter::class)->option($plant);
+
+    $this->get(route('admin.masterdata.records.edit', $record->uuid))
+        ->assertOk()
+        ->assertSee(e(json_encode($multiple ? [$option] : $option)), false);
+})->with([false, true]);
+
+it('pages the records a reference field offers', function () {
+    $this->loginAsAdmin();
+
+    $types = app(EntityTypeRepository::class);
+    $site = $types->create(['code' => $this->uniqueCode('site'), 'code_strategy' => 'source_id', 'status' => EntityTypeStatus::Active->value]);
+    $line = $types->create(['code' => $this->uniqueCode('line'), 'code_strategy' => 'source_id', 'status' => EntityTypeStatus::Active->value]);
+    app(FieldService::class)->create($line, ['code' => 'site', 'type' => 'reference', 'reference_entity_type_id' => $site->id]);
+
+    foreach (range(1, 21) as $number) {
+        app(RecordWriter::class)->create($site, ['code' => sprintf('S-%02d', $number), 'label' => 'Site'], null);
+    }
+
+    $first = $this->getJson(route('admin.masterdata.records.options', [$line->code, 'field' => 'site']))->assertOk();
+    $second = $this->getJson(route('admin.masterdata.records.options', [$line->code, 'field' => 'site', 'page' => 2]))->assertOk();
+
+    expect($first->json('options'))->toHaveCount(20)
+        ->and($first->json('lastPage'))->toBe(2)
+        ->and($second->json('options'))->toHaveCount(1);
+});
+
+it('leaves empty reference pickers without a value, so their required rule still applies', function (bool $multiple) {
+    $this->loginAsAdmin();
+
+    $types = app(EntityTypeRepository::class);
+    $site = $types->create(['code' => $this->uniqueCode('site'), 'status' => EntityTypeStatus::Active->value]);
+    $line = $types->create(['code' => $this->uniqueCode('line'), 'status' => EntityTypeStatus::Active->value]);
+    app(FieldService::class)->create($line, ['code' => 'site', 'type' => 'reference', 'multiple' => $multiple, 'is_required' => true, 'reference_entity_type_id' => $site->id]);
+
+    $this->get(route('admin.masterdata.records.create', $line->code))
+        ->assertOk()
+        ->assertDontSee('value="null"', false)
+        ->assertDontSee('value="[]" rules="required"', false)
+        ->assertDontSee('value="[]" name="values[common][site]" rules', false);
+})->with([false, true]);

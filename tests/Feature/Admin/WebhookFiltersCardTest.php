@@ -32,8 +32,18 @@ it('shows the master data card and the master record events on the webhook form'
         ->assertOk()
         ->assertSee('name="masterdata_webhook[present]"', false)
         ->assertSee(trans('masterdata::app.webhooks.card.title'))
-        ->assertSee($this->type->code)
+        ->assertSee('option-lists/entity-types?for=webhooks', false)
+        ->assertSee('option-lists/source-codes', false)
         ->assertSee(trans('masterdata::app.webhooks.events.merged'));
+});
+
+it('shows the saved filters on the webhook form', function () {
+    $this->webhook->update(['extra' => ['masterdata' => ['entity_types' => [$this->type->code], 'ignore_source_systems' => [$this->erp->code]]]]);
+
+    $this->get(route('webhook.edit', $this->webhook->id))
+        ->assertOk()
+        ->assertSee($this->type->code)
+        ->assertSee($this->erp->code);
 });
 
 it('stores the entity type and source system filters in the webhook extra, keeping its other keys', function () {
@@ -65,4 +75,13 @@ it('leaves the filters alone when the form carries no master data card', functio
     $this->put(route('webhook.update', $this->webhook->id), $payload)->assertRedirect();
 
     expect($this->webhook->fresh()->extra)->toBe(['other' => 'kept']);
+});
+
+it('keeps a deactivated source system in the saved filter of the webhook form', function () {
+    $this->erp->forceFill(['is_active' => false])->save();
+    $this->webhook->update(['extra' => ['masterdata' => ['ignore_source_systems' => [$this->erp->code]]]]);
+
+    $this->get(route('webhook.edit', $this->webhook->id))
+        ->assertOk()
+        ->assertSee($this->erp->code);
 });
