@@ -16,6 +16,7 @@ use Webkul\DataGrid\DataGrid;
 use Webkul\MasterDataManagement\Enums\RecordStatus;
 use Webkul\MasterDataManagement\Enums\XrefStatus;
 use Webkul\MasterDataManagement\Http\Requests\RecordParentRequest;
+use Webkul\MasterDataManagement\Http\Requests\RecordRetireRequest;
 use Webkul\MasterDataManagement\Models\EntityType;
 use Webkul\MasterDataManagement\Models\Field;
 use Webkul\MasterDataManagement\Models\Record;
@@ -292,7 +293,7 @@ class RecordDataGrid extends DataGrid
                 'icon'      => 'icon-delete',
                 'title'     => trans('masterdata::app.records.datagrid.retire'),
                 'method'    => 'POST',
-                'url'       => fn ($row): string => route('admin.masterdata.records.retire', ['uuid' => $row->uuid, 'revision' => $row->revision]),
+                'url'       => fn ($row): string => route('admin.masterdata.records.retire', ['uuid' => $row->uuid, 'revision' => $row->revision, 'return_to' => RecordRetireRequest::RETURN_TO_GRID]),
                 'condition' => fn ($row): bool => in_array($row->lifecycle_status, [RecordStatus::Draft->value, RecordStatus::Active->value], true),
             ]);
 
@@ -301,7 +302,7 @@ class RecordDataGrid extends DataGrid
                 'icon'      => 'icon-play',
                 'title'     => trans('masterdata::app.records.datagrid.reactivate'),
                 'method'    => 'POST',
-                'url'       => fn ($row): string => route('admin.masterdata.records.reactivate', ['uuid' => $row->uuid, 'revision' => $row->revision]),
+                'url'       => fn ($row): string => route('admin.masterdata.records.reactivate', ['uuid' => $row->uuid, 'revision' => $row->revision, 'return_to' => RecordRetireRequest::RETURN_TO_GRID]),
                 'condition' => fn ($row): bool => $row->lifecycle_status === RecordStatus::Retired->value,
             ]);
         }

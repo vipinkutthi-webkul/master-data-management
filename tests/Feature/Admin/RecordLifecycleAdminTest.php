@@ -124,3 +124,31 @@ it('validates the mass retire selection', function () {
         ->assertUnprocessable()
         ->assertJsonValidationErrors('indices');
 });
+
+it('keeps the admin on the grid after retiring or reactivating from a row action', function () {
+    $this->loginAsAdmin();
+    $record = ($this->record)('EMP-20');
+
+    $url = fn (string $index): string => collect(
+        $this->ajaxGrid(route('admin.masterdata.records.index', $this->type->code))->json('records.0.actions')
+    )->firstWhere('index', $index)['url'];
+
+    $this->postJson($url('retire'))
+        ->assertOk()
+        ->assertExactJson(['message' => trans('masterdata::app.records.retire-success')]);
+
+    $this->postJson($url('reactivate'))
+        ->assertOk()
+        ->assertExactJson(['message' => trans('masterdata::app.records.reactivate.success')]);
+
+    expect($record->fresh()->status)->toBe(RecordStatus::Active);
+});
+
+it('still opens the record page after retiring from the record page', function () {
+    $this->loginAsAdmin();
+    $record = ($this->record)('EMP-21');
+
+    $this->postJson(route('admin.masterdata.records.retire', $record->uuid), ['revision' => $record->revision])
+        ->assertOk()
+        ->assertJsonPath('redirect_url', route('admin.masterdata.records.edit', $record->uuid));
+});

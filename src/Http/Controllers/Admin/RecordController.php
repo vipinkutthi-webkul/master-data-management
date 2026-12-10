@@ -40,6 +40,7 @@ use Webkul\MasterDataManagement\Services\RecordFiles;
 use Webkul\MasterDataManagement\Services\RecordFormBuilder;
 use Webkul\MasterDataManagement\Services\RecordPresenter;
 use Webkul\MasterDataManagement\Services\RecordWriter;
+use Webkul\MasterDataManagement\ValueObjects\RecordWriteResult;
 use Webkul\MasterDataManagement\ValueObjects\SourceContext;
 use Webkul\User\Models\Admin;
 
@@ -273,11 +274,7 @@ class RecordController extends Controller
             return new JsonResponse(['message' => $exception->getMessage()], JsonResponse::HTTP_CONFLICT);
         }
 
-        if ($result->isPending()) {
-            return $this->pendingResponse(route('admin.masterdata.records.edit', $record->uuid));
-        }
-
-        return $this->redirectResponse(route('admin.masterdata.records.edit', $record->uuid), trans('masterdata::app.records.retire-success'));
+        return $this->lifecycleResponse($request, $record, $result, trans('masterdata::app.records.retire-success'));
     }
 
     /**
@@ -297,11 +294,22 @@ class RecordController extends Controller
             return new JsonResponse(['message' => $exception->getMessage()], JsonResponse::HTTP_CONFLICT);
         }
 
-        if ($result->isPending()) {
-            return $this->pendingResponse(route('admin.masterdata.records.edit', $record->uuid));
+        return $this->lifecycleResponse($request, $record, $result, trans('masterdata::app.records.reactivate.success'));
+    }
+
+    /**
+     * Answer a retire or reactivate: the record page opens the record again, a grid row action only gets the message
+     * so the admin stays on the grid.
+     */
+    protected function lifecycleResponse(RecordRetireRequest $request, Record $record, RecordWriteResult $result, string $message): JsonResponse
+    {
+        if ($request->validated('return_to') === RecordRetireRequest::RETURN_TO_GRID) {
+            return new JsonResponse(['message' => $result->isPending() ? trans('masterdata::app.records.change-pending') : $message]);
         }
 
-        return $this->redirectResponse(route('admin.masterdata.records.edit', $record->uuid), trans('masterdata::app.records.reactivate.success'));
+        $url = route('admin.masterdata.records.edit', $record->uuid);
+
+        return $result->isPending() ? $this->pendingResponse($url) : $this->redirectResponse($url, $message);
     }
 
     /**
