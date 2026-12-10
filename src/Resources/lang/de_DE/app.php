@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Nur ein stillgelegter Datensatz kann gelöscht werden. Legen Sie ihn zuerst still.',
         ],
         'mass-retire' => [
-            'success' => ':count Datensatz/Datensätze stillgelegt.',
-            'pending' => ':count Stilllegung(en) zur Genehmigung eingereicht.',
-            'skipped' => ':count Datensatz/Datensätze übersprungen, da sie weder Entwurf noch aktiv sind oder von jemand anderem geändert wurden.',
-            'none'    => 'Keiner der ausgewählten Datensätze konnte stillgelegt werden.',
+            'success'      => ':count Datensatz/Datensätze stillgelegt.',
+            'pending'      => ':count Stilllegung(en) zur Genehmigung eingereicht.',
+            'skipped'      => ':count Datensatz/Datensätze übersprungen, da sie weder Entwurf noch aktiv sind oder von jemand anderem geändert wurden.',
+            'has-children' => ':count Datensatz/Datensätze übersprungen, weil darunter noch Entwürfe oder aktive Datensätze liegen. Legen Sie diese zuerst still oder genehmigen Sie ihre ausstehende Stilllegung.',
+            'none'         => 'Keiner der ausgewählten Datensätze konnte stillgelegt werden.',
         ],
         'form' => [
             'general'           => 'Allgemein',

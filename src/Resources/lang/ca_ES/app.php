@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Només es pot esborrar un registre retirat. Retira\'l primer.',
         ],
         'mass-retire' => [
-            'success' => ':count registre(s) retirat(s).',
-            'pending' => ':count retirada(es) enviada(es) per a aprovació.',
-            'skipped' => ':count registre(s) omès(os) perquè no són esborranys ni actius, o algú altre els ha modificat.',
-            'none'    => 'No s\'ha pogut retirar cap dels registres seleccionats.',
+            'success'      => ':count registre(s) retirat(s).',
+            'pending'      => ':count retirada(es) enviada(es) per a aprovació.',
+            'skipped'      => ':count registre(s) omès(os) perquè no són esborranys ni actius, o algú altre els ha modificat.',
+            'has-children' => "S'han omès :count registre(s) perquè encara tenen registres en esborrany o actius a sota. Retireu-los primer o aproveu la seva retirada pendent.",
+            'none'         => 'No s\'ha pogut retirar cap dels registres seleccionats.',
         ],
         'form' => [
             'general'           => 'General',

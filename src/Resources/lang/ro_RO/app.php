@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Doar o înregistrare retrasă poate fi ștearsă. Retrageți-o mai întâi.',
         ],
         'mass-retire' => [
-            'success' => ':count înregistrare(ări) retrasă(e).',
-            'pending' => ':count retragere(i) trimisă(e) spre aprobare.',
-            'skipped' => ':count înregistrare(ări) omisă(e) deoarece nu sunt ciornă sau active, ori au fost modificate de altcineva.',
-            'none'    => 'Niciuna dintre înregistrările selectate nu a putut fi retrasă.',
+            'success'      => ':count înregistrare(ări) retrasă(e).',
+            'pending'      => ':count retragere(i) trimisă(e) spre aprobare.',
+            'skipped'      => ':count înregistrare(ări) omisă(e) deoarece nu sunt ciornă sau active, ori au fost modificate de altcineva.',
+            'has-children' => ':count înregistrare(i) omisă(e) deoarece au încă dedesubt înregistrări ciornă sau active. Retrageți-le mai întâi pe acelea sau aprobați retragerea lor în așteptare.',
+            'none'         => 'Niciuna dintre înregistrările selectate nu a putut fi retrasă.',
         ],
         'form' => [
             'general'           => 'General',

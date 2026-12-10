@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Vain käytöstä poistettu tietue voidaan poistaa. Poista se ensin käytöstä.',
         ],
         'mass-retire' => [
-            'success' => ':count tietue(tta) poistettu käytöstä.',
-            'pending' => ':count käytöstä poisto(a) lähetetty hyväksyttäväksi.',
-            'skipped' => ':count tietue(tta) ohitettu, koska ne eivät ole luonnoksia tai aktiivisia tai joku muu on muuttanut niitä.',
-            'none'    => 'Yhtäkään valituista tietueista ei voitu poistaa käytöstä.',
+            'success'      => ':count tietue(tta) poistettu käytöstä.',
+            'pending'      => ':count käytöstä poisto(a) lähetetty hyväksyttäväksi.',
+            'skipped'      => ':count tietue(tta) ohitettu, koska ne eivät ole luonnoksia tai aktiivisia tai joku muu on muuttanut niitä.',
+            'has-children' => ':count tietue(tta) ohitettiin, koska niiden alla on yhä luonnoksia tai aktiivisia tietueita. Poista ne käytöstä ensin tai hyväksy niiden odottava käytöstäpoisto.',
+            'none'         => 'Yhtäkään valituista tietueista ei voitu poistaa käytöstä.',
         ],
         'form' => [
             'general'           => 'Yleiset',

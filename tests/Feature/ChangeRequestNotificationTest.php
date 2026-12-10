@@ -319,3 +319,17 @@ it('does not notify an approver whose approve grant does not cover the record', 
         ->and(($this->mailedTo)($inScope))->toBe(1)
         ->and(($this->mailedTo)($outOfScope))->toBe(0);
 });
+
+it('says why a mass retire held for approval leaves a parent of a selected record', function () {
+    $this->type->update(['is_hierarchical' => true]);
+    $parent = $this->writer->create($this->type->fresh(), ['code' => 'P-1', 'label' => 'Parent'], null);
+    $child = $this->writer->create($this->type->fresh(), ['code' => 'C-1', 'label' => 'Child', 'parent' => $parent->uuid], null);
+
+    $this->actingAs($this->requester, 'admin');
+
+    $response = $this->postJson(route('admin.masterdata.records.mass_retire', $this->type->code), ['indices' => [$parent->id, $child->id]])
+        ->assertOk()
+        ->assertJson(['pending' => 1, 'blocked' => 1, 'skipped' => 0]);
+
+    expect($response->json('message'))->toContain(trans('masterdata::app.records.mass-retire.has-children', ['count' => 1]));
+});

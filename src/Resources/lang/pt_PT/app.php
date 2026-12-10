@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Só é possível apagar um registo retirado. Retire-o primeiro.',
         ],
         'mass-retire' => [
-            'success' => ':count registo(s) retirado(s).',
-            'pending' => ':count retirada(s) enviada(s) para aprovação.',
-            'skipped' => ':count registo(s) ignorado(s) por não serem rascunho nem ativos, ou por terem sido alterados por outra pessoa.',
-            'none'    => 'Não foi possível retirar nenhum dos registos selecionados.',
+            'success'      => ':count registo(s) retirado(s).',
+            'pending'      => ':count retirada(s) enviada(s) para aprovação.',
+            'skipped'      => ':count registo(s) ignorado(s) por não serem rascunho nem ativos, ou por terem sido alterados por outra pessoa.',
+            'has-children' => ':count registo(s) ignorado(s) porque ainda existem registos em rascunho ou ativos abaixo deles. Retire-os primeiro ou aprove a retirada pendente.',
+            'none'         => 'Não foi possível retirar nenhum dos registos selecionados.',
         ],
         'form' => [
             'general'           => 'Geral',

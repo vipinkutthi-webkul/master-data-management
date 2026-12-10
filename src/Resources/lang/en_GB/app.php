@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Only a retired record can be erased. Please retire it first.',
         ],
         'mass-retire' => [
-            'success' => ':count record(s) have been retired.',
-            'pending' => ':count retirement(s) have been submitted for approval.',
-            'skipped' => ':count record(s) skipped as they are not draft or active, or were changed by someone else.',
-            'none'    => 'None of the records selected could be retired.',
+            'success'      => ':count record(s) have been retired.',
+            'pending'      => ':count retirement(s) have been submitted for approval.',
+            'skipped'      => ':count record(s) skipped as they are not draft or active, or were changed by someone else.',
+            'has-children' => ':count record(s) skipped because they still have draft or active records below them. Retire those first, or approve their pending retirement.',
+            'none'         => 'None of the records selected could be retired.',
         ],
         'form' => [
             'general'           => 'General',

@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Somente um registro desativado pode ser apagado. Desative-o primeiro.',
         ],
         'mass-retire' => [
-            'success' => ':count registro(s) desativado(s).',
-            'pending' => ':count desativação(ões) enviada(s) para aprovação.',
-            'skipped' => ':count registro(s) ignorado(s) porque não são rascunho nem ativos, ou foram alterados por outra pessoa.',
-            'none'    => 'Nenhum dos registros selecionados pôde ser desativado.',
+            'success'      => ':count registro(s) desativado(s).',
+            'pending'      => ':count desativação(ões) enviada(s) para aprovação.',
+            'skipped'      => ':count registro(s) ignorado(s) porque não são rascunho nem ativos, ou foram alterados por outra pessoa.',
+            'has-children' => ':count registro(s) ignorado(s) porque ainda há registros em rascunho ou ativos abaixo deles. Desative-os primeiro ou aprove a desativação pendente.',
+            'none'         => 'Nenhum dos registros selecionados pôde ser desativado.',
         ],
         'form' => [
             'general'           => 'Geral',

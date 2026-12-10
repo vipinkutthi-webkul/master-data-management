@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Chỉ có thể xóa bản ghi đã ngừng sử dụng. Hãy ngừng sử dụng nó trước.',
         ],
         'mass-retire' => [
-            'success' => 'Đã ngừng sử dụng :count bản ghi.',
-            'pending' => 'Đã gửi :count yêu cầu ngừng sử dụng để phê duyệt.',
-            'skipped' => 'Đã bỏ qua :count bản ghi vì không ở trạng thái nháp hoặc hoạt động, hoặc đã bị người khác thay đổi.',
-            'none'    => 'Không thể ngừng sử dụng bản ghi nào trong số đã chọn.',
+            'success'      => 'Đã ngừng sử dụng :count bản ghi.',
+            'pending'      => 'Đã gửi :count yêu cầu ngừng sử dụng để phê duyệt.',
+            'skipped'      => 'Đã bỏ qua :count bản ghi vì không ở trạng thái nháp hoặc hoạt động, hoặc đã bị người khác thay đổi.',
+            'has-children' => 'Đã bỏ qua :count bản ghi vì bên dưới vẫn còn bản ghi nháp hoặc đang hoạt động. Hãy ngừng dùng các bản ghi đó trước, hoặc phê duyệt yêu cầu ngừng dùng đang chờ.',
+            'none'         => 'Không thể ngừng sử dụng bản ghi nào trong số đã chọn.',
         ],
         'form' => [
             'general'           => 'Chung',

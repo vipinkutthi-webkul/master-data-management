@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Bare en pensjonert post kan slettes. Pensjoner den først.',
         ],
         'mass-retire' => [
-            'success' => ':count post(er) pensjonert.',
-            'pending' => ':count pensjonering(er) sendt til godkjenning.',
-            'skipped' => ':count post(er) hoppet over fordi de ikke er utkast eller aktive, eller er endret av noen andre.',
-            'none'    => 'Ingen av de valgte postene kunne pensjoneres.',
+            'success'      => ':count post(er) pensjonert.',
+            'pending'      => ':count pensjonering(er) sendt til godkjenning.',
+            'skipped'      => ':count post(er) hoppet over fordi de ikke er utkast eller aktive, eller er endret av noen andre.',
+            'has-children' => ':count oppføring(er) ble hoppet over fordi det fortsatt finnes utkast eller aktive oppføringer under dem. Fas ut disse først, eller godkjenn den ventende utfasingen.',
+            'none'         => 'Ingen av de valgte postene kunne pensjoneres.',
         ],
         'form' => [
             'general'           => 'Generelt',

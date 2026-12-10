@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Solo se puede borrar un registro retirado. Retírelo primero.',
         ],
         'mass-retire' => [
-            'success' => ':count registro(s) retirado(s).',
-            'pending' => ':count retiro(s) enviado(s) para aprobación.',
-            'skipped' => ':count registro(s) omitido(s) porque no son borradores ni activos, o alguien más los modificó.',
-            'none'    => 'No se pudo retirar ninguno de los registros seleccionados.',
+            'success'      => ':count registro(s) retirado(s).',
+            'pending'      => ':count retiro(s) enviado(s) para aprobación.',
+            'skipped'      => ':count registro(s) omitido(s) porque no son borradores ni activos, o alguien más los modificó.',
+            'has-children' => 'Se omitieron :count registro(s) porque todavía tienen registros en borrador o activos por debajo. Retire esos primero o apruebe su retiro pendiente.',
+            'none'         => 'No se pudo retirar ninguno de los registros seleccionados.',
         ],
         'form' => [
             'general'           => 'General',

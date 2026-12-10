@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Można usunąć tylko wycofany rekord. Najpierw go wycofaj.',
         ],
         'mass-retire' => [
-            'success' => 'Wycofano rekordy: :count.',
-            'pending' => 'Wysłano do zatwierdzenia wycofania: :count.',
-            'skipped' => 'Pominięto rekordy: :count, ponieważ nie są szkicami ani aktywne lub zostały zmienione przez kogoś innego.',
-            'none'    => 'Nie udało się wycofać żadnego z wybranych rekordów.',
+            'success'      => 'Wycofano rekordy: :count.',
+            'pending'      => 'Wysłano do zatwierdzenia wycofania: :count.',
+            'skipped'      => 'Pominięto rekordy: :count, ponieważ nie są szkicami ani aktywne lub zostały zmienione przez kogoś innego.',
+            'has-children' => 'Pominięto rekordy: :count, ponieważ nadal mają pod sobą rekordy robocze lub aktywne. Najpierw wycofaj tamte lub zatwierdź ich oczekujące wycofanie.',
+            'none'         => 'Nie udało się wycofać żadnego z wybranych rekordów.',
         ],
         'form' => [
             'general'           => 'Ogólne',

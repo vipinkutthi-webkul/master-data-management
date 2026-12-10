@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Hanya catatan yang dipensiunkan yang dapat dihapus. Pensiunkan terlebih dahulu.',
         ],
         'mass-retire' => [
-            'success' => ':count catatan dipensiunkan.',
-            'pending' => ':count pensiun diajukan untuk persetujuan.',
-            'skipped' => ':count catatan dilewati karena bukan draf atau aktif, atau telah diubah oleh orang lain.',
-            'none'    => 'Tidak ada catatan terpilih yang dapat dipensiunkan.',
+            'success'      => ':count catatan dipensiunkan.',
+            'pending'      => ':count pensiun diajukan untuk persetujuan.',
+            'skipped'      => ':count catatan dilewati karena bukan draf atau aktif, atau telah diubah oleh orang lain.',
+            'has-children' => ':count rekaman dilewati karena masih ada rekaman draf atau aktif di bawahnya. Pensiunkan rekaman tersebut terlebih dahulu, atau setujui pemensiunannya yang tertunda.',
+            'none'         => 'Tidak ada catatan terpilih yang dapat dipensiunkan.',
         ],
         'form' => [
             'general'           => 'Umum',

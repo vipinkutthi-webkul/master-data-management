@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Yalnızca kullanımdan kaldırılmış bir kayıt silinebilir. Önce kullanımdan kaldırın.',
         ],
         'mass-retire' => [
-            'success' => ':count kayıt kullanımdan kaldırıldı.',
-            'pending' => ':count kullanımdan kaldırma onaya gönderildi.',
-            'skipped' => ':count kayıt taslak veya etkin olmadığı ya da başka biri tarafından değiştirildiği için atlandı.',
-            'none'    => 'Seçilen kayıtların hiçbiri kullanımdan kaldırılamadı.',
+            'success'      => ':count kayıt kullanımdan kaldırıldı.',
+            'pending'      => ':count kullanımdan kaldırma onaya gönderildi.',
+            'skipped'      => ':count kayıt taslak veya etkin olmadığı ya da başka biri tarafından değiştirildiği için atlandı.',
+            'has-children' => 'Altlarında hâlâ taslak veya etkin kayıt bulunduğu için :count kayıt atlandı. Önce onları kullanımdan kaldırın veya bekleyen kaldırma işlemlerini onaylayın.',
+            'none'         => 'Seçilen kayıtların hiçbiri kullanımdan kaldırılamadı.',
         ],
         'form' => [
             'general'           => 'Genel',

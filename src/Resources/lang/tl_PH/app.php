@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Retiradong record lang ang maaaring burahin. I-retire muna ito.',
         ],
         'mass-retire' => [
-            'success' => ':count record ang na-retire.',
-            'pending' => ':count retirement ang isinumite para sa pag-apruba.',
-            'skipped' => ':count record ang nilaktawan dahil hindi draft o aktibo ang mga ito, o binago ng ibang tao.',
-            'none'    => 'Wala sa mga napiling record ang na-retire.',
+            'success'      => ':count record ang na-retire.',
+            'pending'      => ':count retirement ang isinumite para sa pag-apruba.',
+            'skipped'      => ':count record ang nilaktawan dahil hindi draft o aktibo ang mga ito, o binago ng ibang tao.',
+            'has-children' => ':count (na) record ang nilaktawan dahil mayroon pa silang draft o aktibong record sa ilalim. I-retire muna ang mga iyon, o aprubahan ang nakabinbing pag-retire.',
+            'none'         => 'Wala sa mga napiling record ang na-retire.',
         ],
         'form' => [
             'general'           => 'Pangkalahatan',

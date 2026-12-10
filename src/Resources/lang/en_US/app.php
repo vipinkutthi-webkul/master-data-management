@@ -1149,10 +1149,11 @@ return [
         ],
 
         'mass-retire' => [
-            'success' => ':count record(s) retired.',
-            'pending' => ':count retirement(s) submitted for approval.',
-            'skipped' => ':count record(s) skipped because they are not draft or active, or were changed by someone else.',
-            'none'    => 'None of the selected records could be retired.',
+            'success'      => ':count record(s) retired.',
+            'pending'      => ':count retirement(s) submitted for approval.',
+            'skipped'      => ':count record(s) skipped because they are not draft or active, or were changed by someone else.',
+            'has-children' => ':count record(s) skipped because they still have draft or active records below them. Retire those first, or approve their pending retirement.',
+            'none'         => 'None of the selected records could be retired.',
         ],
 
         'form' => [

@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Alleen een buiten gebruik gesteld record kan worden gewist. Stel het eerst buiten gebruik.',
         ],
         'mass-retire' => [
-            'success' => ':count record(s) buiten gebruik gesteld.',
-            'pending' => ':count buitengebruikstelling(en) ter goedkeuring ingediend.',
-            'skipped' => ':count record(s) overgeslagen omdat ze geen concept of actief zijn, of door iemand anders zijn gewijzigd.',
-            'none'    => 'Geen van de geselecteerde records kon buiten gebruik worden gesteld.',
+            'success'      => ':count record(s) buiten gebruik gesteld.',
+            'pending'      => ':count buitengebruikstelling(en) ter goedkeuring ingediend.',
+            'skipped'      => ':count record(s) overgeslagen omdat ze geen concept of actief zijn, of door iemand anders zijn gewijzigd.',
+            'has-children' => ':count record(s) overgeslagen omdat er nog concept- of actieve records onder staan. Trek die eerst terug of keur hun openstaande terugtrekking goed.',
+            'none'         => 'Geen van de geselecteerde records kon buiten gebruik worden gesteld.',
         ],
         'form' => [
             'general'           => 'Algemeen',

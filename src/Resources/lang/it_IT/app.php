@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Solo un record ritirato può essere cancellato. Ritiralo prima.',
         ],
         'mass-retire' => [
-            'success' => ':count record ritirati.',
-            'pending' => ':count ritiri inviati per l\'approvazione.',
-            'skipped' => ':count record saltati perché non sono bozze né attivi, oppure sono stati modificati da qualcun altro.',
-            'none'    => 'Nessuno dei record selezionati è stato ritirato.',
+            'success'      => ':count record ritirati.',
+            'pending'      => ':count ritiri inviati per l\'approvazione.',
+            'skipped'      => ':count record saltati perché non sono bozze né attivi, oppure sono stati modificati da qualcun altro.',
+            'has-children' => ':count record ignorati perché hanno ancora record in bozza o attivi al di sotto. Ritirate prima quelli o approvate il loro ritiro in sospeso.',
+            'none'         => 'Nessuno dei record selezionati è stato ritirato.',
         ],
         'form' => [
             'general'           => 'Generale',

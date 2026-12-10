@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Seul un enregistrement retiré peut être effacé. Retirez-le d\'abord.',
         ],
         'mass-retire' => [
-            'success' => ':count enregistrement(s) retiré(s).',
-            'pending' => ':count retrait(s) soumis pour approbation.',
-            'skipped' => ':count enregistrement(s) ignoré(s) car ils ne sont ni brouillon ni actifs, ou ont été modifiés par quelqu\'un d\'autre.',
-            'none'    => 'Aucun des enregistrements sélectionnés n\'a pu être retiré.',
+            'success'      => ':count enregistrement(s) retiré(s).',
+            'pending'      => ':count retrait(s) soumis pour approbation.',
+            'skipped'      => ':count enregistrement(s) ignoré(s) car ils ne sont ni brouillon ni actifs, ou ont été modifiés par quelqu\'un d\'autre.',
+            'has-children' => ":count enregistrement(s) ignoré(s) car des enregistrements brouillons ou actifs se trouvent encore en dessous. Retirez-les d'abord ou approuvez leur retrait en attente.",
+            'none'         => 'Aucun des enregistrements sélectionnés n\'a pu être retiré.',
         ],
         'form' => [
             'general'           => 'Général',

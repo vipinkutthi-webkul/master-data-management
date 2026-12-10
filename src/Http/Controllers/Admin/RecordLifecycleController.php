@@ -3,6 +3,7 @@
 namespace Webkul\MasterDataManagement\Http\Controllers\Admin;
 
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -64,7 +65,7 @@ class RecordLifecycleController extends Controller
         $ids = $request->recordIds();
         $records = $this->recordRepository->findManyForEntityType((int) $entityType->id, $ids, $this->admin());
 
-        $counts = ['retired' => 0, 'pending' => 0, 'skipped' => count($ids) - $records->count()];
+        $counts = ['retired' => 0, 'pending' => 0, 'blocked' => 0, 'skipped' => count($ids) - $records->count()];
 
         $batch = ChangeRequestBatchSubmitted::SOURCE_MASS_RETIRE.':'.Str::uuid();
 
@@ -80,7 +81,7 @@ class RecordLifecycleController extends Controller
             try {
                 $result = $this->recordWriter->submitRetire($record, (int) $record->revision, $this->admin(), $source);
             } catch (ValidationException|StaleRecordException) {
-                $counts['skipped']++;
+                $counts[$this->recordRepository->hasLiveChildren((int) $record->id) ? 'blocked' : 'skipped']++;
 
                 continue;
             }
@@ -101,17 +102,17 @@ class RecordLifecycleController extends Controller
     }
 
     /**
-     * @param  array{retired: int, pending: int, skipped: int}  $counts
+     * @param  array{retired: int, pending: int, blocked: int, skipped: int}  $counts
      */
     protected function massRetireMessage(array $counts): string
     {
-        if ($counts['retired'] + $counts['pending'] === 0) {
-            return trans('masterdata::app.records.mass-retire.none');
-        }
+        $done = $counts['retired'] + $counts['pending'] > 0;
 
-        return collect(['success' => $counts['retired'], 'pending' => $counts['pending'], 'skipped' => $counts['skipped']])
+        $parts = collect(['success' => $counts['retired'], 'pending' => $counts['pending'], 'has-children' => $counts['blocked'], 'skipped' => $counts['skipped']])
             ->filter()
-            ->map(fn (int $count, string $key): string => trans('masterdata::app.records.mass-retire.'.$key, ['count' => $count]))
-            ->implode(' ');
+            ->when(! $done, fn (Collection $parts) => $parts->forget('skipped'))
+            ->map(fn (int $count, string $key): string => trans('masterdata::app.records.mass-retire.'.$key, ['count' => $count]));
+
+        return ($done ? $parts : $parts->prepend(trans('masterdata::app.records.mass-retire.none')))->implode(' ');
     }
 }

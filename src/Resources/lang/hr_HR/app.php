@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Moguće je izbrisati samo umirovljeni zapis. Najprije ga umirovite.',
         ],
         'mass-retire' => [
-            'success' => ':count zapis(a) umirovljeno.',
-            'pending' => ':count umirovljenje(a) poslano na odobrenje.',
-            'skipped' => ':count zapis(a) preskočeno jer nisu nacrti ni aktivni ili ih je netko drugi promijenio.',
-            'none'    => 'Nijedan od odabranih zapisa nije bilo moguće umiroviti.',
+            'success'      => ':count zapis(a) umirovljeno.',
+            'pending'      => ':count umirovljenje(a) poslano na odobrenje.',
+            'skipped'      => ':count zapis(a) preskočeno jer nisu nacrti ni aktivni ili ih je netko drugi promijenio.',
+            'has-children' => 'Preskočeno zapisa: :count jer ispod njih još postoje skice ili aktivni zapisi. Najprije povucite njih ili odobrite njihovo povlačenje na čekanju.',
+            'none'         => 'Nijedan od odabranih zapisa nije bilo moguće umiroviti.',
         ],
         'form' => [
             'general'           => 'Općenito',

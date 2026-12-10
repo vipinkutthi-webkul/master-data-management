@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Kun en udfaset post kan slettes. Udfas den først.',
         ],
         'mass-retire' => [
-            'success' => ':count post(er) udfaset.',
-            'pending' => ':count udfasning(er) sendt til godkendelse.',
-            'skipped' => ':count post(er) sprunget over, fordi de ikke er kladde eller aktive eller er ændret af en anden.',
-            'none'    => 'Ingen af de valgte poster kunne udfases.',
+            'success'      => ':count post(er) udfaset.',
+            'pending'      => ':count udfasning(er) sendt til godkendelse.',
+            'skipped'      => ':count post(er) sprunget over, fordi de ikke er kladde eller aktive eller er ændret af en anden.',
+            'has-children' => ':count post(er) blev sprunget over, fordi der stadig er kladder eller aktive poster under dem. Udfas dem først, eller godkend deres afventende udfasning.',
+            'none'         => 'Ingen af de valgte poster kunne udfases.',
         ],
         'form' => [
             'general'           => 'Generelt',

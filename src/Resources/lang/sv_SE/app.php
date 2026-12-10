@@ -1068,10 +1068,11 @@ return [
             'not-retired'     => 'Endast en avvecklad post kan raderas. Avveckla den först.',
         ],
         'mass-retire' => [
-            'success' => ':count post(er) avvecklade.',
-            'pending' => ':count avveckling(ar) skickade för godkännande.',
-            'skipped' => ':count post(er) hoppades över eftersom de inte är utkast eller aktiva, eller har ändrats av någon annan.',
-            'none'    => 'Ingen av de valda posterna kunde avvecklas.',
+            'success'      => ':count post(er) avvecklade.',
+            'pending'      => ':count avveckling(ar) skickade för godkännande.',
+            'skipped'      => ':count post(er) hoppades över eftersom de inte är utkast eller aktiva, eller har ändrats av någon annan.',
+            'has-children' => ':count post(er) hoppades över eftersom det fortfarande finns utkast eller aktiva poster under dem. Avveckla dem först, eller godkänn den väntande avvecklingen.',
+            'none'         => 'Ingen av de valda posterna kunde avvecklas.',
         ],
         'form' => [
             'general'           => 'Allmänt',
