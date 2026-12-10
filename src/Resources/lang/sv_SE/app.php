@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Den överordnade posten :parent är en post av typen :type, som den här entitetstypen inte tillåter som överordnad.',
                 'parent_status' => 'Den överordnade posten :parent är :status.',
             ],
-            'required_xref' => 'Inget externt ID från det obligatoriska källsystemet :system.',
-            'duplicate'     => 'Trolig dubblett av :record (:score % lik etikett).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Inget externt ID från det obligatoriska källsystemet :system.',
+            'duplicate'        => 'Trolig dubblett av :record (:score % lik etikett).',
+            'duplicate-hidden' => 'Trolig dubblett av en post utanför din åtkomst (:score% liknande etikett).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Fel',

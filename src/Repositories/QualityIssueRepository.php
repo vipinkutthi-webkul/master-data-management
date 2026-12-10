@@ -2,13 +2,17 @@
 
 namespace Webkul\MasterDataManagement\Repositories;
 
+use Closure;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\DB;
 use Webkul\Core\Eloquent\Repository;
 use Webkul\MasterDataManagement\Contracts\QualityIssue;
 use Webkul\MasterDataManagement\Enums\QualityIssueStatus;
 use Webkul\MasterDataManagement\Models\QualityIssue as QualityIssueModel;
 use Webkul\MasterDataManagement\Quality\DetectedIssue;
+use Webkul\MasterDataManagement\Security\RecordScope;
+use Webkul\User\Models\Admin;
 
 class QualityIssueRepository extends Repository
 {
@@ -169,15 +173,23 @@ class QualityIssueRepository extends Repository
 
     /**
      * The open and ignored issues involving the record, as owner or as the other record of a pair, newest first,
-     * with the owner's and the other record's code and uuid.
+     * with the owner's and the other record's code and uuid. Both stay null for a record the admin may not see.
      *
      * @return list<object>
      */
-    public function involvingRecord(int $recordId, int $limit = 50): array
+    public function involvingRecord(int $recordId, ?Admin $admin = null, int $limit = 50): array
     {
+        $visible = fn (string $alias, string $column): Closure => function (JoinClause $join) use ($alias, $column, $admin): void {
+            $join->on($alias.'.id', '=', 'mdm_dq_issues.'.$column);
+
+            if ($admin instanceof Admin) {
+                resolve(RecordScope::class)->applyToRows($join, $admin, $alias.'.entity_type_id', $alias.'.path');
+            }
+        };
+
         return DB::table('mdm_dq_issues')
-            ->join('mdm_records as owner', 'owner.id', '=', 'mdm_dq_issues.record_id')
-            ->leftJoin('mdm_records as related', 'related.id', '=', 'mdm_dq_issues.related_record_id')
+            ->leftJoin('mdm_records as owner', $visible('owner', 'record_id'))
+            ->leftJoin('mdm_records as related', $visible('related', 'related_record_id'))
             ->where(fn (\Illuminate\Contracts\Database\Query\Builder $query) => $query->where('mdm_dq_issues.record_id', $recordId)->orWhere('mdm_dq_issues.related_record_id', $recordId))
             ->whereIn('mdm_dq_issues.status', [QualityIssueStatus::Open->value, QualityIssueStatus::Ignored->value])
             ->orderByDesc('mdm_dq_issues.id')

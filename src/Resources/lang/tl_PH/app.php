@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Ang magulang na :parent ay talang :type, na hindi pinapayagan ng uring ito ng entidad bilang magulang.',
                 'parent_status' => 'Ang magulang na :parent ay :status.',
             ],
-            'required_xref' => 'Walang panlabas na id mula sa kinakailangang sistemang pinagmulan na :system.',
-            'duplicate'     => 'Posibleng duplicate ng :record (:score% kahawig na label).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Walang panlabas na id mula sa kinakailangang sistemang pinagmulan na :system.',
+            'duplicate'        => 'Posibleng duplicate ng :record (:score% kahawig na label).',
+            'duplicate-hidden' => 'Posibleng duplicate ng record na wala sa iyong access (:score% magkahawig na label).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Error',

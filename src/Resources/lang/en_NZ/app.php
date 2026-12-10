@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Parent :parent is a :type record, which this entity type does not permit as a parent.',
                 'parent_status' => 'The parent :parent is :status.',
             ],
-            'required_xref' => 'No external ID from the required source system :system.',
-            'duplicate'     => 'Probable duplicate of :record (:score% similar label).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'No external ID from the required source system :system.',
+            'duplicate'        => 'Probable duplicate of :record (:score% similar label).',
+            'duplicate-hidden' => 'Likely duplicate of a record outside your access (:score% similar label).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Error',

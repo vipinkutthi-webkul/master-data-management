@@ -18,12 +18,11 @@ use Webkul\MasterDataManagement\Jobs\RunQualityScan;
 use Webkul\MasterDataManagement\Models\QualityIssue;
 use Webkul\MasterDataManagement\Repositories\EntityTypeRepository;
 use Webkul\MasterDataManagement\Repositories\QualityIssueRepository;
-use Webkul\MasterDataManagement\Security\RecordPolicy;
 
 /**
  * The data quality page: the completeness and issues grids, queued scans and steward decisions.
  *
- * Rows are limited to the entity types the role may view; deciding an issue also needs record edit on its type.
+ * Rows are limited to the entity types the role may view; deciding an issue also needs edit on its record.
  */
 class QualityController extends Controller
 {
@@ -83,7 +82,7 @@ class QualityController extends Controller
     }
 
     /**
-     * Record the steward's decision on an open issue of a type the admin may edit records of.
+     * Record the steward's decision on an open issue of a record the admin may edit.
      */
     protected function decide(QualityDecisionRequest $request, int $id, QualityIssueStatus $status, string $message): JsonResponse
     {
@@ -91,7 +90,7 @@ class QualityController extends Controller
 
         abort_unless($issue instanceof QualityIssue, 404);
 
-        Gate::authorize('update', RecordPolicy::subjectForEntityType((int) $issue->entity_type_id));
+        Gate::authorize('update', $issue->record);
 
         if (! $issue->isOpen()) {
             return new JsonResponse(['message' => trans('masterdata::app.quality.not-open')], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);

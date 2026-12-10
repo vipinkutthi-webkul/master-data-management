@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Induk :parent adalah rekaman :type, yang tidak diizinkan tipe entitas ini sebagai induk.',
                 'parent_status' => 'Induk :parent berstatus :status.',
             ],
-            'required_xref' => 'Tidak ada ID eksternal dari sistem sumber wajib :system.',
-            'duplicate'     => 'Kemungkinan duplikat dari :record (label :score% mirip).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Tidak ada ID eksternal dari sistem sumber wajib :system.',
+            'duplicate'        => 'Kemungkinan duplikat dari :record (label :score% mirip).',
+            'duplicate-hidden' => 'Kemungkinan duplikat dari data di luar akses Anda (label :score% mirip).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Kesalahan',

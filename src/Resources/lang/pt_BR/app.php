@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'O pai :parent é um registro de :type, que este tipo de entidade não permite como pai.',
                 'parent_status' => 'O pai :parent está :status.',
             ],
-            'required_xref' => 'Nenhum ID externo do sistema de origem obrigatório :system.',
-            'duplicate'     => 'Provável duplicado de :record (rótulo :score% semelhante).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Nenhum ID externo do sistema de origem obrigatório :system.',
+            'duplicate'        => 'Provável duplicado de :record (rótulo :score% semelhante).',
+            'duplicate-hidden' => 'Provável duplicata de um registro fora do seu acesso (rótulo :score% semelhante).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Erro',

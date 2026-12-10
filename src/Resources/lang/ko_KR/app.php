@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => '상위 :parent은(는) :type 레코드이며, 이 엔티티 유형에서는 상위로 허용되지 않습니다.',
                 'parent_status' => '상위 :parent은(는) :status 상태입니다.',
             ],
-            'required_xref' => '필수 소스 시스템 :system의 외부 ID가 없습니다.',
-            'duplicate'     => ':record와(과) 중복일 가능성이 있습니다(레이블 유사도 :score%).',
-            'field_rule'    => ':message',
+            'required_xref'    => '필수 소스 시스템 :system의 외부 ID가 없습니다.',
+            'duplicate'        => ':record와(과) 중복일 가능성이 있습니다(레이블 유사도 :score%).',
+            'duplicate-hidden' => '액세스 권한이 없는 레코드와 중복일 수 있습니다(라벨 유사도 :score%).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => '오류',

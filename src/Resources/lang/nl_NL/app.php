@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Bovenliggend record :parent is een record van het type :type, dat dit entiteitstype niet als bovenliggend toestaat.',
                 'parent_status' => 'Bovenliggend record :parent is :status.',
             ],
-            'required_xref' => 'Geen extern ID van het vereiste bronsysteem :system.',
-            'duplicate'     => 'Mogelijk duplicaat van :record (:score% overeenkomend label).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Geen extern ID van het vereiste bronsysteem :system.',
+            'duplicate'        => 'Mogelijk duplicaat van :record (:score% overeenkomend label).',
+            'duplicate-hidden' => 'Waarschijnlijk duplicaat van een record buiten uw toegang (label voor :score% gelijk).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Fout',

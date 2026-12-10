@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 use Webkul\AdminApi\Tests\Traits\ApiHelperTrait;
@@ -423,4 +424,89 @@ it('counts every record on the dashboard for a full access admin', function () {
 
     expect($counts[$this->equipment->id] ?? 0)->toBe(3)
         ->and($counts[$this->spare->id] ?? 0)->toBe(1);
+});
+
+function branchIssue(Record $record, ?Record $related = null): int
+{
+    $rule = $related === null ? 'validity' : 'duplicate';
+
+    return DB::table('mdm_dq_issues')->insertGetId([
+        'entity_type_id'    => $record->entity_type_id,
+        'record_id'         => $record->id,
+        'related_record_id' => $related?->id,
+        'rule'              => $rule,
+        'rule_key'          => (string) ($related?->id ?? 'gst'),
+        'severity'          => $related === null ? 'error' : 'warning',
+        'status'            => 'open',
+        'details'           => json_encode($related === null ? ['field' => 'gst', 'message' => 'Required.'] : ['record' => $related->code, 'score' => 100]),
+        'detected_at'       => now(),
+        'created_at'        => now(),
+        'updated_at'        => now(),
+    ]);
+}
+
+function branchSteward(object $test): Admin
+{
+    $admin = ($test->customAdmin)();
+
+    $admin->role->update(['permissions' => [...$admin->role->permissions, 'masterdata.quality', 'masterdata.quality.resolve']]);
+
+    ($test->grant)(GrantPrincipal::Role, $admin->role_id, $test->siteA, ['view', 'edit']);
+
+    return $admin->fresh();
+}
+
+it('lists only the quality issues of granted records and hides a duplicate outside them', function () {
+    $visible = [branchIssue($this->eqA1), branchIssue($this->eqA2, $this->eqB1)];
+    branchIssue($this->eqB1);
+
+    $this->loginAsAdmin(branchSteward($this));
+
+    $rows = collect($this->ajaxGrid(route('admin.masterdata.quality.index', ['tab' => 'issues', 'pagination' => ['per_page' => 100]]))->assertOk()->json('records'))
+        ->filter(fn (array $row): bool => str_contains($row['entity_type_code'], $this->equipment->code));
+
+    expect($rows->pluck('id')->sort()->values()->all())->toBe($visible)
+        ->and($rows->firstWhere('id', $visible[1])['details'])
+        ->toBe(e(trans('masterdata::app.quality.messages.duplicate-hidden', ['score' => 100])))
+        ->and($rows->toJson())->not->toContain('EQ-B1');
+});
+
+it('counts only granted records and their issues on the completeness grid', function () {
+    branchIssue($this->eqA1);
+    branchIssue($this->eqB1);
+    branchIssue($this->eqB1, $this->eqA1);
+
+    $this->loginAsAdmin(branchSteward($this));
+
+    $row = collect($this->ajaxGrid(route('admin.masterdata.quality.index', ['filters' => ['code' => [$this->equipment->code]]]))->assertOk()->json('records'))->sole();
+
+    expect((int) $row['records'])->toBe(2)
+        ->and(trim(strip_tags($row['errors'])))->toBe('1')
+        ->and(trim(strip_tags($row['warnings'])))->toBe('0');
+});
+
+it('refuses to decide an issue of a record outside the granted subtrees', function (string $route) {
+    $outside = branchIssue($this->eqB1);
+    $inside = branchIssue($this->eqA1);
+
+    $this->loginAsAdmin(branchSteward($this));
+
+    $this->postJson(route($route, $outside))->assertForbidden();
+    $this->postJson(route($route, $inside))->assertOk();
+
+    expect(DB::table('mdm_dq_issues')->where('id', $outside)->value('status'))->toBe('open');
+})->with(['admin.masterdata.quality.issues.resolve', 'admin.masterdata.quality.issues.ignore']);
+
+it('masks the other record of a duplicate on the record page', function () {
+    branchIssue($this->eqA2, $this->eqB1);
+    branchIssue($this->eqB1, $this->eqA2);
+
+    $this->loginAsAdmin(branchSteward($this));
+
+    $issues = collect($this->get(route('admin.masterdata.records.edit', $this->eqA2->uuid))->assertOk()->viewData('issues'));
+
+    expect($issues)->toHaveCount(2)
+        ->and($issues->pluck('other_uuid')->filter()->all())->toBe([])
+        ->and($issues->pluck('message')->unique()->values()->all())->toBe([trans('masterdata::app.quality.messages.duplicate-hidden', ['score' => 100])])
+        ->and($issues->sortBy('id')->pluck('decidable')->values()->all())->toBe([true, false]);
 });

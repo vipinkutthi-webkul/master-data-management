@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Родитель :parent является записью типа :type, который этот тип сущности не допускает в качестве родителя.',
                 'parent_status' => 'Родитель :parent: :status.',
             ],
-            'required_xref' => 'Нет внешнего ID из обязательной системы-источника :system.',
-            'duplicate'     => 'Вероятный дубликат записи :record (метка похожа на :score%).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Нет внешнего ID из обязательной системы-источника :system.',
+            'duplicate'        => 'Вероятный дубликат записи :record (метка похожа на :score%).',
+            'duplicate-hidden' => 'Вероятный дубликат записи, к которой у вас нет доступа (метка похожа на :score%).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Ошибка',

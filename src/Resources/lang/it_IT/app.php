@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Il padre :parent è un record :type, che questo tipo di entità non consente come padre.',
                 'parent_status' => 'Il padre :parent è :status.',
             ],
-            'required_xref' => 'Nessun ID esterno dal sistema di origine richiesto :system.',
-            'duplicate'     => 'Probabile duplicato di :record (etichetta simile al :score%).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Nessun ID esterno dal sistema di origine richiesto :system.',
+            'duplicate'        => 'Probabile duplicato di :record (etichetta simile al :score%).',
+            'duplicate-hidden' => 'Probabile duplicato di un record al di fuori del tuo accesso (etichetta simile al :score%).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Errore',

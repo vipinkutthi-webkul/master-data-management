@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'El pare :parent és un registre de :type, que aquest tipus d\'entitat no permet com a pare.',
                 'parent_status' => 'El pare :parent és :status.',
             ],
-            'required_xref' => 'Cap ID extern del sistema d\'origen obligatori :system.',
-            'duplicate'     => 'Possible duplicat de :record (etiqueta semblant en un :score%).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Cap ID extern del sistema d\'origen obligatori :system.',
+            'duplicate'        => 'Possible duplicat de :record (etiqueta semblant en un :score%).',
+            'duplicate-hidden' => 'Probable duplicat d’un registre fora del vostre accés (etiqueta similar al :score%).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Error',

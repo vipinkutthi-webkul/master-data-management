@@ -84,7 +84,7 @@
 
                             @if ($canDecide)
                                 <x-admin::table.td>
-                                    @if ($issue['open'])
+                                    @if ($issue['decidable'])
                                         <div class="flex gap-2">
                                             <v-masterdata-confirm-action
                                                 url="{{ route('admin.masterdata.quality.issues.resolve', $issue['id']) }}"

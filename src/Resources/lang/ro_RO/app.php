@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Părintele :parent este o înregistrare :type, pe care acest tip de entitate nu o permite ca părinte.',
                 'parent_status' => 'Părintele :parent este :status.',
             ],
-            'required_xref' => 'Niciun ID extern de la sistemul sursă necesar :system.',
-            'duplicate'     => 'Posibil duplicat al lui :record (etichetă asemănătoare în proporție de :score%).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Niciun ID extern de la sistemul sursă necesar :system.',
+            'duplicate'        => 'Posibil duplicat al lui :record (etichetă asemănătoare în proporție de :score%).',
+            'duplicate-hidden' => 'Posibil duplicat al unei înregistrări în afara accesului dvs. (etichetă similară în proporție de :score%).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Eroare',

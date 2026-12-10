@@ -21,17 +21,22 @@ class IssuePresenter
     }
 
     /**
-     * The translated message of an issue; a pair issue names the record other than the one being viewed.
+     * The translated message of an issue; a pair issue names the record other than the one being viewed, unless
+     * that record is hidden from the admin.
      *
      * @param  array<string, mixed>|string|null  $details  The stored details, decoded or as JSON.
      */
-    public function message(string $rule, array|string|null $details, ?string $otherRecordCode = null): string
+    public function message(string $rule, array|string|null $details, ?string $otherRecordCode = null, bool $otherHidden = false): string
     {
         $details = is_string($details) ? (array) json_decode($details, true) : (array) $details;
 
         $kind = is_string($details['kind'] ?? null) ? $details['kind'] : null;
 
         $key = 'masterdata::app.quality.messages.'.$rule.($kind === null ? '' : '.'.$kind);
+
+        if ($otherHidden && trans()->has($key.'-hidden')) {
+            $key .= '-hidden';
+        }
 
         if (! trans()->has($key)) {
             return $this->ruleLabel($rule);
@@ -52,10 +57,11 @@ class IssuePresenter
 
     /**
      * The issues involving the record as page rows, with their translated rule and message; a pair issue names and
-     * links the other record.
+     * links the other record when the admin may see it. An issue raised on a record the admin may not see cannot be
+     * decided.
      *
      * @param  list<object>  $issues  Rows of `QualityIssueRepository::involvingRecord()`.
-     * @return list<array{id: int, rule: string, severity: string, status: string, message: string, detected_at: ?string, other_uuid: ?string, open: bool}>
+     * @return list<array{id: int, rule: string, severity: string, status: string, message: string, detected_at: ?string, other_uuid: ?string, open: bool, decidable: bool}>
      */
     public function forRecord(Record $record, array $issues): array
     {
@@ -64,15 +70,22 @@ class IssuePresenter
 
             $paired = $issue->related_record_id !== null;
 
+            $otherUuid = $paired ? ($owned ? $issue->related_uuid : $issue->owner_uuid) : null;
+
+            $otherHidden = $paired && $otherUuid === null;
+
+            $open = $issue->status === QualityIssueStatus::Open->value;
+
             return [
                 'id'          => (int) $issue->id,
                 'rule'        => $this->ruleLabel($issue->rule),
                 'severity'    => (string) $issue->severity,
                 'status'      => (string) $issue->status,
-                'message'     => $this->message($issue->rule, $issue->details, $paired ? ($owned ? $issue->related_code : $issue->owner_code) : null),
+                'message'     => $this->message($issue->rule, $issue->details, $paired ? ($owned ? $issue->related_code : $issue->owner_code) : null, $otherHidden),
                 'detected_at' => $issue->detected_at,
-                'other_uuid'  => $paired ? ($owned ? $issue->related_uuid : $issue->owner_uuid) : null,
-                'open'        => $issue->status === QualityIssueStatus::Open->value,
+                'other_uuid'  => $otherUuid,
+                'open'        => $open,
+                'decidable'   => $open && ($owned || ! $otherHidden),
             ];
         }, $issues);
     }

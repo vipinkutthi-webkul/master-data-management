@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Le parent :parent est un enregistrement de type :type, que ce type d\'entité n\'autorise pas comme parent.',
                 'parent_status' => 'Le parent :parent est :status.',
             ],
-            'required_xref' => 'Aucun ID externe du système source requis :system.',
-            'duplicate'     => 'Doublon probable de :record (libellé similaire à :score %).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Aucun ID externe du système source requis :system.',
+            'duplicate'        => 'Doublon probable de :record (libellé similaire à :score %).',
+            'duplicate-hidden' => 'Doublon probable d’un enregistrement hors de votre accès (libellé similaire à :score%).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Erreur',

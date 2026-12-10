@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Rekord nadrzędny :parent jest rekordem typu :type, którego ten typ encji nie dopuszcza jako nadrzędnego.',
                 'parent_status' => 'Rekord nadrzędny :parent ma status :status.',
             ],
-            'required_xref' => 'Brak identyfikatora zewnętrznego z wymaganego systemu źródłowego :system.',
-            'duplicate'     => 'Prawdopodobny duplikat rekordu :record (etykieta podobna w :score%).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Brak identyfikatora zewnętrznego z wymaganego systemu źródłowego :system.',
+            'duplicate'        => 'Prawdopodobny duplikat rekordu :record (etykieta podobna w :score%).',
+            'duplicate-hidden' => 'Prawdopodobny duplikat rekordu spoza Twojego dostępu (etykieta podobna w :score%).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Błąd',

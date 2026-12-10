@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Overordnet post :parent er en post av typen :type, som denne enhetstypen ikke tillater som overordnet.',
                 'parent_status' => 'Overordnet post :parent er :status.',
             ],
-            'required_xref' => 'Ingen ekstern ID fra det påkrevde kildesystemet :system.',
-            'duplicate'     => 'Sannsynlig duplikat av :record (:score% lik etikett).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Ingen ekstern ID fra det påkrevde kildesystemet :system.',
+            'duplicate'        => 'Sannsynlig duplikat av :record (:score% lik etikett).',
+            'duplicate-hidden' => 'Sannsynlig duplikat av en post utenfor din tilgang (:score% lik etikett).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Feil',

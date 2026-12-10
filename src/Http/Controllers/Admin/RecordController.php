@@ -199,7 +199,7 @@ class RecordController extends Controller
             'relations'        => $this->recordPresenter->relations($record),
             'lineage'          => $this->lineageService->forRecord($record, $xrefs, $hierarchy['ancestors'] ?? null),
             'completeness'     => $this->completenessCalculator->evaluate($record->entityType, $record->values ?? []),
-            'issues'           => $this->issuePresenter->forRecord($record, $this->qualityIssueRepository->involvingRecord((int) $record->id)),
+            'issues'           => $this->issuePresenter->forRecord($record, $this->qualityIssueRepository->involvingRecord((int) $record->id, $this->admin())),
             'canDecide'        => bouncer()->hasPermission('masterdata.quality.resolve') && Gate::allows('update', $record),
             'dataOwner'        => $record->entityType->dataOwner?->name,
             'pendingChange'    => $this->changeRequestRepository->firstPendingForRecord((int) $record->id),

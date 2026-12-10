@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Bản ghi cha :parent là bản ghi :type, loại mà loại thực thể này không cho phép làm bản ghi cha.',
                 'parent_status' => 'Bản ghi cha :parent đang ở trạng thái :status.',
             ],
-            'required_xref' => 'Không có ID bên ngoài từ hệ thống nguồn bắt buộc :system.',
-            'duplicate'     => 'Có thể trùng lặp với :record (nhãn giống nhau :score%).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Không có ID bên ngoài từ hệ thống nguồn bắt buộc :system.',
+            'duplicate'        => 'Có thể trùng lặp với :record (nhãn giống nhau :score%).',
+            'duplicate-hidden' => 'Có thể trùng với một bản ghi ngoài quyền truy cập của bạn (nhãn giống :score%).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Lỗi',

@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Nadređeni :parent je zapis tipa :type, što ovaj tip entiteta ne dopušta kao nadređeni.',
                 'parent_status' => 'Nadređeni :parent je :status.',
             ],
-            'required_xref' => 'Nema vanjskog ID-a iz obaveznog izvornog sustava :system.',
-            'duplicate'     => 'Vjerojatni duplikat zapisa :record (oznaka je :score% slična).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Nema vanjskog ID-a iz obaveznog izvornog sustava :system.',
+            'duplicate'        => 'Vjerojatni duplikat zapisa :record (oznaka je :score% slična).',
+            'duplicate-hidden' => 'Vjerojatni duplikat zapisa izvan vašeg pristupa (:score% slična oznaka).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Pogreška',

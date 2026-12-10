@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'El padre :parent es un registro de tipo :type, que este tipo de entidad no permite como padre.',
                 'parent_status' => 'El padre :parent está en estado «:status».',
             ],
-            'required_xref' => 'Falta un ID externo del sistema de origen obligatorio :system.',
-            'duplicate'     => 'Posible duplicado de :record (etiqueta :score% similar).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Falta un ID externo del sistema de origen obligatorio :system.',
+            'duplicate'        => 'Posible duplicado de :record (etiqueta :score% similar).',
+            'duplicate-hidden' => 'Posible duplicado de un registro fuera de su acceso (etiqueta similar al :score%).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Error',

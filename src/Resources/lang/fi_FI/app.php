@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Ylätason tietue :parent on :type-tietue, jota tämä entiteettityyppi ei salli ylätason tietueeksi.',
                 'parent_status' => 'Ylätason tietueen :parent tila on :status.',
             ],
-            'required_xref' => 'Vaaditulta lähdejärjestelmältä :system ei ole ulkoista tunnistetta.',
-            'duplicate'     => 'Todennäköinen kaksoiskappale tietueelle :record (nimike :score % samankaltainen).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Vaaditulta lähdejärjestelmältä :system ei ole ulkoista tunnistetta.',
+            'duplicate'        => 'Todennäköinen kaksoiskappale tietueelle :record (nimike :score % samankaltainen).',
+            'duplicate-hidden' => 'Todennäköinen kaksoiskappale tietueesta, johon sinulla ei ole käyttöoikeutta (nimi :score% samankaltainen).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Virhe',

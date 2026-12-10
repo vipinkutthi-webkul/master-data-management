@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => '父層 :parent 是 :type 記錄，此實體類型不允許其作為父層。',
                 'parent_status' => '父層 :parent 為:status。',
             ],
-            'required_xref' => '缺少必要的來源系統 :system 所提供的外部 ID。',
-            'duplicate'     => '疑似與 :record 重複(標籤相似度 :score%)。',
-            'field_rule'    => ':message',
+            'required_xref'    => '缺少必要的來源系統 :system 所提供的外部 ID。',
+            'duplicate'        => '疑似與 :record 重複(標籤相似度 :score%)。',
+            'duplicate-hidden' => '可能與您無權存取的記錄重複（標籤相似度 :score%）。',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => '錯誤',

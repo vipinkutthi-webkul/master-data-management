@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Den overordnede :parent er en post af typen :type, som denne enhedstype ikke tillader som overordnet.',
                 'parent_status' => 'Den overordnede :parent er :status.',
             ],
-            'required_xref' => 'Intet eksternt ID fra det påkrævede kildesystem :system.',
-            'duplicate'     => 'Sandsynlig dublet af :record (:score% ens etiket).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Intet eksternt ID fra det påkrævede kildesystem :system.',
+            'duplicate'        => 'Sandsynlig dublet af :record (:score% ens etiket).',
+            'duplicate-hidden' => 'Sandsynlig dublet af en post uden for din adgang (:score% lignende etiket).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Fejl',

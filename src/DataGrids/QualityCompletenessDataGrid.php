@@ -14,6 +14,7 @@ use Webkul\MasterDataManagement\Enums\QualitySeverity;
 use Webkul\MasterDataManagement\Enums\RecordStatus;
 use Webkul\MasterDataManagement\Quality\Completeness;
 use Webkul\MasterDataManagement\Security\EntityTypePermissions;
+use Webkul\MasterDataManagement\Security\RecordScope;
 use Webkul\MasterDataManagement\Support\AdminDate;
 use Webkul\User\Models\Admin;
 
@@ -28,13 +29,17 @@ class QualityCompletenessDataGrid extends DataGrid
      */
     protected const array COUNT_OPERATORS = ['eq', 'lt', 'lte', 'gt', 'gte', 'within_range'];
 
-    public function __construct(protected EntityTypePermissions $entityTypePermissions) {}
+    public function __construct(
+        protected EntityTypePermissions $entityTypePermissions,
+        protected RecordScope $recordScope,
+    ) {}
 
     /**
      * Prepare query builder.
      *
-     * One row per active entity type the admin may view. The totals are grouped sub-queries wrapped in an outer
-     * query, so every column can be filtered and sorted by its name on any database.
+     * One row per active entity type the admin may view, counting only records in the granted subtrees. The totals
+     * are grouped sub-queries wrapped in an outer query, so every column can be filtered and sorted by its name on
+     * any database.
      *
      * @return Builder
      */
@@ -49,6 +54,7 @@ class QualityCompletenessDataGrid extends DataGrid
         $completeness = $grammar->wrap('completeness');
 
         $records = DB::table('mdm_records')
+            ->when($admin instanceof Admin, fn (Builder $query) => $this->recordScope->applyToRows($query, $admin, 'entity_type_id', 'path'))
             ->whereIn('status', [RecordStatus::Draft->value, RecordStatus::Active->value])
             ->groupBy('entity_type_id')
             ->select('entity_type_id')
@@ -59,9 +65,11 @@ class QualityCompletenessDataGrid extends DataGrid
         $severity = $grammar->wrap('severity');
 
         $issues = DB::table('mdm_dq_issues')
-            ->where('status', QualityIssueStatus::Open->value)
-            ->groupBy('entity_type_id')
-            ->select('entity_type_id')
+            ->join('mdm_records', 'mdm_records.id', '=', 'mdm_dq_issues.record_id')
+            ->when($admin instanceof Admin, fn (Builder $query) => $this->recordScope->applyToRows($query, $admin, 'mdm_dq_issues.entity_type_id', 'mdm_records.path'))
+            ->where('mdm_dq_issues.status', QualityIssueStatus::Open->value)
+            ->groupBy('mdm_dq_issues.entity_type_id')
+            ->select('mdm_dq_issues.entity_type_id')
             ->selectRaw('sum(case when '.$severity.' = ? then 1 else 0 end) as errors', [QualitySeverity::Error->value])
             ->selectRaw('sum(case when '.$severity.' = ? then 0 else 1 end) as warnings', [QualitySeverity::Error->value]);
 

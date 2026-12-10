@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => '父级 :parent 是 :type 记录，此实体类型不允许其作为父级。',
                 'parent_status' => '父级 :parent 为:status。',
             ],
-            'required_xref' => '缺少必需的源系统 :system 提供的外部 ID。',
-            'duplicate'     => '疑似与 :record 重复(标签相似度 :score%)。',
-            'field_rule'    => ':message',
+            'required_xref'    => '缺少必需的源系统 :system 提供的外部 ID。',
+            'duplicate'        => '疑似与 :record 重复(标签相似度 :score%)。',
+            'duplicate-hidden' => '可能与您无权访问的记录重复（标签相似度 :score%）。',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => '错误',

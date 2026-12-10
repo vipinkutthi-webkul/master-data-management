@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Der übergeordnete Datensatz :parent ist ein Datensatz vom Typ :type, den dieser Entitätstyp nicht als übergeordneten zulässt.',
                 'parent_status' => 'Der übergeordnete Datensatz :parent hat den Status „:status“.',
             ],
-            'required_xref' => 'Keine externe ID aus dem erforderlichen Quellsystem :system.',
-            'duplicate'     => 'Wahrscheinliches Duplikat von :record (:score% ähnliche Bezeichnung).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Keine externe ID aus dem erforderlichen Quellsystem :system.',
+            'duplicate'        => 'Wahrscheinliches Duplikat von :record (:score% ähnliche Bezeichnung).',
+            'duplicate-hidden' => 'Wahrscheinliches Duplikat eines Datensatzes außerhalb Ihres Zugriffs (:score% ähnliche Bezeichnung).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Fehler',

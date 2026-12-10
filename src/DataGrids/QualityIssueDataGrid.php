@@ -3,6 +3,7 @@
 namespace Webkul\MasterDataManagement\DataGrids;
 
 use Illuminate\Database\Query\Builder;
+use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\DB;
 use Webkul\DataGrid\DataGrid;
 use Webkul\MasterDataManagement\Enums\QualityIssueStatus;
@@ -11,6 +12,7 @@ use Webkul\MasterDataManagement\Quality\IssuePresenter;
 use Webkul\MasterDataManagement\Quality\QualityEvaluator;
 use Webkul\MasterDataManagement\Quality\Rules\QualityRule;
 use Webkul\MasterDataManagement\Security\EntityTypePermissions;
+use Webkul\MasterDataManagement\Security\RecordScope;
 use Webkul\User\Models\Admin;
 
 class QualityIssueDataGrid extends DataGrid
@@ -19,12 +21,14 @@ class QualityIssueDataGrid extends DataGrid
         protected EntityTypePermissions $entityTypePermissions,
         protected QualityEvaluator $qualityEvaluator,
         protected IssuePresenter $issuePresenter,
+        protected RecordScope $recordScope,
     ) {}
 
     /**
      * Prepare query builder.
      *
-     * Issues of entity types the admin may not view are left out.
+     * Issues of entity types the admin may not view, and of records outside the granted subtrees, are left out. The
+     * other record of a pair is joined only when the admin may see it.
      *
      * @return Builder
      */
@@ -37,7 +41,15 @@ class QualityIssueDataGrid extends DataGrid
         $queryBuilder = DB::table('mdm_dq_issues')
             ->join('mdm_records', 'mdm_records.id', '=', 'mdm_dq_issues.record_id')
             ->join('mdm_entity_types', 'mdm_entity_types.id', '=', 'mdm_dq_issues.entity_type_id')
+            ->leftJoin('mdm_records as related', function (JoinClause $join) use ($admin): void {
+                $join->on('related.id', '=', 'mdm_dq_issues.related_record_id');
+
+                if ($admin instanceof Admin) {
+                    $this->recordScope->applyToRows($join, $admin, 'related.entity_type_id', 'related.path');
+                }
+            })
             ->when($visible !== null, fn (Builder $query) => $query->whereIn('mdm_dq_issues.entity_type_id', $visible))
+            ->when($admin instanceof Admin, fn (Builder $query) => $this->recordScope->applyToRows($query, $admin, 'mdm_dq_issues.entity_type_id', 'mdm_records.path'))
             ->select(
                 'mdm_dq_issues.id',
                 'mdm_dq_issues.rule',
@@ -47,6 +59,8 @@ class QualityIssueDataGrid extends DataGrid
                 'mdm_dq_issues.status as status_code',
                 'mdm_dq_issues.details',
                 'mdm_dq_issues.detected_at',
+                'mdm_dq_issues.related_record_id',
+                'related.id as visible_related_id',
                 'mdm_records.code as record_code',
                 'mdm_records.uuid as record_uuid',
                 'mdm_records.label as record_label',
@@ -118,7 +132,11 @@ class QualityIssueDataGrid extends DataGrid
             'searchable' => false,
             'filterable' => false,
             'sortable'   => false,
-            'closure'    => fn ($row): string => e($this->issuePresenter->message($row->rule_code, $row->details)),
+            'closure'    => fn ($row): string => e($this->issuePresenter->message(
+                $row->rule_code,
+                $row->details,
+                otherHidden: $row->related_record_id !== null && $row->visible_related_id === null,
+            )),
         ]);
 
         $this->addColumn([

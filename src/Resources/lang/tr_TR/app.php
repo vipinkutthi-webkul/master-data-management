@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Üst kayıt :parent bir :type kaydıdır ve bu varlık türü bunu üst kayıt olarak kabul etmez.',
                 'parent_status' => 'Üst kayıt :parent durumu: :status.',
             ],
-            'required_xref' => 'Gerekli kaynak sistem :system için harici kimlik yok.',
-            'duplicate'     => 'Muhtemelen :record kaydının yinelenmesi (etiket %:score benzer).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Gerekli kaynak sistem :system için harici kimlik yok.',
+            'duplicate'        => 'Muhtemelen :record kaydının yinelenmesi (etiket %:score benzer).',
+            'duplicate-hidden' => 'Erişiminiz dışındaki bir kaydın olası kopyası (etiket %:score benzer).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Hata',

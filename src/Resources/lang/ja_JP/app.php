@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => '親 :parent は :type レコードであり、このエンティティタイプでは親として許可されていません。',
                 'parent_status' => '親 :parent は :status です。',
             ],
-            'required_xref' => '必須ソースシステム :system の外部IDがありません。',
-            'duplicate'     => ':record と重複している可能性があります(ラベルの類似度 :score%)。',
-            'field_rule'    => ':message',
+            'required_xref'    => '必須ソースシステム :system の外部IDがありません。',
+            'duplicate'        => ':record と重複している可能性があります(ラベルの類似度 :score%)。',
+            'duplicate-hidden' => 'アクセス権のないレコードと重複している可能性があります（ラベルの類似度 :score%）。',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'エラー',

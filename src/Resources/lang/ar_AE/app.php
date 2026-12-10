@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'الأب :parent سجل من نوع :type، وهذا النوع لا يسمح به نوع الكيان هذا كأب.',
                 'parent_status' => 'الأب :parent حالته :status.',
             ],
-            'required_xref' => 'لا معرّف خارجي من النظام المصدري المطلوب :system.',
-            'duplicate'     => 'تكرار محتمل لـ :record (تسمية مشابهة بنسبة :score%).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'لا معرّف خارجي من النظام المصدري المطلوب :system.',
+            'duplicate'        => 'تكرار محتمل لـ :record (تسمية مشابهة بنسبة :score%).',
+            'duplicate-hidden' => 'تكرار محتمل لسجل خارج نطاق وصولك (تسمية متشابهة بنسبة :score%).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'خطأ',

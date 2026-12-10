@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'मूल रिकॉर्ड :parent एक :type रिकॉर्ड है, जिसे यह इकाई प्रकार मूल रिकॉर्ड के रूप में अनुमति नहीं देता।',
                 'parent_status' => 'मूल रिकॉर्ड :parent :status है।',
             ],
-            'required_xref' => 'आवश्यक स्रोत सिस्टम :system की कोई बाहरी आईडी नहीं है।',
-            'duplicate'     => ':record का संभावित डुप्लिकेट (लेबल :score% समान)।',
-            'field_rule'    => ':message',
+            'required_xref'    => 'आवश्यक स्रोत सिस्टम :system की कोई बाहरी आईडी नहीं है।',
+            'duplicate'        => ':record का संभावित डुप्लिकेट (लेबल :score% समान)।',
+            'duplicate-hidden' => 'आपकी पहुँच से बाहर के रिकॉर्ड का संभावित डुप्लिकेट (:score% समान लेबल)।',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'त्रुटि',

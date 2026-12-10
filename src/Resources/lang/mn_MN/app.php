@@ -1490,9 +1490,10 @@ return [
                 'parent_type'   => 'Эх :parent нь :type бүртгэл бөгөөд энэ нэгжийн төрөл түүнийг эх болгохыг зөвшөөрдөггүй.',
                 'parent_status' => 'Эх :parent нь :status төлөвтэй байна.',
             ],
-            'required_xref' => 'Шаардлагатай эх систем :system-ийн гадаад ID алга.',
-            'duplicate'     => ':record-тэй давхардсан байж болзошгүй (шошго :score% төстэй).',
-            'field_rule'    => ':message',
+            'required_xref'    => 'Шаардлагатай эх систем :system-ийн гадаад ID алга.',
+            'duplicate'        => ':record-тэй давхардсан байж болзошгүй (шошго :score% төстэй).',
+            'duplicate-hidden' => 'Таны хандах эрхгүй бичлэгтэй давхардсан байж болзошгүй (шошго :score% төстэй).',
+            'field_rule'       => ':message',
         ],
         'severities' => [
             'error'   => 'Алдаа',
