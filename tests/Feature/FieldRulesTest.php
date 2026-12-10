@@ -236,3 +236,14 @@ it('standardizes and validates values written through an import', function () {
         ->and($records['S-1']->values['common']['name'])->toBe('Acme Corp')
         ->and($records['S-1']->values['common']['email'])->toBe('sales@acme.com');
 });
+
+it('shows a regular expression example the field form accepts in every language', function () {
+    $locales = array_map(basename(...), glob(__DIR__.'/../../src/Resources/lang/*', GLOB_ONLYDIR));
+
+    foreach ($locales as $locale) {
+        preg_match('#/?\^\[A-Z\].*\$/?#u', trans('masterdata::app.help.fields.validation-regex', [], $locale), $example);
+
+        expect($example)->not->toBeEmpty($locale)
+            ->and(@preg_match($example[0], 'PL-0001'))->toBe(1, $locale);
+    }
+});

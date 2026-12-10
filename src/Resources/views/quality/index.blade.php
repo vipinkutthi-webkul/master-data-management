@@ -9,7 +9,7 @@
         @lang('masterdata::app.quality.index.info')
     </p>
 
-    <div class="flex gap-4 mt-3.5 mb-4 pt-2 border-b dark:border-gray-800">
+    <div class="flex gap-4 mt-3.5 mb-4 pt-2 border-b dark:border-gray-600">
         @foreach (['completeness' => 'summary', 'issues' => 'issues'] as $key => $label)
             <a
                 href="{{ route('admin.masterdata.quality.index', ['tab' => $key]) }}"

@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'För referensfält: tillåt länkar till mer än en post.',
             'is_archived'           => 'Döljer fältet från formulär. Redan lagrade värden behålls.',
             'validation-type'       => 'En extra kontroll av värdet, t.ex. E-post eller URL.',
-            'validation-regex'      => 'Mönster som värdet måste matcha, t.ex. ^[A-Z]{2}-\\d{4}$ för koder som PL-0001.',
+            'validation-regex'      => 'Mönster som värdet måste matcha, t.ex. /^[A-Z]{2}-\\d{4}$/ för koder som PL-0001.',
             'validation-min'        => 'Minsta tillåtna tal, eller kortaste tillåtna textlängd.',
             'validation-max'        => 'Största tillåtna tal, eller längsta tillåtna textlängd.',
             'validation-max-length' => 'Längsta tillåtna text, i tecken.',

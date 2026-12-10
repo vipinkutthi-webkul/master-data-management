@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'Pour les champs de référence : autorise les liens vers plusieurs enregistrements.',
             'is_archived'           => 'Masque le champ dans les formulaires. Les valeurs déjà stockées sont conservées.',
             'validation-type'       => 'Un contrôle supplémentaire sur la valeur, p. ex. E-mail ou URL.',
-            'validation-regex'      => 'Modèle auquel la valeur doit correspondre, p. ex. ^[A-Z]{2}-\\d{4}$ pour des codes comme PL-0001.',
+            'validation-regex'      => 'Modèle auquel la valeur doit correspondre, p. ex. /^[A-Z]{2}-\\d{4}$/ pour des codes comme PL-0001.',
             'validation-min'        => 'Plus petit nombre autorisé, ou longueur de texte minimale autorisée.',
             'validation-max'        => 'Plus grand nombre autorisé, ou longueur de texte maximale autorisée.',
             'validation-max-length' => 'Texte le plus long autorisé, en caractères.',

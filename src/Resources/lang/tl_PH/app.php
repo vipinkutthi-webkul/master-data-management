@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'Para sa mga reference field: payagan ang mga ugnay sa higit sa isang tala.',
             'is_archived'           => 'Itinatago ang field sa mga form. Pinapanatili ang mga halagang nakaimbak na.',
             'validation-type'       => 'Karagdagang pagsusuri sa halaga, hal. Email o URL.',
-            'validation-regex'      => 'Pattern na dapat tumugma sa halaga, hal. ^[A-Z]{2}-\\d{4}$ para sa mga kodigong tulad ng PL-0001.',
+            'validation-regex'      => 'Pattern na dapat tumugma sa halaga, hal. /^[A-Z]{2}-\\d{4}$/ para sa mga kodigong tulad ng PL-0001.',
             'validation-min'        => 'Pinakamaliit na pinapayagang numero, o pinakamaikling pinapayagang haba ng teksto.',
             'validation-max'        => 'Pinakamalaking pinapayagang numero, o pinakamahabang pinapayagang haba ng teksto.',
             'validation-max-length' => 'Pinakamahabang pinapayagang teksto, sa karakter.',

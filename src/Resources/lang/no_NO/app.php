@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'For referansefelt: tillat koblinger til mer enn én post.',
             'is_archived'           => 'Skjuler feltet i skjemaer. Verdier som allerede er lagret, beholdes.',
             'validation-type'       => 'En ekstra kontroll av verdien, f.eks. E-post eller URL.',
-            'validation-regex'      => 'Mønster verdien må samsvare med, f.eks. ^[A-Z]{2}-\\d{4}$ for koder som PL-0001.',
+            'validation-regex'      => 'Mønster verdien må samsvare med, f.eks. /^[A-Z]{2}-\\d{4}$/ for koder som PL-0001.',
             'validation-min'        => 'Minste tillatte tall, eller korteste tillatte tekstlengde.',
             'validation-max'        => 'Største tillatte tall, eller lengste tillatte tekstlengde.',
             'validation-max-length' => 'Lengste tillatte tekst, i tegn.',

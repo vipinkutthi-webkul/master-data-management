@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'Untuk bidang referensi: izinkan tautan ke lebih dari satu rekaman.',
             'is_archived'           => 'Menyembunyikan bidang dari formulir. Nilai yang sudah tersimpan dipertahankan.',
             'validation-type'       => 'Pemeriksaan tambahan pada nilai, mis. Email atau URL.',
-            'validation-regex'      => 'Pola yang harus dipenuhi nilai, mis. ^[A-Z]{2}-\\d{4}$ untuk kode seperti PL-0001.',
+            'validation-regex'      => 'Pola yang harus dipenuhi nilai, mis. /^[A-Z]{2}-\\d{4}$/ untuk kode seperti PL-0001.',
             'validation-min'        => 'Angka terkecil yang diizinkan, atau panjang teks terpendek yang diizinkan.',
             'validation-max'        => 'Angka terbesar yang diizinkan, atau panjang teks terpanjang yang diizinkan.',
             'validation-max-length' => 'Teks terpanjang yang diizinkan, dalam karakter.',

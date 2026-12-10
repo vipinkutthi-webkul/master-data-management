@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'Per als camps de referència: permet enllaços a més d\'un registre.',
             'is_archived'           => 'Amaga el camp dels formularis. Els valors ja desats es conserven.',
             'validation-type'       => 'Una comprovació addicional del valor, p. ex. Correu electrònic o URL.',
-            'validation-regex'      => 'Patró que ha de complir el valor, p. ex. ^[A-Z]{2}-\\d{4}$ per a codis com PL-0001.',
+            'validation-regex'      => 'Patró que ha de complir el valor, p. ex. /^[A-Z]{2}-\\d{4}$/ per a codis com PL-0001.',
             'validation-min'        => 'El número més petit permès, o la longitud de text més curta permesa.',
             'validation-max'        => 'El número més gran permès, o la longitud de text més llarga permesa.',
             'validation-max-length' => 'El text més llarg permès, en caràcters.',

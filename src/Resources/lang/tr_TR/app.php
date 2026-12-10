@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'Referans alanları için: birden fazla kayda bağlantıya izin verir.',
             'is_archived'           => 'Alanı formlardan gizler. Zaten saklanan değerler korunur.',
             'validation-type'       => 'Değer üzerinde ek bir denetim, örn. E-posta veya URL.',
-            'validation-regex'      => 'Değerin eşleşmesi gereken desen, örn. PL-0001 gibi kodlar için ^[A-Z]{2}-\\d{4}$.',
+            'validation-regex'      => 'Değerin eşleşmesi gereken desen, örn. PL-0001 gibi kodlar için /^[A-Z]{2}-\\d{4}$/.',
             'validation-min'        => 'İzin verilen en küçük sayı veya en kısa metin uzunluğu.',
             'validation-max'        => 'İzin verilen en büyük sayı veya en uzun metin uzunluğu.',
             'validation-max-length' => 'İzin verilen en uzun metin, karakter olarak.',

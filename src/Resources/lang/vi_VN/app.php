@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'Với trường tham chiếu: cho phép liên kết đến nhiều hơn một bản ghi.',
             'is_archived'           => 'Ẩn trường khỏi các biểu mẫu. Các giá trị đã lưu được giữ nguyên.',
             'validation-type'       => 'Một kiểm tra bổ sung đối với giá trị, ví dụ Email hoặc URL.',
-            'validation-regex'      => 'Mẫu mà giá trị phải khớp, ví dụ ^[A-Z]{2}-\\d{4}$ cho các mã như PL-0001.',
+            'validation-regex'      => 'Mẫu mà giá trị phải khớp, ví dụ /^[A-Z]{2}-\\d{4}$/ cho các mã như PL-0001.',
             'validation-min'        => 'Số nhỏ nhất được phép, hoặc độ dài văn bản ngắn nhất được phép.',
             'validation-max'        => 'Số lớn nhất được phép, hoặc độ dài văn bản dài nhất được phép.',
             'validation-max-length' => 'Văn bản dài nhất được phép, tính bằng ký tự.',

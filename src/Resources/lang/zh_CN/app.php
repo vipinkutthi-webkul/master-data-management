@@ -1831,7 +1831,7 @@ return [
             'multiple'              => '适用于引用字段：允许链接到多条记录。',
             'is_archived'           => '在表单中隐藏该字段。已存储的值会保留。',
             'validation-type'       => '对值的额外检查，例如电子邮件或 URL。',
-            'validation-regex'      => '值必须匹配的模式，例如 ^[A-Z]{2}-\\d{4}$ 可匹配 PL-0001 之类的代码。',
+            'validation-regex'      => '值必须匹配的模式，例如 /^[A-Z]{2}-\\d{4}$/ 可匹配 PL-0001 之类的代码。',
             'validation-min'        => '允许的最小数值，或允许的最短文本长度。',
             'validation-max'        => '允许的最大数值，或允许的最长文本长度。',
             'validation-max-length' => '允许的最长文本，以字符计。',

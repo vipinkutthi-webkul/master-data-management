@@ -100,7 +100,7 @@
 
                         <input
                             type="search"
-                            class="w-full max-w-xs px-3 py-2 text-sm text-gray-600 dark:text-gray-300 bg-white dark:bg-cherry-800 border dark:border-gray-800 rounded-md"
+                            class="w-full max-w-xs px-3 py-2 text-sm text-gray-600 dark:text-gray-300 bg-white dark:bg-cherry-800 border dark:border-gray-600 rounded-md"
                             maxlength="100"
                             v-model="search"
                             placeholder="@lang('masterdata::app.quality-dashboard.index.search')"

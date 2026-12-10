@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'Für Referenzfelder: Verknüpfungen mit mehr als einem Datensatz zulassen.',
             'is_archived'           => 'Blendet das Feld in Formularen aus. Bereits gespeicherte Werte bleiben erhalten.',
             'validation-type'       => 'Eine zusätzliche Prüfung des Wertes, z. B. E-Mail oder URL.',
-            'validation-regex'      => 'Muster, dem der Wert entsprechen muss, z. B. ^[A-Z]{2}-\\d{4}$ für Codes wie PL-0001.',
+            'validation-regex'      => 'Muster, dem der Wert entsprechen muss, z. B. /^[A-Z]{2}-\\d{4}$/ für Codes wie PL-0001.',
             'validation-min'        => 'Kleinste zulässige Zahl oder kürzeste zulässige Textlänge.',
             'validation-max'        => 'Größte zulässige Zahl oder längste zulässige Textlänge.',
             'validation-max-length' => 'Längster zulässiger Text in Zeichen.',

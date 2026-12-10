@@ -1831,7 +1831,7 @@ return [
             'multiple'              => '適用於參照欄位：允許連結到多筆記錄。',
             'is_archived'           => '在表單中隱藏該欄位。已儲存的值會保留。',
             'validation-type'       => '對值的額外檢查，例如電子郵件或 URL。',
-            'validation-regex'      => '值必須符合的模式，例如 ^[A-Z]{2}-\\d{4}$ 可符合 PL-0001 之類的代碼。',
+            'validation-regex'      => '值必須符合的模式，例如 /^[A-Z]{2}-\\d{4}$/ 可符合 PL-0001 之類的代碼。',
             'validation-min'        => '允許的最小數值，或允許的最短文字長度。',
             'validation-max'        => '允許的最大數值，或允許的最長文字長度。',
             'validation-max-length' => '允許的最長文字，以字元計。',

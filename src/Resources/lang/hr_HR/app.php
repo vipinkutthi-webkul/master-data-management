@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'Za referentna polja: dopušta veze s više od jednog zapisa.',
             'is_archived'           => 'Skriva polje iz obrazaca. Već pohranjene vrijednosti ostaju sačuvane.',
             'validation-type'       => 'Dodatna provjera vrijednosti, npr. E-pošta ili URL.',
-            'validation-regex'      => 'Obrazac kojem vrijednost mora odgovarati, npr. ^[A-Z]{2}-\\d{4}$ za šifre poput PL-0001.',
+            'validation-regex'      => 'Obrazac kojem vrijednost mora odgovarati, npr. /^[A-Z]{2}-\\d{4}$/ za šifre poput PL-0001.',
             'validation-min'        => 'Najmanji dopušteni broj ili najkraća dopuštena duljina teksta.',
             'validation-max'        => 'Najveći dopušteni broj ili najveća dopuštena duljina teksta.',
             'validation-max-length' => 'Najdulji dopušteni tekst, u znakovima.',

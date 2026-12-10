@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'Para campos de referencia: permite vínculos a más de un registro.',
             'is_archived'           => 'Oculta el campo en los formularios. Los valores ya almacenados se conservan.',
             'validation-type'       => 'Una comprobación adicional del valor, p. ej., Correo electrónico o URL.',
-            'validation-regex'      => 'Patrón que debe cumplir el valor, p. ej., ^[A-Z]{2}-\\d{4}$ para códigos como PL-0001.',
+            'validation-regex'      => 'Patrón que debe cumplir el valor, p. ej., /^[A-Z]{2}-\\d{4}$/ para códigos como PL-0001.',
             'validation-min'        => 'Número mínimo permitido o longitud mínima de texto permitida.',
             'validation-max'        => 'Número máximo permitido o longitud máxima de texto permitida.',
             'validation-max-length' => 'Texto más largo permitido, en caracteres.',

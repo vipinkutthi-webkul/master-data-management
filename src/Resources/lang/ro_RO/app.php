@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'Pentru câmpurile de referință: permite legături către mai multe înregistrări.',
             'is_archived'           => 'Ascunde câmpul din formulare. Valorile deja stocate sunt păstrate.',
             'validation-type'       => 'O verificare suplimentară a valorii, de exemplu E-mail sau URL.',
-            'validation-regex'      => 'Modelul cu care trebuie să corespundă valoarea, de exemplu ^[A-Z]{2}-\\d{4}$ pentru coduri precum PL-0001.',
+            'validation-regex'      => 'Modelul cu care trebuie să corespundă valoarea, de exemplu /^[A-Z]{2}-\\d{4}$/ pentru coduri precum PL-0001.',
             'validation-min'        => 'Cel mai mic număr permis sau cea mai mică lungime de text permisă.',
             'validation-max'        => 'Cel mai mare număr permis sau cea mai mare lungime de text permisă.',
             'validation-max-length' => 'Cel mai lung text permis, în caractere.',

@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'For reference fields: permit links to more than one record.',
             'is_archived'           => 'Hides the field from forms. Values that are already stored are retained.',
             'validation-type'       => 'An additional check on the value, for example Email or URL.',
-            'validation-regex'      => 'Pattern that the value must match, for example ^[A-Z]{2}-\\d{4}$ for codes such as PL-0001.',
+            'validation-regex'      => 'Pattern that the value must match, for example /^[A-Z]{2}-\\d{4}$/ for codes such as PL-0001.',
             'validation-min'        => 'Smallest permitted number, or shortest permitted text length.',
             'validation-max'        => 'Largest permitted number, or longest permitted text length.',
             'validation-max-length' => 'Longest permitted text, in characters.',

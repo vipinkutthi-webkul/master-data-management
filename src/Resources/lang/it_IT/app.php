@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'Per i campi di riferimento: consente collegamenti a più di un record.',
             'is_archived'           => 'Nasconde il campo dai moduli. I valori già memorizzati vengono mantenuti.',
             'validation-type'       => 'Un controllo aggiuntivo sul valore, ad es. E-mail o URL.',
-            'validation-regex'      => 'Schema a cui il valore deve corrispondere, ad es. ^[A-Z]{2}-\\d{4}$ per codici come PL-0001.',
+            'validation-regex'      => 'Schema a cui il valore deve corrispondere, ad es. /^[A-Z]{2}-\\d{4}$/ per codici come PL-0001.',
             'validation-min'        => 'Il numero minimo consentito o la lunghezza minima del testo consentita.',
             'validation-max'        => 'Il numero massimo consentito o la lunghezza massima del testo consentita.',
             'validation-max-length' => 'Il testo più lungo consentito, in caratteri.',

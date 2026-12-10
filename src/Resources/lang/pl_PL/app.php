@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'Dla pól odwołań: zezwól na powiązania z więcej niż jednym rekordem.',
             'is_archived'           => 'Ukrywa pole w formularzach. Już zapisane wartości zostają zachowane.',
             'validation-type'       => 'Dodatkowa kontrola wartości, np. E-mail lub URL.',
-            'validation-regex'      => 'Wzorzec, do którego musi pasować wartość, np. ^[A-Z]{2}-\\d{4}$ dla kodów takich jak PL-0001.',
+            'validation-regex'      => 'Wzorzec, do którego musi pasować wartość, np. /^[A-Z]{2}-\\d{4}$/ dla kodów takich jak PL-0001.',
             'validation-min'        => 'Najmniejsza dozwolona liczba lub najkrótsza dozwolona długość tekstu.',
             'validation-max'        => 'Największa dozwolona liczba lub najdłuższa dozwolona długość tekstu.',
             'validation-max-length' => 'Najdłuższy dozwolony tekst, w znakach.',

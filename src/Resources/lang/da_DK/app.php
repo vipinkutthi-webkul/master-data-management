@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'For referencefelter: tillad tilknytning til mere end én post.',
             'is_archived'           => 'Skjuler feltet i formularer. Værdier, der allerede er gemt, bevares.',
             'validation-type'       => 'Et ekstra tjek af værdien, f.eks. E-mail eller URL.',
-            'validation-regex'      => 'Mønster, værdien skal matche, f.eks. ^[A-Z]{2}-\\d{4}$ til koder som PL-0001.',
+            'validation-regex'      => 'Mønster, værdien skal matche, f.eks. /^[A-Z]{2}-\\d{4}$/ til koder som PL-0001.',
             'validation-min'        => 'Det mindste tilladte tal eller den korteste tilladte tekstlængde.',
             'validation-max'        => 'Det største tilladte tal eller den længste tilladte tekstlængde.',
             'validation-max-length' => 'Den længste tilladte tekst i tegn.',

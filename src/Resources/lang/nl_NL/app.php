@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'Voor referentievelden: sta koppelingen naar meer dan één record toe.',
             'is_archived'           => 'Verbergt het veld in formulieren. Reeds opgeslagen waarden blijven behouden.',
             'validation-type'       => 'Een extra controle op de waarde, bijv. E-mail of URL.',
-            'validation-regex'      => 'Patroon waaraan de waarde moet voldoen, bijv. ^[A-Z]{2}-\\d{4}$ voor codes als PL-0001.',
+            'validation-regex'      => 'Patroon waaraan de waarde moet voldoen, bijv. /^[A-Z]{2}-\\d{4}$/ voor codes als PL-0001.',
             'validation-min'        => 'Kleinste toegestane getal of kortste toegestane tekstlengte.',
             'validation-max'        => 'Grootste toegestane getal of langste toegestane tekstlengte.',
             'validation-max-length' => 'Langste toegestane tekst, in tekens.',

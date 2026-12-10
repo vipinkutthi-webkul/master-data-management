@@ -1831,7 +1831,7 @@ return [
             'multiple'              => 'Viitekentille: salli linkit useampaan kuin yhteen tietueeseen.',
             'is_archived'           => 'Piilottaa kentän lomakkeilta. Jo tallennetut arvot säilytetään.',
             'validation-type'       => 'Lisätarkistus arvolle, esim. Sähköposti tai URL.',
-            'validation-regex'      => 'Malli, jota arvon on vastattava, esim. ^[A-Z]{2}-\\d{4}$ koodeille kuten PL-0001.',
+            'validation-regex'      => 'Malli, jota arvon on vastattava, esim. /^[A-Z]{2}-\\d{4}$/ koodeille kuten PL-0001.',
             'validation-min'        => 'Pienin sallittu luku tai lyhin sallittu tekstin pituus.',
             'validation-max'        => 'Suurin sallittu luku tai pisin sallittu tekstin pituus.',
             'validation-max-length' => 'Pisin sallittu teksti merkkeinä.',
