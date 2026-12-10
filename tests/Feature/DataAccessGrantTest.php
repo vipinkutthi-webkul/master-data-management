@@ -510,3 +510,17 @@ it('masks the other record of a duplicate on the record page', function () {
         ->and($issues->pluck('message')->unique()->values()->all())->toBe([trans('masterdata::app.quality.messages.duplicate-hidden', ['score' => 100])])
         ->and($issues->sortBy('id')->pluck('decidable')->values()->all())->toBe([true, false]);
 });
+
+it('offers no decision on a duplicate owned by a record the admin may only view', function () {
+    $issue = branchIssue($this->eqB1, $this->eqA2);
+    $admin = branchSteward($this);
+    ($this->grant)(GrantPrincipal::Role, $admin->role_id, $this->siteB, ['view']);
+
+    $this->loginAsAdmin($admin);
+
+    $issues = collect($this->get(route('admin.masterdata.records.edit', $this->eqA2->uuid))->assertOk()->viewData('issues'));
+
+    expect($issues->firstWhere('id', $issue)['decidable'])->toBeFalse();
+
+    $this->postJson(route('admin.masterdata.quality.issues.resolve', $issue))->assertForbidden();
+});
