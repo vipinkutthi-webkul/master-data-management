@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Retire',
             'confirm-title'   => 'Retire this record now?',
             'confirm-message' => 'A retired record remains readable along with its history and cross-references, but it can no longer be edited.',
+            'has-children'    => 'This record cannot be retired while it has draft or active records below it. Move or retire them first.',
         ],
         'merge' => [
             'btn'                     => 'Merge Duplicate',

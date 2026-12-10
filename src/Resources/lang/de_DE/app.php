@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Stilllegen',
             'confirm-title'   => 'Diesen Datensatz stilllegen?',
             'confirm-message' => 'Ein stillgelegter Datensatz bleibt mit Verlauf und Querverweisen lesbar, kann aber nicht mehr bearbeitet werden.',
+            'has-children'    => 'Dieser Datensatz kann nicht stillgelegt werden, solange Entwürfe oder aktive Datensätze darunter liegen. Verschieben oder legen Sie diese zuerst still.',
         ],
         'merge' => [
             'btn'                     => 'Duplikat zusammenführen',

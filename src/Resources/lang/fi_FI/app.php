@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Poista käytöstä',
             'confirm-title'   => 'Poistetaanko tämä tietue käytöstä?',
             'confirm-message' => 'Käytöstä poistettu tietue pysyy luettavana historiansa ja ristiinviittaustensa kanssa, mutta sitä ei voi enää muokata.',
+            'has-children'    => 'Tietuetta ei voi poistaa käytöstä, kun sen alla on luonnoksia tai aktiivisia tietueita. Siirrä tai poista ne käytöstä ensin.',
         ],
         'merge' => [
             'btn'                     => 'Yhdistä kaksoiskappale',

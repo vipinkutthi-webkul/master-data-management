@@ -686,6 +686,17 @@ class RecordRepository extends Repository
     }
 
     /**
+     * Whether a draft or active record has this record as its parent, whatever its type and whoever may see it.
+     */
+    public function hasLiveChildren(int $id): bool
+    {
+        return $this->model->newQuery()
+            ->where('parent_id', $id)
+            ->whereIn('status', [RecordStatus::Draft->value, RecordStatus::Active->value])
+            ->exists();
+    }
+
+    /**
      * The lifecycle status of one record regardless of row scope; null for an unknown id.
      */
     public function statusOf(int $id): ?RecordStatus

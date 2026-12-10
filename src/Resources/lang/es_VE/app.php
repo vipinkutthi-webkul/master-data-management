@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Dar de baja',
             'confirm-title'   => '¿Dar de baja este registro?',
             'confirm-message' => 'Un registro dado de baja sigue siendo legible con su historial y referencias cruzadas, pero ya no se puede editar.',
+            'has-children'    => 'Este registro no se puede retirar mientras tenga registros en borrador o activos por debajo. Muévalos o retírelos primero.',
         ],
         'merge' => [
             'btn'                     => 'Fusionar duplicado',

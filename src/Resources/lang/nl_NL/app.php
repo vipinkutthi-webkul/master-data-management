@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Buiten gebruik stellen',
             'confirm-title'   => 'Dit record buiten gebruik stellen?',
             'confirm-message' => 'Een record dat buiten gebruik is gesteld blijft leesbaar met zijn geschiedenis en kruisverwijzingen, maar kan niet meer worden bewerkt.',
+            'has-children'    => 'Dit record kan niet worden uitgefaseerd zolang er concept- of actieve records onder staan. Verplaats of faseer die eerst uit.',
         ],
         'merge' => [
             'btn'                     => 'Duplicaat samenvoegen',

@@ -399,3 +399,29 @@ it('rejects a half filled measurement', function (array $half) {
     'value only' => [['value' => '5', 'unit' => null]],
     'unit only'  => [['value' => null, 'unit' => 'kg']],
 ]);
+
+it('refuses to retire a record while a draft or active record sits below it', function (string $status) {
+    $type = $this->entityTypes->create(['code' => $this->uniqueCode('site'), 'is_hierarchical' => true]);
+    $parent = $this->writer->create($type, ['label' => 'Parent'], null);
+    $child = $this->writer->create($type, ['label' => 'Child', 'parent' => $parent->uuid, 'status' => $status], null);
+
+    expect(fn () => $this->writer->retire($parent->fresh(), $parent->fresh()->revision, null))
+        ->toThrow(ValidationException::class, trans('masterdata::app.records.retire.has-children'))
+        ->and($parent->fresh()->status)->toBe(RecordStatus::Active);
+
+    $this->writer->retire($child->fresh(), $child->fresh()->revision, null);
+
+    expect($this->writer->retire($parent->fresh(), $parent->fresh()->revision, null)->status)->toBe(RecordStatus::Retired);
+})->with(['draft', 'active']);
+
+it('retires a selected parent and child together on a mass retire', function () {
+    $type = $this->entityTypes->create(['code' => $this->uniqueCode('site'), 'is_hierarchical' => true]);
+    $parent = $this->writer->create($type, ['label' => 'Parent'], null);
+    $child = $this->writer->create($type, ['label' => 'Child', 'parent' => $parent->uuid], null);
+
+    $this->loginWithPermissions('all');
+
+    $this->postJson(route('admin.masterdata.records.mass_retire', $type->code), ['indices' => [$parent->id, $child->id]])
+        ->assertOk()
+        ->assertJson(['retired' => 2, 'skipped' => 0]);
+});

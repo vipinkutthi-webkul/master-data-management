@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Retirar',
             'confirm-title'   => 'Retirar este registo?',
             'confirm-message' => 'Um registo retirado continua legível com o seu histórico e referências cruzadas, mas já não pode ser editado.',
+            'has-children'    => 'Este registo não pode ser retirado enquanto tiver registos em rascunho ou ativos abaixo dele. Mova-os ou retire-os primeiro.',
         ],
         'merge' => [
             'btn'                     => 'Unir Duplicado',

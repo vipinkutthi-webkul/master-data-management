@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Wycofaj',
             'confirm-title'   => 'Wycofać ten rekord?',
             'confirm-message' => 'Wycofany rekord pozostaje dostępny do odczytu wraz z historią i odsyłaczami, ale nie można go już edytować.',
+            'has-children'    => 'Nie można wycofać tego rekordu, dopóki ma pod sobą rekordy robocze lub aktywne. Najpierw je przenieś lub wycofaj.',
         ],
         'merge' => [
             'btn'                     => 'Scal duplikat',

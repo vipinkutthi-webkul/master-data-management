@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Ngừng sử dụng',
             'confirm-title'   => 'Ngừng sử dụng bản ghi này?',
             'confirm-message' => 'Bản ghi đã ngừng sử dụng vẫn có thể đọc cùng lịch sử và tham chiếu chéo, nhưng không thể chỉnh sửa nữa.',
+            'has-children'    => 'Không thể ngừng sử dụng bản ghi này khi bên dưới còn bản ghi nháp hoặc đang hoạt động. Hãy chuyển hoặc ngừng sử dụng chúng trước.',
         ],
         'merge' => [
             'btn'                     => 'Gộp bản ghi trùng lặp',

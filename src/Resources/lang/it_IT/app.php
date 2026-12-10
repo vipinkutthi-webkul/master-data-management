@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Ritira',
             'confirm-title'   => 'Ritirare questo record?',
             'confirm-message' => 'Un record ritirato resta consultabile con la sua cronologia e i suoi riferimenti incrociati, ma non può più essere modificato.',
+            'has-children'    => 'Questo record non può essere ritirato finché ha record in bozza o attivi sotto di sé. Spostali o ritirali prima.',
         ],
         'merge' => [
             'btn'                     => 'Unisci duplicato',

@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Aposentar',
             'confirm-title'   => 'Aposentar este registro?',
             'confirm-message' => 'Um registro aposentado continua legível com seu histórico e referências cruzadas, mas não pode mais ser editado.',
+            'has-children'    => 'Este registro não pode ser desativado enquanto houver registros em rascunho ou ativos abaixo dele. Mova ou desative-os primeiro.',
         ],
         'merge' => [
             'btn'                     => 'Mesclar Duplicado',

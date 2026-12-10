@@ -289,6 +289,7 @@ class RecordWriter
     public function submitRetire(Record $record, int $expectedRevision, ?Admin $by, ?SourceContext $source = null): RecordWriteResult
     {
         $this->ensureEditable($record);
+        $this->ensureNoLiveChildren($record);
 
         $before = $this->snapshot($record, $this->currentReferences($record));
 
@@ -310,6 +311,8 @@ class RecordWriter
         }
 
         $record = $this->persist($record, $expectedRevision, function (Record $fresh) use ($by): void {
+            $this->ensureNoLiveChildren($fresh);
+
             $fresh->fill(['status' => RecordStatus::Retired, 'updated_by' => $by?->id]);
         });
 
@@ -396,6 +399,19 @@ class RecordWriter
 
             return $record;
         });
+    }
+
+    /**
+     * Refuse to retire a record with draft or active records below it, those the author may not see included, so no
+     * live record hangs below a retired one.
+     *
+     * @throws ValidationException
+     */
+    protected function ensureNoLiveChildren(Record $record): void
+    {
+        if ($this->recordRepository->hasLiveChildren((int) $record->id)) {
+            throw ValidationException::withMessages(['status' => trans('masterdata::app.records.retire.has-children')]);
+        }
     }
 
     /**

@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Retira',
             'confirm-title'   => 'Vols retirar aquest registre?',
             'confirm-message' => 'Un registre retirat continua sent llegible amb el seu historial i les seves referències creuades, però ja no es pot editar.',
+            'has-children'    => 'Aquest registre no es pot retirar mentre tingui registres en esborrany o actius per sota. Moveu-los o retireu-los primer.',
         ],
         'merge' => [
             'btn'                     => 'Fusiona un duplicat',

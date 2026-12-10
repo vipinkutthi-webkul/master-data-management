@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Retirer',
             'confirm-title'   => 'Retirer cet enregistrement ?',
             'confirm-message' => 'Un enregistrement retiré reste consultable avec son historique et ses références croisées, mais il ne peut plus être modifié.',
+            'has-children'    => 'Cet enregistrement ne peut pas être retiré tant qu’il a des enregistrements brouillons ou actifs en dessous. Déplacez-les ou retirez-les d’abord.',
         ],
         'merge' => [
             'btn'                     => 'Fusionner un doublon',

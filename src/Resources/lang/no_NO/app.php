@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Avvikle',
             'confirm-title'   => 'Avvikle denne posten?',
             'confirm-message' => 'En avviklet post kan fortsatt leses med historikk og kryssreferanser, men kan ikke lenger redigeres.',
+            'has-children'    => 'Denne posten kan ikke avvikles så lenge den har utkast eller aktive poster under seg. Flytt eller avvikle dem først.',
         ],
         'merge' => [
             'btn'                     => 'Slå sammen duplikat',

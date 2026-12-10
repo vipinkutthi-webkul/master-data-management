@@ -70,7 +70,7 @@ class RecordLifecycleController extends Controller
 
         $source = new SourceContext('admin', context: [ChangeRequestBatchSubmitted::CONTEXT_KEY => $batch]);
 
-        foreach ($records as $record) {
+        foreach ($records->sortByDesc('depth') as $record) {
             if (Gate::denies('delete', $record)) {
                 $counts['skipped']++;
 

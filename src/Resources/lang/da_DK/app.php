@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Udfas',
             'confirm-title'   => 'Udfas denne post?',
             'confirm-message' => 'En udfaset post kan stadig læses med sin historik og sine krydsreferencer, men kan ikke længere redigeres.',
+            'has-children'    => 'Denne post kan ikke udfases, så længe der er kladder eller aktive poster under den. Flyt eller udfas dem først.',
         ],
         'merge' => [
             'btn'                     => 'Flet dublet',

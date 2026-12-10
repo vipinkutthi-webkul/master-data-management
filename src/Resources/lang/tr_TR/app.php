@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Kullanımdan Kaldır',
             'confirm-title'   => 'Bu kayıt kullanımdan kaldırılsın mı?',
             'confirm-message' => 'Kullanımdan kaldırılan bir kayıt geçmişi ve çapraz başvurularıyla okunabilir kalır ancak artık düzenlenemez.',
+            'has-children'    => 'Altında taslak veya etkin kayıtlar varken bu kayıt kullanımdan kaldırılamaz. Önce onları taşıyın veya kullanımdan kaldırın.',
         ],
         'merge' => [
             'btn'                     => 'Yinelenen Kaydı Birleştir',

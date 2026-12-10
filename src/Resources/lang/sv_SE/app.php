@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Avveckla',
             'confirm-title'   => 'Avveckla den här posten?',
             'confirm-message' => 'En avvecklad post förblir läsbar med sin historik och sina korsreferenser, men den kan inte längre redigeras.',
+            'has-children'    => 'Posten kan inte tas ur bruk så länge det finns utkast eller aktiva poster under den. Flytta eller ta dem ur bruk först.',
         ],
         'merge' => [
             'btn'                     => 'Slå samman dubblett',

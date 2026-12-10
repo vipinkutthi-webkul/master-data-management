@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Povuci',
             'confirm-title'   => 'Povući ovaj zapis?',
             'confirm-message' => 'Povučeni zapis ostaje čitljiv sa svojom poviješću i unakrsnim referencama, ali se više ne može uređivati.',
+            'has-children'    => 'Ovaj se zapis ne može umiroviti dok ispod njega postoje nacrti ili aktivni zapisi. Najprije ih premjestite ili umirovite.',
         ],
         'merge' => [
             'btn'                     => 'Spoji duplikat',

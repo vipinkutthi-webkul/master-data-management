@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Hentikan',
             'confirm-title'   => 'Hentikan rekaman ini?',
             'confirm-message' => 'Rekaman yang dihentikan tetap dapat dibaca beserta riwayat dan referensi silangnya, tetapi tidak dapat diedit lagi.',
+            'has-children'    => 'Data ini tidak dapat dipensiunkan selama masih ada data draf atau aktif di bawahnya. Pindahkan atau pensiunkan data tersebut terlebih dahulu.',
         ],
         'merge' => [
             'btn'                     => 'Gabungkan Duplikat',

@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Itigil',
             'confirm-title'   => 'Itigil ang talang ito?',
             'confirm-message' => 'Nananatiling nababasa ang itinigil na tala kasama ang kasaysayan at mga cross-reference nito, ngunit hindi na ito maaaring i-edit.',
+            'has-children'    => 'Hindi maaaring i-retire ang record na ito habang may draft o aktibong record sa ilalim nito. Ilipat o i-retire muna ang mga iyon.',
         ],
         'merge' => [
             'btn'                     => 'Pagsamahin ang Duplicate',

@@ -1018,6 +1018,7 @@ return [
             'btn'             => 'Retragere',
             'confirm-title'   => 'Retrageți această înregistrare?',
             'confirm-message' => 'O înregistrare retrasă rămâne lizibilă împreună cu istoricul și referințele ei încrucișate, dar nu mai poate fi editată.',
+            'has-children'    => 'Această înregistrare nu poate fi retrasă cât timp are dedesubt înregistrări ciornă sau active. Mutați-le sau retrageți-le mai întâi.',
         ],
         'merge' => [
             'btn'                     => 'Îmbinare duplicat',
