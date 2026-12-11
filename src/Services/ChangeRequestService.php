@@ -200,13 +200,15 @@ class ChangeRequestService
     }
 
     /**
-     * The record files the held input names in the folder of its own record.
+     * The record files the file fields of the held input name in the folder of its own record.
      *
      * @return list<string>
      */
     protected function uploads(ChangeRequest $changeRequest, ?Record $record): array
     {
-        return $this->recordFiles->inFoldersOf($changeRequest->entityType, [$record?->code], $this->recordFiles->pathsIn($changeRequest->input));
+        $paths = $this->recordFiles->fieldPaths($changeRequest->entityType, (array) ($changeRequest->input['values'] ?? []));
+
+        return $this->recordFiles->inFoldersOf($changeRequest->entityType, [$record?->code], $paths);
     }
 
     /**

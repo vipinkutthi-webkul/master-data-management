@@ -360,6 +360,65 @@ it('refuses a record file path the record does not already hold', function () {
     expect($kept->values['common']['doc'])->toBe($path);
 });
 
+it('refuses a record file path that only a text field of the record holds', function () {
+    $this->loginAsAdmin();
+    [$type, $input] = recordTypeWithUpload($this->uniqueCode('asset'));
+    app(FieldService::class)->create($type, ['code' => 'memo', 'type' => 'text']);
+
+    $this->postJson(route('admin.masterdata.records.store', $type->code), $input(['doc' => UploadedFile::fake()->createWithContent('spec.txt', 'hello')]))->assertOk();
+
+    $path = uploadedRecord($type)->values['common']['doc'];
+    $writer = app(RecordWriter::class);
+    $other = $writer->create($type, ['code' => 'R-2', 'values' => ['common' => ['memo' => $path]]], null);
+
+    expect(fn () => $writer->update($other, ['values' => ['common' => ['doc' => $path]]], $other->revision, null))
+        ->toThrow(ValidationException::class);
+});
+
+it('keeps the pending upload of another request when one naming it in a text field is rejected', function () {
+    [$type] = recordTypeWithUpload($this->uniqueCode('asset'));
+    app(FieldService::class)->create($type, ['code' => 'memo', 'type' => 'text']);
+
+    $first = heldRecordFile($type, $this);
+    $path = $first->input['values']['common']['doc'];
+
+    $this->postJson(route('admin.masterdata.records.store', $type->code), ['code' => 'R-2', 'values' => ['common' => ['memo' => $path]]])->assertOk();
+
+    $second = ChangeRequest::query()->where('entity_type_id', $type->id)->whereKeyNot($first->id)->firstOrFail();
+    app(ChangeRequestService::class)->reject($second, $this->loginAsAdmin(), null);
+
+    Storage::disk('private')->assertExists($path);
+});
+
+it('discards the upload of a rejected request when its file field was archived meanwhile', function () {
+    [$type] = recordTypeWithUpload($this->uniqueCode('asset'));
+    $request = heldRecordFile($type, $this);
+
+    Field::query()->where('entity_type_id', $type->id)->where('code', 'doc')->firstOrFail()->forceFill(['is_archived' => true])->save();
+    app()->forgetScopedInstances();
+
+    app(ChangeRequestService::class)->reject($request, $this->loginAsAdmin(), null);
+
+    expect(Storage::disk('private')->allFiles())->toBe([]);
+});
+
+it('discards the upload of a per locale file field when the request is rejected', function () {
+    $author = $this->loginWithPermissions('custom', ['masterdata', 'masterdata.records', 'masterdata.records.create']);
+    [$type] = recordTypeWithUpload($this->uniqueCode('asset'));
+    app(FieldService::class)->create($type, ['code' => 'sheet', 'type' => 'file', 'value_per_locale' => true]);
+    $type->update(['approval_required' => true]);
+    app(RoleEntityPermissionRepository::class)->syncForEntityType($type->id, [$author->role_id => ['view', 'create']]);
+
+    $this->postJson(route('admin.masterdata.records.store', $type->code), ['code' => 'R-1', 'values' => ['locale_specific' => ['en_US' => ['sheet' => UploadedFile::fake()->createWithContent('spec.txt', 'hello')]]]])->assertOk();
+
+    expect(Storage::disk('private')->allFiles())->toHaveCount(1);
+
+    $request = ChangeRequest::query()->where('entity_type_id', $type->id)->firstOrFail();
+    app(ChangeRequestService::class)->reject($request, $this->loginAsAdmin(), null);
+
+    expect(Storage::disk('private')->allFiles())->toBe([]);
+});
+
 it('leaves the files of other records alone when a record is erased', function () {
     $this->loginAsAdmin();
     [$type, $input] = recordTypeWithUpload($this->uniqueCode('asset'));

@@ -142,7 +142,7 @@ class RecordFiles
                     continue;
                 }
 
-                $allowed ??= array_flip([...$this->trusted, ...$this->pathsIn($record?->values)]);
+                $allowed ??= array_flip([...$this->trusted, ...$this->fieldPaths($type, $record?->values ?? [])]);
 
                 if (! isset($allowed[$path])) {
                     $errors['values.'.$section.'.'.$field->code] = trans('validation.exists', ['attribute' => $field->label ?: $field->code]);
@@ -153,6 +153,30 @@ class RecordFiles
         if ($errors !== []) {
             throw ValidationException::withMessages($errors);
         }
+    }
+
+    /**
+     * The record file paths the `file` and `image` fields of the type hold in the values, archived fields included;
+     * a path in any other value is only text and gives no claim to the file.
+     *
+     * @param  array<string, mixed>  $values
+     * @return list<string>
+     */
+    public function fieldPaths(EntityType $type, array $values): array
+    {
+        $paths = [];
+
+        foreach ($this->fieldRepository->allFor($type->id)->whereIn('type', self::TYPES) as $field) {
+            foreach ($this->sections($field, $values) as $section) {
+                $path = data_get($values, $section.'.'.$field->code);
+
+                if ($this->owns($path)) {
+                    $paths[] = $path;
+                }
+            }
+        }
+
+        return array_values(array_unique($paths));
     }
 
     /**
