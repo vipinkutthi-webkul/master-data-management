@@ -531,7 +531,7 @@ class RecordRepository extends Repository
      * The retired records of the type among the uuids that the admin may see.
      *
      * @param  list<string>  $uuids
-     * @return Collection<int, Record>
+     * @return Collection<int, RecordModel>
      */
     public function visibleRetired(int $entityTypeId, array $uuids, ?Admin $admin = null): Collection
     {
