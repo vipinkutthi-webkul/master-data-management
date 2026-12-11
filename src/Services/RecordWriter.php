@@ -347,9 +347,7 @@ class RecordWriter
             throw ValidationException::withMessages(['status' => trans('masterdata::app.records.reactivate.not-retired')]);
         }
 
-        if ($record->parent_id !== null && $this->recordRepository->statusOf((int) $record->parent_id) === RecordStatus::Retired) {
-            throw ValidationException::withMessages(['parent' => trans('masterdata::app.records.reactivate.parent-retired')]);
-        }
+        $this->ensureParentNotRetired($record);
 
         $before = $this->snapshot($record, $this->currentReferences($record));
 
@@ -371,12 +369,26 @@ class RecordWriter
         }
 
         $record = $this->persist($record, $expectedRevision, function (Record $fresh) use ($by): void {
+            $this->ensureParentNotRetired($fresh, true);
+
             $fresh->fill(['status' => RecordStatus::Active, 'updated_by' => $by?->id]);
         });
 
         event(new RecordUpdated($record, $changeSet));
 
         return new RecordWriteResult($record, $gate);
+    }
+
+    /**
+     * Refuse to leave a record active below a retired parent.
+     *
+     * @throws ValidationException
+     */
+    protected function ensureParentNotRetired(Record $record, bool $lock = false): void
+    {
+        if ($record->parent_id !== null && $this->recordRepository->statusOf((int) $record->parent_id, $lock) === RecordStatus::Retired) {
+            throw ValidationException::withMessages(['parent' => trans('masterdata::app.records.reactivate.parent-retired')]);
+        }
     }
 
     /**

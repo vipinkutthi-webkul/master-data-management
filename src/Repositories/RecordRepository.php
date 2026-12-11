@@ -715,9 +715,13 @@ class RecordRepository extends Repository
     /**
      * The lifecycle status of one record regardless of row scope; null for an unknown id.
      */
-    public function statusOf(int $id): ?RecordStatus
+    public function statusOf(int $id, bool $lock = false): ?RecordStatus
     {
-        $status = $this->model->newQuery()->whereKey($id)->toBase()->value('status');
+        $status = $this->model->newQuery()
+            ->whereKey($id)
+            ->when($lock, fn (Builder $query) => $query->lockForUpdate())
+            ->toBase()
+            ->value('status');
 
         return is_string($status) ? RecordStatus::tryFrom($status) : null;
     }

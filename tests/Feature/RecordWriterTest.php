@@ -425,3 +425,57 @@ it('retires a selected parent and child together on a mass retire', function () 
         ->assertOk()
         ->assertJson(['retired' => 2, 'skipped' => 0]);
 });
+
+/**
+ * Retire the parent right after the first query matching the SQL fragment, as a concurrent request would.
+ */
+function retireDuringWrite(Record $parent, string $fragment): void
+{
+    $done = false;
+
+    DB::listen(function ($query) use ($parent, $fragment, &$done): void {
+        if ($done || ! str_contains(strtolower($query->sql), $fragment)) {
+            return;
+        }
+
+        $done = true;
+
+        DB::table($parent->getTable())->where('id', $parent->id)->update(['status' => RecordStatus::Retired->value]);
+    });
+}
+
+it('refuses a child whose parent is retired while the child is being created', function () {
+    $type = $this->entityTypes->create(['code' => $this->uniqueCode('site'), 'is_hierarchical' => true]);
+    $parent = $this->writer->create($type, ['label' => 'Parent'], null);
+
+    retireDuringWrite($parent, 'for update');
+
+    expect(fn () => $this->writer->create($type, ['label' => 'Child', 'parent' => $parent->uuid], null))
+        ->toThrow(ValidationException::class, trans('masterdata::app.hierarchy.validation.parent-not-active'))
+        ->and(Record::query()->where('entity_type_id', $type->id)->count())->toBe(1);
+});
+
+it('refuses a move under a parent that is retired while the record is being moved', function () {
+    $type = $this->entityTypes->create(['code' => $this->uniqueCode('site'), 'is_hierarchical' => true]);
+    $parent = $this->writer->create($type, ['label' => 'Parent'], null);
+    $loose = $this->writer->create($type, ['label' => 'Loose'], null);
+
+    retireDuringWrite($parent, 'for update');
+
+    expect(fn () => $this->writer->update($loose, ['parent' => $parent->uuid], $loose->revision, null))
+        ->toThrow(ValidationException::class, trans('masterdata::app.hierarchy.validation.parent-not-active'))
+        ->and($loose->fresh()->parent_id)->toBeNull();
+});
+
+it('refuses to reactivate a child whose parent is retired while it is being reactivated', function () {
+    $type = $this->entityTypes->create(['code' => $this->uniqueCode('site'), 'is_hierarchical' => true]);
+    $parent = $this->writer->create($type, ['label' => 'Parent'], null);
+    $child = $this->writer->create($type, ['label' => 'Child', 'parent' => $parent->uuid], null);
+    $child = $this->writer->retire($child, $child->revision, null);
+
+    retireDuringWrite($parent, 'update ');
+
+    expect(fn () => $this->writer->reactivate($child, $child->revision, null))
+        ->toThrow(ValidationException::class, trans('masterdata::app.records.reactivate.parent-retired'))
+        ->and($child->fresh()->status)->toBe(RecordStatus::Retired);
+});

@@ -61,6 +61,8 @@ class HierarchyService
     {
         $placement = $this->placement($record, $parent instanceof Record ? $this->chainFrom($parent->id, $record, true) : []);
 
+        $this->ensureParentStillLive($parent);
+
         if (strlen($placement['path']) > self::MAX_PATH_LENGTH) {
             $this->fail('path-too-long');
         }
@@ -135,6 +137,8 @@ class HierarchyService
         }
 
         $placement = $this->placement($record, $newParent instanceof Record ? $this->chainFrom($newParent->id, $record, true) : []);
+
+        $this->ensureParentStillLive($newParent);
 
         $longest = max(strlen($oldPath), $this->recordRepository->maxPathLength($oldPath, $record->id));
 
@@ -578,6 +582,18 @@ class HierarchyService
             'path'      => '/'.implode('/', [...$chain, $record->id]).'/',
             'depth'     => count($chain),
         ];
+    }
+
+    /**
+     * Recheck the parent's status with a locking read, which a retire committed since validation cannot hide from.
+     *
+     * @throws ValidationException
+     */
+    protected function ensureParentStillLive(?Record $parent): void
+    {
+        if ($parent instanceof Record && ! in_array($this->recordRepository->statusOf((int) $parent->id, true), [RecordStatus::Draft, RecordStatus::Active], true)) {
+            $this->fail('parent-not-active');
+        }
     }
 
     /**
