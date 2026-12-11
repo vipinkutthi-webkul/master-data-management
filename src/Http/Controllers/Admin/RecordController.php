@@ -343,10 +343,14 @@ class RecordController extends Controller
      */
     public function options(RecordOptionsRequest $request, EntityType $entityType): JsonResponse
     {
-        Gate::authorize('masterdata.records.viewAny', $entityType);
+        $field = $request->filled('field') ? $this->optionField($request, $entityType) : null;
+
+        if (! ($field && in_array($field->type, self::CODE_FIELD_TYPES, true) && Gate::allows('masterdata.records.create', $entityType))) {
+            Gate::authorize('masterdata.records.viewAny', $entityType);
+        }
 
         if ($request->filled('field')) {
-            return $this->referenceOptions($request, $entityType);
+            return $this->fieldOptions($request, $field);
         }
 
         $record = null;
@@ -414,14 +418,20 @@ class RecordController extends Controller
     }
 
     /**
+     * The active reference or code list field of the type that the request asks options for.
+     */
+    protected function optionField(RecordOptionsRequest $request, EntityType $entityType): ?Field
+    {
+        return $this->fieldRepository->activeFor((int) $entityType->id)
+            ->first(fn (Field $field): bool => $field->code === $request->validated('field') && in_array($field->type, ['reference', ...self::CODE_FIELD_TYPES], true));
+    }
+
+    /**
      * Search the draft and active records of the type a reference field points to, for the async reference picker,
      * or the codes of a select field's code list, for the record grid's option filter.
      */
-    protected function referenceOptions(RecordOptionsRequest $request, EntityType $entityType): JsonResponse
+    protected function fieldOptions(RecordOptionsRequest $request, ?Field $field): JsonResponse
     {
-        $field = $this->fieldRepository->activeFor((int) $entityType->id)
-            ->first(fn (Field $field): bool => $field->code === $request->validated('field') && in_array($field->type, ['reference', ...self::CODE_FIELD_TYPES], true));
-
         abort_unless($field instanceof Field, 404);
 
         if ($field->type !== 'reference') {

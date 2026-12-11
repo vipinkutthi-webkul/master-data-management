@@ -800,3 +800,36 @@ describe('retired values', function () {
         'chosen in a select'     => [['one' => 'green']],
     ]);
 });
+
+it('serves code list options, and no records, to a role that may only create', function () {
+    $list = app(CodeListRepository::class)->createWithDraft(['code' => $this->uniqueCode('colour'), 'en_US' => ['name' => 'Colour']]);
+    $draft = $list->versions()->first();
+    app(CodeRepository::class)->create(['version_id' => $draft->id, 'code' => 'red', 'is_active' => true, 'en_US' => ['label' => 'Red']]);
+    app(CodeListPublisher::class)->publish($draft);
+
+    $type = app(EntityTypeRepository::class)->create(['code' => $this->uniqueCode('paint'), 'status' => EntityTypeStatus::Active->value, 'is_hierarchical' => true]);
+    $fields = app(FieldService::class);
+    $fields->create($type, ['code' => 'one', 'type' => 'select', 'code_list_id' => $list->id]);
+    $fields->create($type, ['code' => 'many', 'type' => 'multiselect', 'code_list_id' => $list->id]);
+    $fields->create($type, ['code' => 'peer', 'type' => 'reference', 'reference_entity_type_id' => $type->id]);
+
+    $author = $this->loginWithPermissions('custom', ['masterdata', 'masterdata.records', 'masterdata.records.create']);
+    app(RoleEntityPermissionRepository::class)->syncForEntityType($type->id, [$author->role_id => ['create']]);
+
+    $options = fn (array $query) => $this->getJson(route('admin.masterdata.records.options', ['entity_type' => $type->code] + $query));
+
+    $options(['field' => 'one'])->assertOk()->assertJsonPath('options.0.id', 'red');
+    $options(['field' => 'many'])->assertOk()->assertJsonPath('options.0.id', 'red');
+    $options(['field' => 'peer'])->assertForbidden();
+    $options(['field' => 'missing'])->assertForbidden();
+    $options([])->assertForbidden();
+});
+
+it('refuses code list options to a role with no grant on the type', function () {
+    $type = app(EntityTypeRepository::class)->create(['code' => $this->uniqueCode('paint'), 'status' => EntityTypeStatus::Active->value]);
+    app(FieldService::class)->create($type, ['code' => 'one', 'type' => 'select', 'code_list_id' => app(CodeListRepository::class)->createWithDraft(['code' => $this->uniqueCode('colour')])->id]);
+
+    $this->loginWithPermissions('custom', ['masterdata', 'masterdata.records', 'masterdata.records.create']);
+
+    $this->getJson(route('admin.masterdata.records.options', ['entity_type' => $type->code, 'field' => 'one']))->assertForbidden();
+});
