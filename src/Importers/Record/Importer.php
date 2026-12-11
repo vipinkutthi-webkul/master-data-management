@@ -400,7 +400,7 @@ class Importer extends MasterDataImporter
             $this->ensureLinkable($externalId, $record);
         }
 
-        if (! ($record instanceof Record ? $this->canEdit : $this->canCreate)) {
+        if (! ($record instanceof Record ? $this->canEdit && Gate::forUser($this->author())->allows('update', $record) : $this->canCreate)) {
             $this->skipped($rowNumber, trans($record instanceof Record ? 'masterdata::app.imports.errors.edit-not-allowed' : 'masterdata::app.imports.errors.create-not-allowed'));
 
             return;

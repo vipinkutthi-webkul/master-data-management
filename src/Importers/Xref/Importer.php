@@ -164,6 +164,12 @@ class Importer extends MasterDataImporter
             throw new XrefConflictException($this->sourceSystem, $externalId, (int) $xref->record_id);
         }
 
+        if (Gate::forUser($this->author())->denies('update', $record)) {
+            $this->skipped($rowNumber, trans('masterdata::app.imports.errors.edit-not-allowed'));
+
+            return;
+        }
+
         $gate = $this->xrefWriter->link($record, $this->sourceSystem, $externalId, $this->author(), $this->sourceContext((int) $this->sourceSystem->id, $externalId));
 
         if ($gate->isPending()) {

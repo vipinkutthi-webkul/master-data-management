@@ -2,14 +2,20 @@
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Webkul\AdminApi\Tests\Traits\ApiHelperTrait;
+use Webkul\DataTransfer\Helpers\Import;
+use Webkul\DataTransfer\Jobs\Import\ImportTrackBatch;
+use Webkul\DataTransfer\Models\JobInstances;
+use Webkul\DataTransfer\Models\JobTrack;
 use Webkul\MasterDataManagement\Enums\GrantAction;
 use Webkul\MasterDataManagement\Enums\GrantPrincipal;
 use Webkul\MasterDataManagement\Enums\RecordAction;
 use Webkul\MasterDataManagement\Export\RecordRowBuilder;
 use Webkul\MasterDataManagement\Models\ChangeRequest;
 use Webkul\MasterDataManagement\Models\Record;
+use Webkul\MasterDataManagement\Models\Xref;
 use Webkul\MasterDataManagement\Repositories\AccessGrantRepository;
 use Webkul\MasterDataManagement\Repositories\EntityTypeRepository;
 use Webkul\MasterDataManagement\Repositories\MatchCandidateRepository;
@@ -77,6 +83,42 @@ beforeEach(function () {
         ]);
 
         app(AccessGrantResolver::class)->flush();
+    };
+
+    $this->branchImport = function (string $entity, string $csv, array $filters = []): void {
+        $admin = ($this->customAdmin)();
+        ($this->grant)(GrantPrincipal::User, $admin->id, $this->siteA, ['view', 'edit']);
+        ($this->grant)(GrantPrincipal::User, $admin->id, $this->siteB, ['view']);
+
+        Storage::fake('private');
+        $path = 'imports/'.$this->uniqueCode('file').'.csv';
+        Storage::disk('private')->put($path, $csv);
+
+        $settings = [
+            'type'                => 'import',
+            'action'              => Import::ACTION_APPEND,
+            'validation_strategy' => Import::VALIDATION_STRATEGY_SKIP_ERRORS,
+            'allowed_errors'      => 0,
+            'field_separator'     => ',',
+            'file_path'           => $path,
+        ];
+
+        $instance = JobInstances::query()->create($settings + [
+            'code'        => $this->uniqueCode('branch'),
+            'entity_type' => $entity,
+            'filters'     => $filters + ['entity_type' => $this->equipment->code],
+        ]);
+
+        $track = JobTrack::query()->create($settings + [
+            'state'            => Import::STATE_PENDING,
+            'meta'             => $instance->toArray(),
+            'job_instances_id' => $instance->id,
+            'user_id'          => $admin->id,
+        ]);
+
+        ImportTrackBatch::dispatchSync($track);
+
+        expect($track->refresh()->state)->toBe(Import::STATE_COMPLETED);
     };
 
     $this->gridCodes = fn (): array => collect($this->ajaxGrid(route('admin.masterdata.records.index', $this->equipment->code))->assertOk()->json('records'))
@@ -523,4 +565,20 @@ it('offers no decision on a duplicate owned by a record the admin may only view'
     expect($issues->firstWhere('id', $issue)['decidable'])->toBeFalse();
 
     $this->postJson(route('admin.masterdata.quality.issues.resolve', $issue))->assertForbidden();
+});
+
+it('imports changes only to records inside an edit grant', function () {
+    ($this->branchImport)('masterdata_records', "code,label,parent_code\nEQ-A1,Changed A,\nEQ-B1,Changed B,SITE-A\n");
+
+    expect($this->eqA1->fresh()->label)->toBe('Changed A')
+        ->and($this->eqB1->fresh()->label)->not->toBe('Changed B')
+        ->and($this->eqB1->fresh()->parent_id)->toBe($this->siteB->id);
+});
+
+it('links imported source ids only to records inside an edit grant', function () {
+    $system = app(SourceSystemRepository::class)->create(['code' => $this->uniqueCode('erp'), 'name' => 'ERP', 'type' => 'erp', 'priority' => 1, 'is_active' => true]);
+
+    ($this->branchImport)('masterdata_xrefs', "code,external_id\nEQ-A1,X-A1\nEQ-B1,X-B1\n", ['source_system' => $system->code]);
+
+    expect(Xref::query()->where('source_system_id', $system->id)->pluck('record_id')->all())->toBe([$this->eqA1->id]);
 });
