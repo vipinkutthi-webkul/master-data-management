@@ -2104,7 +2104,8 @@ return [
     ],
 
     'model-transfer' => [
-        'acl' => [
+        'setting-skipped' => ':code: :setting ändrades inte. Behörigheten ":permission" krävs.',
+        'acl'             => [
             'export' => 'Exportera modell',
             'import' => 'Importera modell',
         ],
@@ -2130,8 +2131,8 @@ return [
                 'denied'      => 'Du har inte längre behörighet att exportera en modell.',
             ],
             'finished' => [
-                'title'       => 'Modellimporten är klar',
-                'description' => 'Modell importerad: :created skapade, :updated uppdaterade, :published publicerade.',
+                'title'            => 'Modellimporten är klar',
+                'description'      => 'Modell importerad: :created skapade, :updated uppdaterade, :published publicerade.',
             ],
             'refused' => [
                 'title'       => 'Modellimporten avvisades',

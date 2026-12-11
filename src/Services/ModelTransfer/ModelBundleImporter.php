@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use JsonException;
 use Webkul\MasterDataManagement\Enums\EntityTypeStatus;
+use Webkul\MasterDataManagement\Http\Requests\EntityTypeRequest;
 use Webkul\MasterDataManagement\Http\Requests\FieldRequest;
 use Webkul\MasterDataManagement\Models\Code;
 use Webkul\MasterDataManagement\Models\CodeList;
@@ -174,7 +175,7 @@ class ModelBundleImporter
         $typeIds = [];
 
         foreach (array_chunk($typeRows, ModelImportPlan::chunkSize()) as $index => $rows) {
-            $this->inBatch($progress, $result, ModelImportPlan::ENTITY_TYPES, $index, function () use ($index, $rows, $typeRows, $types, $result, $listIds, $systemIds, $locales, &$created, &$schemaChanged, &$typeIds): void {
+            $this->inBatch($progress, $result, ModelImportPlan::ENTITY_TYPES, $index, function () use ($index, $rows, $typeRows, $types, $result, $listIds, $systemIds, $locales, $by, &$created, &$schemaChanged, &$typeIds): void {
                 if ($index === 0) {
                     foreach ($typeRows as $type) {
                         if (! $types->has($type['code'])) {
@@ -199,7 +200,7 @@ class ModelBundleImporter
                         $schemaChanged[$row['code']] = true;
                     }
 
-                    $this->writeEntityType($type, $row, $typeIds, $systemIds, $locales, isset($created[$row['code']]), $result);
+                    $this->writeEntityType($type, $row, $typeIds, $systemIds, $locales, isset($created[$row['code']]), $result, $by);
 
                     $this->writeMatchRules($type, (array) ($row['match_rules'] ?? []), $result);
 
@@ -404,14 +405,15 @@ class ModelBundleImporter
     }
 
     /**
-     * Update the entity type's own settings where they differ from the bundle.
+     * Update the entity type's own settings where they differ from the bundle. Whether it requires approval stays as it
+     * is when the importing admin lacks the governance permission, and the result says so.
      *
      * @param  array<string, mixed>  $row
      * @param  array<string, int>  $typeIds
      * @param  array<string, int>  $systemIds
      * @param  list<string>  $locales
      */
-    protected function writeEntityType(EntityType $type, array $row, array $typeIds, array $systemIds, array $locales, bool $isNew, ModelImportResult $result): void
+    protected function writeEntityType(EntityType $type, array $row, array $typeIds, array $systemIds, array $locales, bool $isNew, ModelImportResult $result, ?Admin $by = null): void
     {
         $type = $this->entityTypeRepository->with('translations')->find($type->id);
 
@@ -425,14 +427,26 @@ class ModelBundleImporter
             $settings = array_replace($this->exporter->entityTypeRow($type)['settings'] ?? [], $settings);
         }
 
+        $approvalRequired = (bool) ($row['approval_required'] ?? $type->approval_required);
+
+        if ($approvalRequired !== (bool) $type->approval_required && $by !== null && ! $this->mayChangeGovernance($by)) {
+            $approvalRequired = (bool) $type->approval_required;
+
+            $result->warned(trans('masterdata::app.model-transfer.setting-skipped', [
+                'code'       => $type->code,
+                'setting'    => trans('masterdata::app.entity-types.form.approval-required'),
+                'permission' => trans('masterdata::app.acl.entity-types.governance'),
+            ]));
+        }
+
         $incoming = [
             'translations'         => $this->translationRows((array) ($row['translations'] ?? []), ['name', 'description'], $locales),
             'icon'                 => $row['icon'] ?? null,
             'label_field_code'     => $row['label_field_code'] ?? null,
             'is_hierarchical'      => (bool) ($row['is_hierarchical'] ?? false),
-            'is_scoped'            => (bool) ($row['is_scoped'] ?? false),
+            'is_scoped'            => (bool) ($row['is_scoped'] ?? $type->is_scoped),
             'allowed_parent_types' => $parents,
-            'approval_required'    => (bool) ($row['approval_required'] ?? false),
+            'approval_required'    => $approvalRequired,
             'mastering_style'      => (string) ($row['mastering_style'] ?? $type->mastering_style->value),
             'code_strategy'        => (string) ($row['code_strategy'] ?? $type->code_strategy->value),
             'code_pattern'         => (string) ($row['code_pattern'] ?? $type->code_pattern),
@@ -457,6 +471,11 @@ class ModelBundleImporter
         if (! $isNew) {
             $result->updated('entity_types');
         }
+    }
+
+    protected function mayChangeGovernance(Admin $admin): bool
+    {
+        return $admin->role?->permission_type === 'all' || $admin->hasPermission(EntityTypeRequest::GOVERNANCE_ACL);
     }
 
     /**

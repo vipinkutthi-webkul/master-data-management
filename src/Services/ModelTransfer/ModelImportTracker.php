@@ -67,8 +67,9 @@ class ModelImportTracker
 
     /**
      * @param  array{created: int, updated: int, published: int}  $totals
+     * @param  list<string>  $warnings
      */
-    public function complete(int $trackId, array $totals): void
+    public function complete(int $trackId, array $totals, array $warnings = []): void
     {
         $this->jobTrackRepository->update([
             'state'                => AbstractJob::STATE_COMPLETED,
@@ -76,6 +77,10 @@ class ModelImportTracker
             'summary'              => ['created' => $totals['created'], 'updated' => $totals['updated']],
             'completed_at'         => now(),
         ], $trackId);
+
+        foreach ($warnings as $warning) {
+            JobLogger::make($trackId)->warning($warning);
+        }
 
         JobLogger::make($trackId)->info(trans('data_transfer::app.job.completed'));
     }

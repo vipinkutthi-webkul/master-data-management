@@ -2104,7 +2104,8 @@ return [
     ],
 
     'model-transfer' => [
-        'acl' => [
+        'setting-skipped' => ':code: لم يتم تغيير :setting. يتطلب ذلك صلاحية ":permission".',
+        'acl'             => [
             'export' => 'تصدير النموذج',
             'import' => 'استيراد النموذج',
         ],
@@ -2130,8 +2131,8 @@ return [
                 'denied'      => 'لم تعد لديك صلاحية تصدير النموذج.',
             ],
             'finished' => [
-                'title'       => 'اكتمل استيراد النموذج',
-                'description' => 'تم استيراد النموذج: :created تم إنشاؤها، :updated تم تحديثها، :published تم نشرها.',
+                'title'            => 'اكتمل استيراد النموذج',
+                'description'      => 'تم استيراد النموذج: :created تم إنشاؤها، :updated تم تحديثها، :published تم نشرها.',
             ],
             'refused' => [
                 'title'       => 'تم رفض استيراد النموذج',

@@ -2104,7 +2104,8 @@ return [
     ],
 
     'model-transfer' => [
-        'acl' => [
+        'setting-skipped' => ':code: :setting は変更されませんでした。":permission" の権限が必要です。',
+        'acl'             => [
             'export' => 'モデルをエクスポート',
             'import' => 'モデルをインポート',
         ],
@@ -2130,8 +2131,8 @@ return [
                 'denied'      => 'モデルをエクスポートする権限がなくなりました。',
             ],
             'finished' => [
-                'title'       => 'モデルのインポートが完了しました',
-                'description' => 'モデルをインポートしました:作成 :created 件、更新 :updated 件、公開 :published 件。',
+                'title'            => 'モデルのインポートが完了しました',
+                'description'      => 'モデルをインポートしました:作成 :created 件、更新 :updated 件、公開 :published 件。',
             ],
             'refused' => [
                 'title'       => 'モデルのインポートが拒否されました',

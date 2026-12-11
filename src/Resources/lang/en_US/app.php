@@ -2262,7 +2262,8 @@ return [
     ],
 
     'model-transfer' => [
-        'acl' => [
+        'setting-skipped' => ':code: :setting was not changed. It needs the ":permission" permission.',
+        'acl'             => [
             'export' => 'Export model',
             'import' => 'Import model',
         ],
@@ -2288,8 +2289,8 @@ return [
                 'denied'      => 'You no longer have permission to export a model.',
             ],
             'finished' => [
-                'title'       => 'Model import finished',
-                'description' => ':created created, :updated updated, :published published.',
+                'title'            => 'Model import finished',
+                'description'      => ':created created, :updated updated, :published published.',
             ],
             'refused' => [
                 'title'       => 'Model import refused',

@@ -2104,7 +2104,8 @@ return [
     ],
 
     'model-transfer' => [
-        'acl' => [
+        'setting-skipped' => ':code: параметр :setting не змінено. Потрібен дозвіл ":permission".',
+        'acl'             => [
             'export' => 'Експортувати модель',
             'import' => 'Імпортувати модель',
         ],
@@ -2130,8 +2131,8 @@ return [
                 'denied'      => 'Ви більше не маєте дозволу на експорт моделі.',
             ],
             'finished' => [
-                'title'       => 'Імпорт моделі завершено',
-                'description' => 'Модель імпортовано: створено :created, оновлено :updated, опубліковано :published.',
+                'title'            => 'Імпорт моделі завершено',
+                'description'      => 'Модель імпортовано: створено :created, оновлено :updated, опубліковано :published.',
             ],
             'refused' => [
                 'title'       => 'Імпорт моделі відхилено',

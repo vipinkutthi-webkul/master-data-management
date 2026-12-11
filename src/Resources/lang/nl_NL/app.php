@@ -2104,7 +2104,8 @@ return [
     ],
 
     'model-transfer' => [
-        'acl' => [
+        'setting-skipped' => ':code: :setting is niet gewijzigd. Hiervoor is de machtiging ":permission" nodig.',
+        'acl'             => [
             'export' => 'Model exporteren',
             'import' => 'Model importeren',
         ],
@@ -2130,8 +2131,8 @@ return [
                 'denied'      => 'U hebt niet langer toestemming om een model te exporteren.',
             ],
             'finished' => [
-                'title'       => 'Modelimport voltooid',
-                'description' => 'Model geïmporteerd: :created aangemaakt, :updated bijgewerkt, :published gepubliceerd.',
+                'title'            => 'Modelimport voltooid',
+                'description'      => 'Model geïmporteerd: :created aangemaakt, :updated bijgewerkt, :published gepubliceerd.',
             ],
             'refused' => [
                 'title'       => 'Modelimport geweigerd',

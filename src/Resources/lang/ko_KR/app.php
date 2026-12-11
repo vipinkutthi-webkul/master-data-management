@@ -2104,7 +2104,8 @@ return [
     ],
 
     'model-transfer' => [
-        'acl' => [
+        'setting-skipped' => ':code: :setting 설정은 변경되지 않았습니다. ":permission" 권한이 필요합니다.',
+        'acl'             => [
             'export' => '모델 내보내기',
             'import' => '모델 가져오기',
         ],
@@ -2130,8 +2131,8 @@ return [
                 'denied'      => '더 이상 모델을 내보낼 권한이 없습니다.',
             ],
             'finished' => [
-                'title'       => '모델 가져오기 완료',
-                'description' => '모델을 가져왔습니다: 생성 :created건, 업데이트 :updated건, 게시 :published건.',
+                'title'            => '모델 가져오기 완료',
+                'description'      => '모델을 가져왔습니다: 생성 :created건, 업데이트 :updated건, 게시 :published건.',
             ],
             'refused' => [
                 'title'       => '모델 가져오기 거부됨',

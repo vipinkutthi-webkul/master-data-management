@@ -25,6 +25,13 @@ final class ModelImportResult
      */
     public array $published = ['entity_types' => [], 'code_lists' => []];
 
+    /**
+     * What the import left unchanged, one message each.
+     *
+     * @var list<string>
+     */
+    public array $warnings = [];
+
     public function __construct()
     {
         $this->created = array_fill_keys(self::KINDS, 0);
@@ -56,6 +63,14 @@ final class ModelImportResult
     public function published(string $kind, string $code): void
     {
         $this->published[$kind][] = $code;
+    }
+
+    /**
+     * Record something the import left unchanged.
+     */
+    public function warned(string $message): void
+    {
+        $this->warnings[] = $message;
     }
 
     /**

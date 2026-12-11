@@ -115,7 +115,7 @@ class ImportModelBundle implements ShouldQueue
 
             $result = $importer->importChunked($validated, $this->publish, $admin, $progress);
 
-            $tracker->complete($this->trackId, $result->totals());
+            $tracker->complete($this->trackId, $result->totals(), $result->warnings);
 
             $notifier->finished($this->adminId, $this->trackId, $result->totals());
         } finally {

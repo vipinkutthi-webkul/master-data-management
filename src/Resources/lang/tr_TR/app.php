@@ -2104,7 +2104,8 @@ return [
     ],
 
     'model-transfer' => [
-        'acl' => [
+        'setting-skipped' => ':code: :setting değiştirilmedi. Bunun için ":permission" izni gerekir.',
+        'acl'             => [
             'export' => 'Modeli dışa aktar',
             'import' => 'Modeli içe aktar',
         ],
@@ -2130,8 +2131,8 @@ return [
                 'denied'      => 'Artık model dışa aktarma izniniz yok.',
             ],
             'finished' => [
-                'title'       => 'Model içe aktarma tamamlandı',
-                'description' => 'Model içe aktarıldı: :created oluşturuldu, :updated güncellendi, :published yayımlandı.',
+                'title'            => 'Model içe aktarma tamamlandı',
+                'description'      => 'Model içe aktarıldı: :created oluşturuldu, :updated güncellendi, :published yayımlandı.',
             ],
             'refused' => [
                 'title'       => 'Model içe aktarma reddedildi',

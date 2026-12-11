@@ -1083,3 +1083,60 @@ it('shows the model transfer actions on the entity types page for permitted admi
         ->assertSee(route('admin.masterdata.model_transfer.import'), false)
         ->assertSeeText(trans('masterdata::app.model-transfer.import.title'));
 });
+
+it('keeps approval required and subtree access when the bundle omits them', function () {
+    $this->importer->import(($this->bundle)(), false);
+
+    ($this->type)('site')->update(['approval_required' => true, 'is_scoped' => true]);
+
+    $bundle = ($this->bundle)();
+    unset($bundle['entity_types'][0]['approval_required'], $bundle['entity_types'][0]['is_scoped']);
+
+    $this->importer->import($bundle, false);
+
+    expect(($this->type)('site')->approval_required)->toBeTrue()
+        ->and(($this->type)('site')->is_scoped)->toBeTrue();
+});
+
+it('imports the rest of a bundle and logs the approval setting it may not change', function () {
+    Storage::fake('private');
+    Event::fake([NotificationEvent::class]);
+
+    $this->importer->import(($this->bundle)(), false);
+
+    ($this->type)('site')->update(['approval_required' => true]);
+
+    $admin = $this->loginWithPermissions('custom', ['masterdata', 'masterdata.entity_types', 'masterdata.entity_types.model_import']);
+
+    $bundle = ($this->bundle)();
+    $bundle['entity_types'][0]['sort_order'] = 7;
+    $bundle['entity_types'][1]['approval_required'] = true;
+
+    $job = modelImportJob($bundle, $admin->id);
+
+    dispatch_sync($job);
+
+    $log = file_get_contents(storage_path('logs/job-tracker/'.$job->trackId.'/job.log'));
+
+    expect(JobTrack::query()->find($job->trackId)->state)->toBe('completed')
+        ->and(($this->type)('site')->approval_required)->toBeTrue()
+        ->and(($this->type)('site')->sort_order)->toBe(7)
+        ->and(($this->type)('line')->approval_required)->toBeFalse()
+        ->and($log)->toContain('site_'.$this->prefix.': Approval Required was not changed')
+        ->and($log)->toContain('line_'.$this->prefix.': Approval Required was not changed');
+});
+
+it('lets an admin with the governance permission change approval required by import', function () {
+    Storage::fake('private');
+    Event::fake([NotificationEvent::class]);
+
+    $this->importer->import(($this->bundle)(), false);
+
+    ($this->type)('site')->update(['approval_required' => true]);
+
+    $admin = $this->loginWithPermissions('custom', ['masterdata', 'masterdata.entity_types', 'masterdata.entity_types.model_import', 'masterdata.entity_types.governance']);
+
+    dispatch_sync(modelImportJob(($this->bundle)(), $admin->id));
+
+    expect(($this->type)('site')->approval_required)->toBeFalse();
+});

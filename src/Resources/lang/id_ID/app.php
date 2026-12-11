@@ -2104,7 +2104,8 @@ return [
     ],
 
     'model-transfer' => [
-        'acl' => [
+        'setting-skipped' => ':code: :setting tidak diubah. Diperlukan izin ":permission".',
+        'acl'             => [
             'export' => 'Ekspor model',
             'import' => 'Impor model',
         ],
@@ -2130,8 +2131,8 @@ return [
                 'denied'      => 'Anda tidak lagi memiliki izin untuk mengekspor model.',
             ],
             'finished' => [
-                'title'       => 'Impor model selesai',
-                'description' => 'Model diimpor: :created dibuat, :updated diperbarui, :published dipublikasikan.',
+                'title'            => 'Impor model selesai',
+                'description'      => 'Model diimpor: :created dibuat, :updated diperbarui, :published dipublikasikan.',
             ],
             'refused' => [
                 'title'       => 'Impor model ditolak',

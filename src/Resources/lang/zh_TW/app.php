@@ -2104,7 +2104,8 @@ return [
     ],
 
     'model-transfer' => [
-        'acl' => [
+        'setting-skipped' => ':code：:setting 未變更。需要「:permission」權限。',
+        'acl'             => [
             'export' => '匯出模型',
             'import' => '匯入模型',
         ],
@@ -2130,8 +2131,8 @@ return [
                 'denied'      => '您已沒有匯出模型的權限。',
             ],
             'finished' => [
-                'title'       => '模型匯入已完成',
-                'description' => '模型已匯入:建立 :created 項,更新 :updated 項,發佈 :published 項。',
+                'title'            => '模型匯入已完成',
+                'description'      => '模型已匯入:建立 :created 項,更新 :updated 項,發佈 :published 項。',
             ],
             'refused' => [
                 'title'       => '模型匯入被拒絕',

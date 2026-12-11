@@ -2104,7 +2104,8 @@ return [
     ],
 
     'model-transfer' => [
-        'acl' => [
+        'setting-skipped' => ':code: :setting không được thay đổi. Cần có quyền ":permission".',
+        'acl'             => [
             'export' => 'Xuất mô hình',
             'import' => 'Nhập mô hình',
         ],
@@ -2130,8 +2131,8 @@ return [
                 'denied'      => 'Bạn không còn quyền xuất mô hình.',
             ],
             'finished' => [
-                'title'       => 'Nhập mô hình đã hoàn tất',
-                'description' => 'Đã nhập mô hình: :created đã tạo, :updated đã cập nhật, :published đã xuất bản.',
+                'title'            => 'Nhập mô hình đã hoàn tất',
+                'description'      => 'Đã nhập mô hình: :created đã tạo, :updated đã cập nhật, :published đã xuất bản.',
             ],
             'refused' => [
                 'title'       => 'Nhập mô hình bị từ chối',

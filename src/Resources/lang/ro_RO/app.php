@@ -2104,7 +2104,8 @@ return [
     ],
 
     'model-transfer' => [
-        'acl' => [
+        'setting-skipped' => ':code: :setting nu a fost modificat. Este necesară permisiunea ":permission".',
+        'acl'             => [
             'export' => 'Exportă modelul',
             'import' => 'Importă modelul',
         ],
@@ -2130,8 +2131,8 @@ return [
                 'denied'      => 'Nu mai aveți permisiunea de a exporta un model.',
             ],
             'finished' => [
-                'title'       => 'Importul modelului s-a încheiat',
-                'description' => 'Model importat: :created create, :updated actualizate, :published publicate.',
+                'title'            => 'Importul modelului s-a încheiat',
+                'description'      => 'Model importat: :created create, :updated actualizate, :published publicate.',
             ],
             'refused' => [
                 'title'       => 'Importul modelului a fost respins',

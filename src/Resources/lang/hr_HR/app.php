@@ -2104,7 +2104,8 @@ return [
     ],
 
     'model-transfer' => [
-        'acl' => [
+        'setting-skipped' => ':code: :setting nije promijenjeno. Potrebno je dopuštenje ":permission".',
+        'acl'             => [
             'export' => 'Izvezi model',
             'import' => 'Uvezi model',
         ],
@@ -2130,8 +2131,8 @@ return [
                 'denied'      => 'Više nemate dopuštenje za izvoz modela.',
             ],
             'finished' => [
-                'title'       => 'Uvoz modela je završen',
-                'description' => 'Model uvezen: :created stvoreno, :updated ažurirano, :published objavljeno.',
+                'title'            => 'Uvoz modela je završen',
+                'description'      => 'Model uvezen: :created stvoreno, :updated ažurirano, :published objavljeno.',
             ],
             'refused' => [
                 'title'       => 'Uvoz modela je odbijen',

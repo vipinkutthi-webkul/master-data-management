@@ -2104,7 +2104,8 @@ return [
     ],
 
     'model-transfer' => [
-        'acl' => [
+        'setting-skipped' => ':code: :setting ei muuttunut. Se vaatii käyttöoikeuden ":permission".',
+        'acl'             => [
             'export' => 'Vie malli',
             'import' => 'Tuo malli',
         ],
@@ -2130,8 +2131,8 @@ return [
                 'denied'      => 'Sinulla ei ole enää oikeutta viedä mallia.',
             ],
             'finished' => [
-                'title'       => 'Mallin tuonti valmis',
-                'description' => 'Malli tuotu: :created luotu, :updated päivitetty, :published julkaistu.',
+                'title'            => 'Mallin tuonti valmis',
+                'description'      => 'Malli tuotu: :created luotu, :updated päivitetty, :published julkaistu.',
             ],
             'refused' => [
                 'title'       => 'Mallin tuonti hylättiin',

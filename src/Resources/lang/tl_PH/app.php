@@ -2104,7 +2104,8 @@ return [
     ],
 
     'model-transfer' => [
-        'acl' => [
+        'setting-skipped' => ':code: hindi binago ang :setting. Kailangan ang pahintulot na ":permission".',
+        'acl'             => [
             'export' => 'I-export ang modelo',
             'import' => 'I-import ang modelo',
         ],
@@ -2130,8 +2131,8 @@ return [
                 'denied'      => 'Wala ka nang pahintulot na mag-export ng modelo.',
             ],
             'finished' => [
-                'title'       => 'Tapos na ang pag-import ng modelo',
-                'description' => 'Na-import ang modelo: :created ang nagawa, :updated ang na-update, :published ang na-publish.',
+                'title'            => 'Tapos na ang pag-import ng modelo',
+                'description'      => 'Na-import ang modelo: :created ang nagawa, :updated ang na-update, :published ang na-publish.',
             ],
             'refused' => [
                 'title'       => 'Tinanggihan ang pag-import ng modelo',

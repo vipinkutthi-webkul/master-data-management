@@ -2104,7 +2104,8 @@ return [
     ],
 
     'model-transfer' => [
-        'acl' => [
+        'setting-skipped' => ':code: :setting नहीं बदला गया। इसके लिए ":permission" अनुमति आवश्यक है।',
+        'acl'             => [
             'export' => 'मॉडल निर्यात करें',
             'import' => 'मॉडल आयात करें',
         ],
@@ -2130,8 +2131,8 @@ return [
                 'denied'      => 'अब आपके पास मॉडल निर्यात करने की अनुमति नहीं है।',
             ],
             'finished' => [
-                'title'       => 'मॉडल इम्पोर्ट पूरा हुआ',
-                'description' => 'मॉडल आयात हुआ: :created बनाए गए, :updated अपडेट किए गए, :published प्रकाशित।',
+                'title'            => 'मॉडल इम्पोर्ट पूरा हुआ',
+                'description'      => 'मॉडल आयात हुआ: :created बनाए गए, :updated अपडेट किए गए, :published प्रकाशित।',
             ],
             'refused' => [
                 'title'       => 'मॉडल इम्पोर्ट अस्वीकृत',

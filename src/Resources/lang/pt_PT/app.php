@@ -2104,7 +2104,8 @@ return [
     ],
 
     'model-transfer' => [
-        'acl' => [
+        'setting-skipped' => ':code: :setting não foi alterado. É necessária a permissão ":permission".',
+        'acl'             => [
             'export' => 'Exportar modelo',
             'import' => 'Importar modelo',
         ],
@@ -2130,8 +2131,8 @@ return [
                 'denied'      => 'Já não tem permissão para exportar um modelo.',
             ],
             'finished' => [
-                'title'       => 'Importação do modelo concluída',
-                'description' => 'Modelo importado: :created criados, :updated atualizados, :published publicados.',
+                'title'            => 'Importação do modelo concluída',
+                'description'      => 'Modelo importado: :created criados, :updated atualizados, :published publicados.',
             ],
             'refused' => [
                 'title'       => 'Importação do modelo recusada',
