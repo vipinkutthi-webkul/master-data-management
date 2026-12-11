@@ -12,9 +12,11 @@ use Webkul\DataTransfer\Models\JobTrack;
 use Webkul\MasterDataManagement\Enums\GrantAction;
 use Webkul\MasterDataManagement\Enums\GrantPrincipal;
 use Webkul\MasterDataManagement\Enums\RecordAction;
+use Webkul\MasterDataManagement\Enums\RecordStatus;
 use Webkul\MasterDataManagement\Export\RecordRowBuilder;
 use Webkul\MasterDataManagement\Models\ChangeRequest;
 use Webkul\MasterDataManagement\Models\Record;
+use Webkul\MasterDataManagement\Models\RecordMerge;
 use Webkul\MasterDataManagement\Models\Xref;
 use Webkul\MasterDataManagement\Repositories\AccessGrantRepository;
 use Webkul\MasterDataManagement\Repositories\EntityTypeRepository;
@@ -581,4 +583,25 @@ it('links imported source ids only to records inside an edit grant', function ()
     ($this->branchImport)('masterdata_xrefs', "code,external_id\nEQ-A1,X-A1\nEQ-B1,X-B1\n", ['source_system' => $system->code]);
 
     expect(Xref::query()->where('source_system_id', $system->id)->pluck('record_id')->all())->toBe([$this->eqA1->id]);
+});
+
+it('refuses to unmerge a record outside the edit grant and offers no unmerge button', function () {
+    $admin = ($this->customAdmin)();
+    $admin->role->update(['permissions' => [...$admin->role->permissions, 'masterdata.records.merge']]);
+    ($this->grant)(GrantPrincipal::User, $admin->id, $this->siteA, ['view', 'edit']);
+    ($this->grant)(GrantPrincipal::User, $admin->id, $this->siteB, ['view']);
+
+    app(RecordMerger::class)->merge($this->eqA1, $this->eqB1, [], $this->eqA1->revision, $this->eqB1->revision, null);
+    app(AccessGrantResolver::class)->flush();
+
+    $merge = RecordMerge::query()->where('merged_id', $this->eqB1->id)->firstOrFail();
+    $url = route('admin.masterdata.records.merge.destroy', [$this->eqA1->uuid, $merge->id]);
+
+    $this->loginAsAdmin($admin->fresh());
+
+    $this->get(route('admin.masterdata.records.edit', $this->eqA1->uuid))->assertOk()->assertDontSee($url, false);
+
+    $this->deleteJson($url)->assertForbidden();
+
+    expect($this->eqB1->fresh()->status)->toBe(RecordStatus::Merged);
 });

@@ -142,6 +142,8 @@ class RecordMergeController extends Controller
 
         $merged = $this->recordRepository->find((int) $merge->merged_id) ?? abort(404);
 
+        $this->authorize('merge', $merged);
+
         try {
             $result = $this->recordMerger->unmerge($merged, $this->admin(), new SourceContext('admin'));
         } catch (StaleRecordException $exception) {

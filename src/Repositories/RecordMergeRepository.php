@@ -38,7 +38,7 @@ class RecordMergeRepository extends Repository
     public function activeForSurvivor(int $survivorId, int $limit = 50): Collection
     {
         return $this->model->newQuery()
-            ->with('merged:id,uuid,code,label')
+            ->with('merged:id,uuid,code,label,entity_type_id,path')
             ->where('survivor_id', $survivorId)
             ->whereNull('unmerged_at')
             ->latest('id')

@@ -26,13 +26,15 @@
 
                     @if ($canUnmerge)
                         <x-admin::table.td>
-                            <v-masterdata-confirm-action
-                                url="{{ route('admin.masterdata.records.merge.destroy', [$record->uuid, $merge->id]) }}"
-                                method="delete"
-                                label="@lang('masterdata::app.records.merge.unmerge')"
-                                title="@lang('masterdata::app.records.merge.unmerge-confirm-title')"
-                                message="@lang('masterdata::app.records.merge.unmerge-confirm-message')"
-                            ></v-masterdata-confirm-action>
+                            @if ($merge->merged && Gate::allows('merge', $merge->merged))
+                                <v-masterdata-confirm-action
+                                    url="{{ route('admin.masterdata.records.merge.destroy', [$record->uuid, $merge->id]) }}"
+                                    method="delete"
+                                    label="@lang('masterdata::app.records.merge.unmerge')"
+                                    title="@lang('masterdata::app.records.merge.unmerge-confirm-title')"
+                                    message="@lang('masterdata::app.records.merge.unmerge-confirm-message')"
+                                ></v-masterdata-confirm-action>
+                            @endif
                         </x-admin::table.td>
                     @endif
                 </x-admin::table.tbody.tr>
