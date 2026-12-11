@@ -16,6 +16,7 @@ use Webkul\MasterDataManagement\Repositories\SourceSystemRepository;
 use Webkul\MasterDataManagement\Services\FieldService;
 use Webkul\MasterDataManagement\Services\RecordWriter;
 use Webkul\MasterDataManagement\Services\XrefService;
+use Webkul\MasterDataManagement\Support\VueText;
 use Webkul\User\Models\Admin;
 use Webkul\User\Models\Role;
 
@@ -200,3 +201,18 @@ it('keeps option labels and type names of the catalog cards out of the Vue templ
 
     expect(array_filter($compiled))->toBe([]);
 });
+
+it('leaves no pair of braces in an inert title', function (string $text) {
+    expect(VueText::inert($text))->not->toContain('{{')
+        ->and(str_replace("\u{200B}", '', VueText::inert($text)))->toBe($text);
+})->with(['{{7*7}}', '{{{7*7}}', '{{{{7*7}}', '{{{{{7*7}}', 'a {{ b }} {{{ c']);
+
+it('keeps a title with extra braces out of the Vue template', function (string $route) {
+    $this->loginAsAdmin();
+
+    $type = app(EntityTypeRepository::class)->create(['code' => $this->uniqueCode('braces'), 'status' => EntityTypeStatus::Active->value, 'is_hierarchical' => true, 'en_US' => ['name' => '{'.$this->probe]]);
+
+    $html = $this->get(route($route, $type->code))->assertOk()->assertSee($this->probe, false)->getContent();
+
+    expect(compiledProbes($html, $this->probe))->toBe([]);
+})->with(['admin.masterdata.records.create', 'admin.masterdata.records.tree']);

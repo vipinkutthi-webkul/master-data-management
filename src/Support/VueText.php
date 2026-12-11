@@ -12,6 +12,6 @@ class VueText
      */
     public static function inert(string $text): string
     {
-        return str_replace('{{', "{\u{200B}{", $text);
+        return preg_replace('/\{(?=\{)/', "{\u{200B}", $text);
     }
 }
