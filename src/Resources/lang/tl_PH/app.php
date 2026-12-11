@@ -2203,6 +2203,7 @@ return [
             'ignore-source-systems'      => 'Huwag pansinin ang mga pagbabago mula sa mga source system',
             'no-source-systems'          => 'Wala',
             'ignore-source-systems-hint' => 'Hindi ipinapadala ang mga pagbabagong isinulat ng mga system na ito, para hindi maibalik sa isang system ang sarili nitong mga pagbabago.',
+            'inactive-option'            => ':label (hindi aktibo)',
         ],
     ],
 ];

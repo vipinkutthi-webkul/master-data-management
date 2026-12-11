@@ -2203,6 +2203,7 @@ return [
             'ignore-source-systems'      => 'Ignora els canvis dels sistemes d\'origen',
             'no-source-systems'          => 'Cap',
             'ignore-source-systems-hint' => 'Els canvis escrits per aquests sistemes no s\'envien, perquè un sistema no rebi de tornada els seus propis canvis.',
+            'inactive-option'            => ':label (inactiu)',
         ],
     ],
 ];

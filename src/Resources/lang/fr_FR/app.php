@@ -2203,6 +2203,7 @@ return [
             'ignore-source-systems'      => 'Ignorer les modifications des systèmes sources',
             'no-source-systems'          => 'Aucun',
             'ignore-source-systems-hint' => 'Les modifications écrites par ces systèmes ne sont pas envoyées, afin qu\'un système ne reçoive pas ses propres modifications en retour.',
+            'inactive-option'            => ':label (inactif)',
         ],
     ],
 ];

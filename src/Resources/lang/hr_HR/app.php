@@ -2203,6 +2203,7 @@ return [
             'ignore-source-systems'      => 'Zanemari promjene iz izvornih sustava',
             'no-source-systems'          => 'Nijedan',
             'ignore-source-systems-hint' => 'Promjene koje zapišu ovi sustavi ne šalju se, kako sustav ne bi natrag primio vlastite promjene.',
+            'inactive-option'            => ':label (neaktivno)',
         ],
     ],
 ];

@@ -2203,6 +2203,7 @@ return [
             'ignore-source-systems'      => '소스 시스템의 변경 사항 무시',
             'no-source-systems'          => '없음',
             'ignore-source-systems-hint' => '이 시스템들이 기록한 변경 사항은 전송되지 않으므로, 시스템이 자신의 변경 사항을 다시 받지 않습니다.',
+            'inactive-option'            => ':label (비활성)',
         ],
     ],
 ];

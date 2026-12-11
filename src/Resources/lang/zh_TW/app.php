@@ -2203,6 +2203,7 @@ return [
             'ignore-source-systems'      => '忽略來自來源系統的變更',
             'no-source-systems'          => '無',
             'ignore-source-systems-hint' => '這些系統寫入的變更不會傳送，避免系統收到自己的變更。',
+            'inactive-option'            => ':label (未啟用)',
         ],
     ],
 ];

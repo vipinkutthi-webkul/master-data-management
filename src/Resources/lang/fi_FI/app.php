@@ -2203,6 +2203,7 @@ return [
             'ignore-source-systems'      => 'Ohita lähdejärjestelmien muutokset',
             'no-source-systems'          => 'Ei mitään',
             'ignore-source-systems-hint' => 'Näiden järjestelmien kirjoittamia muutoksia ei lähetetä, jotta järjestelmä ei saa omia muutoksiaan takaisin.',
+            'inactive-option'            => ':label (ei aktiivinen)',
         ],
     ],
 ];

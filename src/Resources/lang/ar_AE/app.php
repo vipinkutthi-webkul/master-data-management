@@ -2203,6 +2203,7 @@ return [
             'ignore-source-systems'      => 'تجاهل التغييرات الواردة من الأنظمة المصدر',
             'no-source-systems'          => 'لا شيء',
             'ignore-source-systems-hint' => 'لا تُرسل التغييرات التي تكتبها هذه الأنظمة، حتى لا يستلم النظام تغييراته الخاصة مرة أخرى.',
+            'inactive-option'            => ':label (غير نشط)',
         ],
     ],
 ];

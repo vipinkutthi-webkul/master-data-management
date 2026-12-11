@@ -2203,6 +2203,7 @@ return [
             'ignore-source-systems'      => 'Ignorera ändringar från källsystem',
             'no-source-systems'          => 'Inga',
             'ignore-source-systems-hint' => 'Ändringar som skrivs av dessa system skickas inte, så att ett system inte får tillbaka sina egna ändringar.',
+            'inactive-option'            => ':label (inaktiv)',
         ],
     ],
 ];

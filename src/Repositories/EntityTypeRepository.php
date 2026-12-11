@@ -87,6 +87,25 @@ class EntityTypeRepository extends Repository
     }
 
     /**
+     * Entity types of any status with the given codes, with their translations, in display order.
+     *
+     * @param  list<string>  $codes
+     * @return Collection<int, EntityTypeModel>
+     */
+    public function listByCodes(array $codes): Collection
+    {
+        if ($codes === []) {
+            return new Collection;
+        }
+
+        return $this->model->newQuery()
+            ->with('translations')
+            ->whereIn('code', $codes)
+            ->ordered()
+            ->get();
+    }
+
+    /**
      * One page of the active entity types in display order whose code or name matches the search.
      *
      * @param  list<int>|null  $ids  Limit to these ids when not null.

@@ -2203,6 +2203,7 @@ return [
             'ignore-source-systems'      => 'Kaynak sistemlerden gelen değişiklikleri yok say',
             'no-source-systems'          => 'Hiçbiri',
             'ignore-source-systems-hint' => 'Bu sistemlerin yazdığı değişiklikler gönderilmez, böylece bir sistem kendi değişikliklerini geri almaz.',
+            'inactive-option'            => ':label (pasif)',
         ],
     ],
 ];

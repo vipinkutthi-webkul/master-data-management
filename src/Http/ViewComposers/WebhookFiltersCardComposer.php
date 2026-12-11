@@ -3,6 +3,7 @@
 namespace Webkul\MasterDataManagement\Http\ViewComposers;
 
 use Illuminate\View\View;
+use Webkul\MasterDataManagement\Enums\EntityTypeStatus;
 use Webkul\MasterDataManagement\Models\EntityType;
 use Webkul\MasterDataManagement\Repositories\EntityTypeRepository;
 use Webkul\MasterDataManagement\Repositories\SourceSystemRepository;
@@ -33,13 +34,29 @@ class WebhookFiltersCardComposer
         $systemCodes = $this->codes(old('masterdata_webhook.ignore_source_systems', $filters['ignore_source_systems']));
 
         $view->with([
-            'selectedEntityTypes' => $typeCodes === [] ? [] : $this->entityTypeRepository->listActive()
-                ->whereIn('code', $typeCodes)
-                ->map(fn (EntityType $type): array => ['id' => $type->code, 'label' => $type->name ?: $type->code])
+            'selectedEntityTypes' => $this->entityTypeRepository->listByCodes($typeCodes)
+                ->map($this->typeOption(...))
                 ->values()
                 ->all(),
             'selectedSourceSystems' => $systemCodes === [] ? [] : $this->sourceSystemRepository->searchCodeOptions(null, $systemCodes, 1, count($systemCodes))['options'],
         ]);
+    }
+
+    /**
+     * A saved entity type as a select option; one no longer active stays selected, marked as inactive, so saving
+     * does not widen the filter.
+     *
+     * @return array{id: string, label: string}
+     */
+    protected function typeOption(EntityType $type): array
+    {
+        $label = (string) ($type->name ?: $type->code);
+
+        if ($type->status !== EntityTypeStatus::Active) {
+            $label = trans('masterdata::app.webhooks.card.inactive-option', ['label' => $label]);
+        }
+
+        return ['id' => (string) $type->code, 'label' => $label];
     }
 
     /**

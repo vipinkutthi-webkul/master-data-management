@@ -2203,6 +2203,7 @@ return [
             'ignore-source-systems'      => 'Abaikan perubahan dari sistem sumber',
             'no-source-systems'          => 'Tidak ada',
             'ignore-source-systems-hint' => 'Perubahan yang ditulis oleh sistem ini tidak dikirim, sehingga sistem tidak menerima kembali perubahannya sendiri.',
+            'inactive-option'            => ':label (tidak aktif)',
         ],
     ],
 ];

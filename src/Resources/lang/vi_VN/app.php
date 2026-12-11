@@ -2203,6 +2203,7 @@ return [
             'ignore-source-systems'      => 'Bỏ qua thay đổi từ hệ thống nguồn',
             'no-source-systems'          => 'Không có',
             'ignore-source-systems-hint' => 'Thay đổi do các hệ thống này ghi sẽ không được gửi, để một hệ thống không nhận lại chính thay đổi của nó.',
+            'inactive-option'            => ':label (không hoạt động)',
         ],
     ],
 ];

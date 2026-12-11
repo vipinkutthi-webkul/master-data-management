@@ -2203,6 +2203,7 @@ return [
             'ignore-source-systems'      => 'Ignoră modificările din sistemele sursă',
             'no-source-systems'          => 'Niciunul',
             'ignore-source-systems-hint' => 'Modificările scrise de aceste sisteme nu sunt trimise, astfel încât un sistem să nu își primească înapoi propriile modificări.',
+            'inactive-option'            => ':label (inactiv)',
         ],
     ],
 ];

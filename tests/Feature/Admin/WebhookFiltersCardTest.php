@@ -85,3 +85,16 @@ it('keeps a deactivated source system in the saved filter of the webhook form', 
         ->assertOk()
         ->assertSee($this->erp->code);
 });
+
+it('keeps a deactivated entity type in the saved filter of the webhook form, marked as inactive', function (string $status) {
+    $this->type->forceFill(['status' => $status])->save();
+    $this->webhook->update(['extra' => ['masterdata' => ['entity_types' => [$this->type->code]]]]);
+
+    $this->get(route('webhook.edit', $this->webhook->id))
+        ->assertOk()
+        ->assertSee(trans('masterdata::app.webhooks.card.inactive-option', ['label' => $this->type->code]));
+
+    $this->put(route('webhook.update', $this->webhook->id), ($this->payload)(['entity_types' => [$this->type->code]]))->assertRedirect();
+
+    expect($this->webhook->fresh()->extra['masterdata']['entity_types'])->toBe([$this->type->code]);
+})->with(['draft', 'archived']);
