@@ -1088,6 +1088,7 @@ return [
             'locale'            => '区域设置：:locale',
             'select-option'     => '选择一个选项',
             'select-record'     => '搜索记录',
+            'retired-option'    => ':label (已停用)',
             'measurement-value' => '值',
             'measurement-unit'  => '单位',
         ],

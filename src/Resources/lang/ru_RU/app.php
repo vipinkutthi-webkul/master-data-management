@@ -1088,6 +1088,7 @@ return [
             'locale'            => 'Локаль: :locale',
             'select-option'     => 'Выберите вариант',
             'select-record'     => 'Поиск записи',
+            'retired-option'    => ':label (выведена из обращения)',
             'measurement-value' => 'Значение',
             'measurement-unit'  => 'Единица',
         ],

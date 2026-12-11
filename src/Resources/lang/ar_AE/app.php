@@ -1088,6 +1088,7 @@ return [
             'locale'            => 'اللغة: :locale',
             'select-option'     => 'اختر خيارًا',
             'select-record'     => 'ابحث عن سجل',
+            'retired-option'    => ':label (مسحوب)',
             'measurement-value' => 'القيمة',
             'measurement-unit'  => 'الوحدة',
         ],

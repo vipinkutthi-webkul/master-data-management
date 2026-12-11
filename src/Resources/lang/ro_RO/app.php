@@ -1088,6 +1088,7 @@ return [
             'locale'            => 'Limbă: :locale',
             'select-option'     => 'Selectați o opțiune',
             'select-record'     => 'Căutați o înregistrare',
+            'retired-option'    => ':label (retrasă)',
             'measurement-value' => 'Valoare',
             'measurement-unit'  => 'Unitate',
         ],

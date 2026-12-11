@@ -1088,6 +1088,7 @@ return [
             'locale'            => 'Taal: :locale',
             'select-option'     => 'Selecteer een optie',
             'select-record'     => 'Zoek een record',
+            'retired-option'    => ':label (buiten gebruik)',
             'measurement-value' => 'Waarde',
             'measurement-unit'  => 'Eenheid',
         ],

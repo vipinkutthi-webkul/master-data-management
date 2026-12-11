@@ -1088,6 +1088,7 @@ return [
             'locale'            => 'Локаль: :locale',
             'select-option'     => 'Виберіть варіант',
             'select-record'     => 'Знайдіть запис',
+            'retired-option'    => ':label (виведений з використання)',
             'measurement-value' => 'Значення',
             'measurement-unit'  => 'Одиниця',
         ],

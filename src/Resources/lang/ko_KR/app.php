@@ -1088,6 +1088,7 @@ return [
             'locale'            => '로케일: :locale',
             'select-option'     => '옵션 선택',
             'select-record'     => '레코드 검색',
+            'retired-option'    => ':label (폐기됨)',
             'measurement-value' => '값',
             'measurement-unit'  => '단위',
         ],

@@ -1088,6 +1088,7 @@ return [
             'locale'            => 'Локал: :locale',
             'select-option'     => 'Сонголт сонгох',
             'select-record'     => 'Бүртгэл хайх',
+            'retired-option'    => ':label (хүчингүй болсон)',
             'measurement-value' => 'Утга',
             'measurement-unit'  => 'Нэгж',
         ],

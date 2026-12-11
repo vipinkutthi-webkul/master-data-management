@@ -1088,6 +1088,7 @@ return [
             'locale'            => 'भाषा: :locale',
             'select-option'     => 'कोई विकल्प चुनें',
             'select-record'     => 'कोई रिकॉर्ड खोजें',
+            'retired-option'    => ':label (सेवानिवृत्त)',
             'measurement-value' => 'मान',
             'measurement-unit'  => 'इकाई',
         ],

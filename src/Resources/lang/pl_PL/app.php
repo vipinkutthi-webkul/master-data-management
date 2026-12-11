@@ -1088,6 +1088,7 @@ return [
             'locale'            => 'Ustawienia regionalne: :locale',
             'select-option'     => 'Wybierz opcję',
             'select-record'     => 'Wyszukaj rekord',
+            'retired-option'    => ':label (wycofany)',
             'measurement-value' => 'Wartość',
             'measurement-unit'  => 'Jednostka',
         ],

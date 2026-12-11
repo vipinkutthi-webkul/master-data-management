@@ -1088,6 +1088,7 @@ return [
             'locale'            => 'ロケール: :locale',
             'select-option'     => 'オプションを選択',
             'select-record'     => 'レコードを検索',
+            'retired-option'    => ':label (廃止)',
             'measurement-value' => '値',
             'measurement-unit'  => '単位',
         ],

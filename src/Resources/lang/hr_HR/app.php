@@ -1088,6 +1088,7 @@ return [
             'locale'            => 'Jezik: :locale',
             'select-option'     => 'Odaberite opciju',
             'select-record'     => 'Potražite zapis',
+            'retired-option'    => ':label (povučeno)',
             'measurement-value' => 'Vrijednost',
             'measurement-unit'  => 'Jedinica',
         ],

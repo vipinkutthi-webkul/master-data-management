@@ -1170,6 +1170,7 @@ return [
             'locale'            => 'Locale: :locale',
             'select-option'     => 'Select an option',
             'select-record'     => 'Search for a record',
+            'retired-option'    => ':label (retired)',
             'measurement-value' => 'Value',
             'measurement-unit'  => 'Unit',
         ],

@@ -3,6 +3,7 @@
 namespace Webkul\MasterDataManagement\FieldTypes;
 
 use Closure;
+use Illuminate\Support\Str;
 use Webkul\MasterDataManagement\Contracts\CodeLookup;
 use Webkul\MasterDataManagement\Models\Field;
 
@@ -21,9 +22,9 @@ class SelectType extends AbstractFieldType
     /**
      * {@inheritdoc}
      */
-    public function rules(Field $field): array
+    public function rules(Field $field, ?array $storedValues = null): array
     {
-        return ['bail', 'string', $this->codeRule($field)];
+        return ['bail', 'string', $this->codeRule($field, $storedValues)];
     }
 
     /**
@@ -35,13 +36,16 @@ class SelectType extends AbstractFieldType
     }
 
     /**
-     * A rule that fails unless every code of the value is in the field's code list.
+     * A rule that fails unless every code of the value is in the field's code list, or is already stored under the
+     * same key of the given values, so a code retired since does not block saving the record.
      */
-    protected function codeRule(Field $field): Closure
+    protected function codeRule(Field $field, ?array $storedValues = null): Closure
     {
-        return function (string $attribute, mixed $value, Closure $fail) use ($field): void {
+        return function (string $attribute, mixed $value, Closure $fail) use ($field, $storedValues): void {
+            $stored = (array) data_get($storedValues, Str::after($attribute, 'values.'));
+
             foreach ((array) $value as $code) {
-                if (! $this->isValidCode($field, $code)) {
+                if (! in_array($code, $stored, true) && ! $this->isValidCode($field, $code)) {
                     $fail('masterdata::app.fields.validation.invalid-code')->translate();
 
                     return;

@@ -441,7 +441,7 @@ class RecordWriter
      */
     protected function validate(EntityType $type, array $input, ?Record $record = null, array $currentReferences = [], ?Admin $by = null): array
     {
-        $fieldRules = $this->fieldRuleBuilder->rulesFor($type, $record);
+        $fieldRules = $this->fieldRuleBuilder->rulesFor($type, $record, true);
 
         $keyRules = Arr::only($fieldRules, self::KEY_RULES);
 

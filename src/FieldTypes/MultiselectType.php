@@ -17,9 +17,9 @@ class MultiselectType extends SelectType
     /**
      * {@inheritdoc}
      */
-    public function rules(Field $field): array
+    public function rules(Field $field, ?array $storedValues = null): array
     {
-        return ['bail', 'array', $this->codeRule($field)];
+        return ['bail', 'array', $this->codeRule($field, $storedValues)];
     }
 
     /**

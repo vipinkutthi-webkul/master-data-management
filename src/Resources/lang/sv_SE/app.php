@@ -1088,6 +1088,7 @@ return [
             'locale'            => 'Språkversion: :locale',
             'select-option'     => 'Välj ett alternativ',
             'select-record'     => 'Sök efter en post',
+            'retired-option'    => ':label (avvecklad)',
             'measurement-value' => 'Värde',
             'measurement-unit'  => 'Enhet',
         ],

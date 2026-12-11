@@ -5,6 +5,7 @@ namespace Webkul\MasterDataManagement\Services;
 use Illuminate\Database\Eloquent\Collection;
 use Webkul\MasterDataManagement\Enums\CodeStrategy;
 use Webkul\MasterDataManagement\FieldTypes\FieldTypeRegistry;
+use Webkul\MasterDataManagement\FieldTypes\SelectType;
 use Webkul\MasterDataManagement\Models\EntityType;
 use Webkul\MasterDataManagement\Models\Field;
 use Webkul\MasterDataManagement\Models\FieldValidationRule;
@@ -32,11 +33,12 @@ class FieldRuleBuilder
      * The rules of the `values` input, keyed by validation attribute.
      *
      * A type with fields also gets `values.common` and `values.locale_specific.*` rules that reject unknown keys;
-     * a type without fields keeps free-form values and gets no rules.
+     * a type without fields keeps free-form values and gets no rules. With `$keepStored`, the codes the record
+     * already holds stay valid; leave it off to check stored values against the current code lists.
      *
      * @return array<string, array<int, mixed>>
      */
-    public function rulesFor(EntityType $type, ?Record $ignore = null): array
+    public function rulesFor(EntityType $type, ?Record $ignore = null, bool $keepStored = false): array
     {
         $fields = $this->fieldRepository->activeFor($type->id);
 
@@ -53,10 +55,12 @@ class FieldRuleBuilder
 
         $ignoreRecordId = $ignore?->getKey();
 
+        $storedValues = $keepStored ? $ignore?->values : null;
+
         $blocking = $this->valueRuleChecker->rulesByField((int) $type->id, true);
 
         foreach ($common as $field) {
-            $rules['values.common.'.$field->code] = $this->fieldRules($type, $field, $this->isRequired($type, $field), null, $ignoreRecordId, $blocking[$field->id] ?? []);
+            $rules['values.common.'.$field->code] = $this->fieldRules($type, $field, $this->isRequired($type, $field), null, $ignoreRecordId, $blocking[$field->id] ?? [], $storedValues);
         }
 
         foreach ($localized as $field) {
@@ -66,7 +70,7 @@ class FieldRuleBuilder
         }
 
         foreach ($localized as $field) {
-            $rules['values.locale_specific.*.'.$field->code] = $this->fieldRules($type, $field, false, UniqueRecordValue::ATTRIBUTE_LOCALE, $ignoreRecordId, $blocking[$field->id] ?? []);
+            $rules['values.locale_specific.*.'.$field->code] = $this->fieldRules($type, $field, false, UniqueRecordValue::ATTRIBUTE_LOCALE, $ignoreRecordId, $blocking[$field->id] ?? [], $storedValues);
         }
 
         return $rules;
@@ -133,12 +137,14 @@ class FieldRuleBuilder
      * @param  list<FieldValidationRule>  $blocking
      * @return array<int, mixed>
      */
-    protected function fieldRules(EntityType $type, Field $field, bool $required, ?string $locale, ?int $ignoreRecordId, array $blocking = []): array
+    protected function fieldRules(EntityType $type, Field $field, bool $required, ?string $locale, ?int $ignoreRecordId, array $blocking = [], ?array $storedValues = null): array
     {
         $rules = [$required ? 'required' : 'nullable'];
 
         if ($this->fieldTypeRegistry->has($field->type)) {
-            array_push($rules, ...$this->fieldTypeRegistry->get($field->type)->rules($field));
+            $fieldType = $this->fieldTypeRegistry->get($field->type);
+
+            array_push($rules, ...($fieldType instanceof SelectType ? $fieldType->rules($field, $storedValues) : $fieldType->rules($field)));
         }
 
         if ($blocking !== []) {

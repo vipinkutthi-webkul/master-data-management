@@ -1088,6 +1088,7 @@ return [
             'locale'            => 'Locale: :locale',
             'select-option'     => 'Pumili ng opsyon',
             'select-record'     => 'Maghanap ng tala',
+            'retired-option'    => ':label (itinigil)',
             'measurement-value' => 'Halaga',
             'measurement-unit'  => 'Yunit',
         ],

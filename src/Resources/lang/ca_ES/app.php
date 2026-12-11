@@ -1088,6 +1088,7 @@ return [
             'locale'            => 'Idioma: :locale',
             'select-option'     => 'Selecciona una opció',
             'select-record'     => 'Cerca un registre',
+            'retired-option'    => ':label (retirat)',
             'measurement-value' => 'Valor',
             'measurement-unit'  => 'Unitat',
         ],

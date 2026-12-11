@@ -1088,6 +1088,7 @@ return [
             'locale'            => 'Kieli: :locale',
             'select-option'     => 'Valitse vaihtoehto',
             'select-record'     => 'Hae tietuetta',
+            'retired-option'    => ':label (poistettu käytöstä)',
             'measurement-value' => 'Arvo',
             'measurement-unit'  => 'Yksikkö',
         ],

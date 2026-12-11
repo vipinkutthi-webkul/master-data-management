@@ -1088,6 +1088,7 @@ return [
             'locale'            => 'Yerel ayar: :locale',
             'select-option'     => 'Bir seçenek seçin',
             'select-record'     => 'Bir kayıt arayın',
+            'retired-option'    => ':label (kullanımdan kaldırıldı)',
             'measurement-value' => 'Değer',
             'measurement-unit'  => 'Birim',
         ],

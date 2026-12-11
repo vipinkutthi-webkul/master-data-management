@@ -1088,6 +1088,7 @@ return [
             'locale'            => 'Ngôn ngữ vùng: :locale',
             'select-option'     => 'Chọn một tùy chọn',
             'select-record'     => 'Tìm kiếm bản ghi',
+            'retired-option'    => ':label (đã ngừng sử dụng)',
             'measurement-value' => 'Giá trị',
             'measurement-unit'  => 'Đơn vị',
         ],

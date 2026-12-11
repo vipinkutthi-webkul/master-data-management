@@ -528,6 +528,21 @@ class RecordRepository extends Repository
     }
 
     /**
+     * The retired records of the type among the uuids that the admin may see.
+     *
+     * @param  list<string>  $uuids
+     * @return Collection<int, Record>
+     */
+    public function visibleRetired(int $entityTypeId, array $uuids, ?Admin $admin = null): Collection
+    {
+        return $this->crossTypeQuery($admin)
+            ->where('entity_type_id', $entityTypeId)
+            ->where('status', RecordStatus::Retired->value)
+            ->whereIn('uuid', $uuids)
+            ->get();
+    }
+
+    /**
      * The given uuids of the records the admin may see, through the entity type grants and the record scope.
      *
      * Without an explicit admin it falls back to the authenticated admin; queue and console callers see every uuid.

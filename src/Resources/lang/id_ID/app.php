@@ -1088,6 +1088,7 @@ return [
             'locale'            => 'Bahasa: :locale',
             'select-option'     => 'Pilih opsi',
             'select-record'     => 'Cari rekaman',
+            'retired-option'    => ':label (dihentikan)',
             'measurement-value' => 'Nilai',
             'measurement-unit'  => 'Satuan',
         ],

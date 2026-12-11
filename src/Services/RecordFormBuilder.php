@@ -327,7 +327,8 @@ class RecordFormBuilder
     }
 
     /**
-     * The options of the codes stored on the record, in their stored order; the picker pages through the rest.
+     * The options of the codes stored on the record, in their stored order; the picker pages through the rest. A code
+     * no longer offered stays selected, marked as retired, so saving does not drop it.
      *
      * @param  array<int, mixed>  $values
      * @return list<array{id: string, label: string}>
@@ -342,11 +343,16 @@ class RecordFormBuilder
 
         $options = array_column($this->searchCodeOptions($field, null, $codes, 1, count($codes))['options'], null, 'id');
 
-        return array_values(array_filter(array_map(fn (string $code): ?array => $options[$code] ?? null, $codes)));
+        $retired = array_values(array_diff($codes, array_keys($options)));
+
+        $labels = $retired === [] || $field->code_list_id === null ? [] : $this->codeRepository->latestLabels($field->code_list_id, $retired);
+
+        return array_map(fn (string $code): array => $options[$code] ?? ['id' => $code, 'label' => $this->retiredLabel($labels[$code] ?? $code)], $codes);
     }
 
     /**
-     * The options of the records the field references, limited to those the picker would offer.
+     * The options of the records the field references: those the picker would offer, then the retired ones it still
+     * holds, marked as such.
      *
      * @param  list<string>  $uuids
      * @return list<array{id: string, label: string}>
@@ -357,11 +363,35 @@ class RecordFormBuilder
             return [];
         }
 
-        return $this->recordRepository
-            ->parentCandidates(null, [(int) $field->reference_entity_type_id], count($uuids), auth()->guard('admin')->user(), null, $uuids)
-            ->map(resolve(RecordPresenter::class)->option(...))
+        $admin = auth()->guard('admin')->user();
+
+        $presenter = resolve(RecordPresenter::class);
+
+        $offered = $this->recordRepository
+            ->parentCandidates(null, [(int) $field->reference_entity_type_id], count($uuids), $admin, null, $uuids)
+            ->map($presenter->option(...))
             ->values()
             ->all();
+
+        $retired = $this->recordRepository
+            ->visibleRetired((int) $field->reference_entity_type_id, $uuids, $admin)
+            ->map(function (Record $target) use ($presenter): array {
+                $option = $presenter->option($target);
+
+                return ['label' => $this->retiredLabel($option['label'])] + $option;
+            })
+            ->values()
+            ->all();
+
+        return [...$offered, ...$retired];
+    }
+
+    /**
+     * The option label of a stored value that can no longer be chosen anew.
+     */
+    protected function retiredLabel(string $label): string
+    {
+        return trans('masterdata::app.records.form.retired-option', ['label' => $label]);
     }
 
     /**

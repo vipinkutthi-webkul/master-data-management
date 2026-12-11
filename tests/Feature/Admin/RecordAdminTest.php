@@ -631,3 +631,113 @@ it('leaves empty reference pickers without a value, so their required rule still
         ->assertDontSee('value="[]" rules="required"', false)
         ->assertDontSee('value="[]" name="values[common][site]" rules', false);
 })->with([false, true]);
+
+describe('retired values', function () {
+    beforeEach(function () {
+        $this->recordWithRetiredValues = function (): Record {
+            $test = $this;
+
+            $lists = app(CodeListRepository::class);
+            $list = $lists->createWithDraft(['code' => $test->uniqueCode('colour'), 'en_US' => ['name' => 'Colour']]);
+            $draft = $list->versions()->first();
+
+            foreach (['red' => 'Red', 'blue' => 'Blue', 'green' => 'Green'] as $code => $label) {
+                app(CodeRepository::class)->create(['version_id' => $draft->id, 'code' => $code, 'is_active' => true, 'en_US' => ['label' => $label]]);
+            }
+
+            app(CodeListPublisher::class)->publish($draft);
+
+            $types = app(EntityTypeRepository::class);
+            $site = $types->create(['code' => $test->uniqueCode('site'), 'code_strategy' => 'source_id', 'status' => EntityTypeStatus::Active->value]);
+            $type = $types->create(['code' => $test->uniqueCode('item'), 'code_strategy' => 'source_id', 'status' => EntityTypeStatus::Active->value]);
+            $writer = app(RecordWriter::class);
+            $target = $writer->create($site, ['code' => 'S-1', 'label' => 'Old Site'], null);
+
+            $fields = app(FieldService::class);
+            $fields->create($type, ['code' => 'many', 'type' => 'multiselect', 'code_list_id' => $list->id]);
+            $fields->create($type, ['code' => 'one', 'type' => 'select', 'code_list_id' => $list->id]);
+            $fields->create($type, ['code' => 'site', 'type' => 'reference', 'reference_entity_type_id' => $site->id]);
+
+            $record = $writer->create($type, ['code' => 'P-1', 'values' => ['common' => ['many' => ['red', 'blue'], 'one' => 'red', 'site' => $target->uuid]]], null);
+
+            $writer->retire($target, $target->revision, null);
+
+            $next = $lists->createDraftFrom($list->fresh());
+            $next->codes()->whereIn('code', ['red', 'green'])->get()->each->delete();
+            app(CodeListPublisher::class)->publish($next);
+
+            app()->forgetScopedInstances();
+
+            return $record->refresh();
+        };
+    });
+
+    it('offers the retired values a record already holds, marked as retired', function () {
+        $this->loginAsAdmin();
+
+        $record = ($this->recordWithRetiredValues)();
+
+        $controls = collect(app(RecordFormBuilder::class)->groups($record->entityType, $record)[0]['fields'])->keyBy('code');
+
+        $retired = fn (string $label): string => trans('masterdata::app.records.form.retired-option', ['label' => $label]);
+
+        expect(array_column($controls['many']['options'], 'id'))->toBe(['red', 'blue'])
+            ->and(array_column($controls['many']['options'], 'label'))->toBe([$retired('Red'), 'Blue'])
+            ->and(array_column($controls['one']['options'], 'label'))->toBe([$retired('Red')])
+            ->and($controls['site']['options'])->toHaveCount(1)
+            ->and($controls['site']['options'][0]['label'])->toContain('S-1')->toContain($retired(''));
+    });
+
+    it('saves a record again with the retired values it already holds', function (array $input) {
+        $this->loginAsAdmin();
+
+        $record = ($this->recordWithRetiredValues)();
+
+        $this->putJson(route('admin.masterdata.records.update', $record->uuid), ['label' => 'Renamed', 'revision' => $record->revision] + $input)->assertOk();
+
+        expect($record->refresh()->label)->toBe('Renamed')
+            ->and($record->values['common']['many'])->toBe(['red', 'blue'])
+            ->and($record->values['common']['one'])->toBe('red');
+    })->with([
+        'without the fields' => [[]],
+        'sending them back'  => [['values' => ['common' => ['many' => 'red,blue', 'one' => 'red']]]],
+    ]);
+
+    it('saves what its form posts back for the retired values', function () {
+        $this->loginAsAdmin();
+
+        $record = ($this->recordWithRetiredValues)();
+
+        $controls = collect(app(RecordFormBuilder::class)->groups($record->entityType, $record)[0]['fields'])->keyBy('code');
+
+        $target = $controls['site']['options'][0]['id'];
+
+        $this->putJson(route('admin.masterdata.records.update', $record->uuid), ['revision' => $record->revision, 'values' => ['common' => [
+            'many' => implode(',', array_column($controls['many']['options'], 'id')),
+            'one'  => $controls['one']['options'][0]['id'],
+            'site' => $target,
+        ]]])->assertOk();
+
+        app()->forgetScopedInstances();
+
+        expect(app(RecordFormBuilder::class)->groups($record->entityType, $record->refresh())[0]['fields'])
+            ->sequence(
+                fn ($field) => $field->options->toHaveCount(2),
+                fn ($field) => $field->options->toHaveCount(1),
+                fn ($field) => $field->options->{0}->id->toBe($target),
+            );
+    });
+
+    it('refuses a retired code the record does not already hold', function (array $common) {
+        $this->loginAsAdmin();
+
+        $record = ($this->recordWithRetiredValues)();
+
+        $this->putJson(route('admin.masterdata.records.update', $record->uuid), ['revision' => $record->revision, 'values' => ['common' => $common]])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['values.common.'.array_key_first($common)]);
+    })->with([
+        'added to a multiselect' => [['many' => 'red,blue,green']],
+        'chosen in a select'     => [['one' => 'green']],
+    ]);
+});

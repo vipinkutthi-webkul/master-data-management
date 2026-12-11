@@ -58,6 +58,24 @@ class CodeRepository extends Repository
     }
 
     /**
+     * The labels of the codes as the newest version of the list holding each one names it, in the requested locale.
+     *
+     * @param  list<string>  $codes
+     * @return array<string, string> Keyed by code.
+     */
+    public function latestLabels(int $codeListId, array $codes): array
+    {
+        return $this->model->newQuery()
+            ->with('translations')
+            ->whereHas('version', fn (EloquentBuilder $version) => $version->where('code_list_id', $codeListId))
+            ->whereIn('code', $codes)
+            ->orderBy('version_id')
+            ->get()
+            ->mapWithKeys(fn (CodeModel $code): array => [(string) $code->code => $code->getTranslatedValueWithFallback('label') ?: (string) $code->code])
+            ->all();
+    }
+
+    /**
      * The active codes of the version in effect on the date, as select options labelled in the requested locale.
      *
      * @return list<array{id: string, label: string}>
